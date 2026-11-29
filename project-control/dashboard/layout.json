@@ -1,0 +1,632 @@
+{
+  "schema_version": 1,
+  "title": "智能问数 · 工程航图",
+  "modules": [
+    {
+      "id": "M01",
+      "label": "对话工作台"
+    },
+    {
+      "id": "M02",
+      "label": "治理数据接入"
+    },
+    {
+      "id": "M04-A",
+      "label": "模型服务"
+    },
+    {
+      "id": "M03",
+      "label": "语义与知识目录"
+    },
+    {
+      "id": "M04",
+      "label": "SDK · Skills · Harness"
+    },
+    {
+      "id": "M05",
+      "label": "状态、记忆与数据资产"
+    },
+    {
+      "id": "M06",
+      "label": "可视化工作台"
+    },
+    {
+      "id": "M07",
+      "label": "证据报告"
+    },
+    {
+      "id": "M08",
+      "label": "MVP 端到端验收"
+    },
+    {
+      "id": "M09",
+      "label": "归因分析"
+    },
+    {
+      "id": "M10",
+      "label": "建模预测"
+    },
+    {
+      "id": "M11",
+      "label": "实验评估"
+    },
+    {
+      "id": "M12",
+      "label": "企业化与部署"
+    }
+  ],
+  "m04_steps": [
+    {
+      "id": "S1-A",
+      "label": "请求、上下文与计划合同",
+      "items": [
+        "M04-S1-CONTRACTS"
+      ],
+      "tests": [
+        "m04-s1-service-full-nonbrowser"
+      ],
+      "source_paths": [
+        "services/api/src/data_workspace/agent_v2_contracts.py",
+        "services/api/tests/test_agent_v2_contracts.py"
+      ],
+      "kind": "implementation"
+    },
+    {
+      "id": "S1-B",
+      "label": "服务端绑定与旧确认隔离",
+      "items": [
+        "M04-S1-SERVICE-BINDING"
+      ],
+      "tests": [
+        "m04-s1-governed-sdk-integration"
+      ],
+      "source_paths": [
+        "services/api/src/data_workspace/sdk_s1_context.py",
+        "services/api/src/data_workspace/sdk_web_service.py",
+        "services/api/tests/test_sdk_s1_context.py"
+      ],
+      "kind": "implementation"
+    },
+    {
+      "id": "S2-A",
+      "label": "确定性时间解析 · 离线",
+      "items": [
+        "M04-S2-TIME-OFFLINE"
+      ],
+      "tests": [
+        "m04-s2-offline-resolution"
+      ],
+      "source_paths": [
+        "services/api/src/data_workspace/semantic_resolution.py",
+        "services/api/tests/test_semantic_resolution.py"
+      ],
+      "kind": "implementation"
+    },
+    {
+      "id": "S2-B",
+      "label": "批准目录与枚举落地 · 离线",
+      "items": [
+        "M04-S2-CATALOG-OFFLINE"
+      ],
+      "tests": [
+        "m04-s2-offline-resolution"
+      ],
+      "source_paths": [
+        "services/api/src/data_workspace/semantic_resolution.py",
+        "services/api/tests/test_semantic_resolution.py"
+      ],
+      "kind": "implementation"
+    },
+    {
+      "id": "S2-C1",
+      "label": "任务绑定解析与确认门禁",
+      "items": [
+        "M04-S2-COORDINATOR-GATES"
+      ],
+      "tests": [
+        "m04-s2-coordinator-gates"
+      ],
+      "source_paths": [
+        "services/api/src/data_workspace/sdk_s2_coordinator.py",
+        "services/api/src/data_workspace/sdk_web_service.py",
+        "services/api/tests/test_sdk_s2_coordinator.py"
+      ],
+      "kind": "implementation"
+    },
+    {
+      "id": "S2-C",
+      "label": "SDK 槽位工具桥与可恢复澄清",
+      "items": [
+        "M04-S2-SLOT-BRIDGE"
+      ],
+      "tests": [
+        "m04-s2-slot-bridge-full"
+      ],
+      "source_paths": [
+        "services/api/src/data_workspace/sdk_slot_bridge.py",
+        "services/api/src/data_workspace/sdk_agent_backend.py",
+        "services/api/src/data_workspace/sdk_agent_runner.py",
+        "services/api/src/data_workspace/sdk_web_service.py",
+        "services/api/src/data_workspace/sdk_skills/data-query/SKILL.md",
+        "services/api/tests/test_sdk_slot_bridge.py"
+      ],
+      "kind": "implementation"
+    },
+    {
+      "id": "S3-A1",
+      "label": "能力合同与失败分型",
+      "items": [
+        "M04-S3-APPLICABILITY-CONTRACTS"
+      ],
+      "tests": [
+        "m04-s3-contracts"
+      ],
+      "source_paths": [
+        "services/api/src/data_workspace/capability_routing.py",
+        "services/api/src/data_workspace/sdk_agent_backend.py",
+        "services/api/tests/test_capability_routing.py"
+      ],
+      "kind": "implementation"
+    },
+    {
+      "id": "S3-A",
+      "label": "SDK 能力选择与路由门禁",
+      "items": [
+        "M04-S3-ROUTING"
+      ],
+      "tests": [
+        "m04-s3-routing"
+      ],
+      "source_paths": [
+        "services/api/src/data_workspace/sdk_capability_gate.py",
+        "services/api/src/data_workspace/capability_routing.py",
+        "services/api/src/data_workspace/sdk_agent_backend.py",
+        "services/api/src/data_workspace/sdk_agent_runner.py",
+        "services/api/src/data_workspace/sdk_web_service.py",
+        "services/api/src/data_workspace/sdk_skills/data-query/SKILL.md",
+        "services/api/tests/test_sdk_capability_gate.py"
+      ],
+      "kind": "implementation"
+    },
+    {
+      "id": "S3-B",
+      "label": "版本化 Skill 目录与加载",
+      "items": [
+        "M04-S3-SKILL-CATALOG"
+      ],
+      "tests": [
+        "m04-s3-skill-catalog"
+      ],
+      "source_paths": [
+        "services/api/src/data_workspace/sdk_capability_gate.py",
+        "services/api/src/data_workspace/capability_routing.py",
+        "services/api/src/data_workspace/sdk_agent_backend.py",
+        "services/api/src/data_workspace/sdk_agent_runner.py",
+        "services/api/src/data_workspace/sdk_web_service.py",
+        "services/api/src/data_workspace/sdk_skills/data-query/SKILL.md",
+        "services/api/tests/test_sdk_capability_gate.py"
+      ],
+      "kind": "implementation"
+    },
+    {
+      "id": "S4-A1",
+      "label": "已发布工件绑定与有界合并任务",
+      "items": [
+        "M04-S4-SESSION-MERGE"
+      ],
+      "tests": [
+        "m04-s4-session-merge"
+      ],
+      "source_paths": [
+        "services/api/src/data_workspace/merge_tasks.py",
+        "services/api/src/data_workspace/sdk_web_service.py",
+        "services/api/src/data_workspace/agent_routes.py",
+        "services/api/tests/test_merge_tasks.py"
+      ],
+      "kind": "implementation"
+    },
+    {
+      "id": "S4-A2",
+      "label": "SDK选择已有工件与合并确认桥",
+      "items": [
+        "M04-S4-SDK-EXISTING-ASSETS"
+      ],
+      "tests": [
+        "m04-s4-sdk-existing-assets"
+      ],
+      "source_paths": [
+        "services/api/src/data_workspace/sdk_asset_bridge.py",
+        "services/api/src/data_workspace/sdk_agent_backend.py",
+        "services/api/src/data_workspace/sdk_agent_runner.py",
+        "services/api/src/data_workspace/sdk_web_service.py",
+        "services/api/tests/test_sdk_asset_bridge.py"
+      ],
+      "kind": "implementation"
+    },
+    {
+      "id": "S4-A3",
+      "label": "新查询计划、共享预算与MCP协调器",
+      "items": [
+        "M04-S4-QUERY-COORDINATOR"
+      ],
+      "tests": [
+        "m04-s4-query-coordinator"
+      ],
+      "source_paths": [
+        "services/api/src/data_workspace/query_batch.py",
+        "services/api/src/data_workspace/sdk_web_service.py",
+        "services/api/tests/test_query_batch.py"
+      ],
+      "kind": "implementation"
+    },
+    {
+      "id": "S4-A",
+      "label": "SDK模型多查询预算桥与完整用户路径",
+      "items": [
+        "M04-S4-SDK-BATCH-BRIDGE"
+      ],
+      "tests": [
+        "m04-s4-sdk-batch-bridge"
+      ],
+      "source_paths": [
+        "services/api/src/data_workspace/sdk_batch_bridge.py",
+        "services/api/src/data_workspace/query_batch.py",
+        "services/api/src/data_workspace/sdk_agent_backend.py",
+        "services/api/src/data_workspace/sdk_agent_runner.py",
+        "services/api/src/data_workspace/sdk_web_service.py",
+        "services/api/src/data_workspace/sdk_skills/data-query/SKILL.md",
+        "services/api/tests/test_sdk_batch_bridge.py",
+        "apps/web/src/QueryBatchPanel.tsx",
+        "services/api/src/data_workspace/agent_routes.py"
+      ],
+      "kind": "implementation"
+    },
+    {
+      "id": "S4-B1",
+      "label": "合并算术、权限与覆盖金标准",
+      "items": [
+        "M04-S4-MERGE-OFFLINE"
+      ],
+      "tests": [
+        "m04-s4-merge-offline"
+      ],
+      "source_paths": [
+        "services/api/src/data_workspace/asset_merge.py",
+        "services/api/tests/test_asset_merge.py"
+      ],
+      "kind": "implementation"
+    },
+    {
+      "id": "S4-B2",
+      "label": "已有结果复用、合并QA与报告入口",
+      "items": [
+        "M04-S4-MERGE-UI"
+      ],
+      "tests": [
+        "m04-s4-merge-ui"
+      ],
+      "source_paths": [
+        "apps/web/src/MergeTaskPanel.tsx",
+        "apps/web/src/AgentTaskCard.tsx",
+        "apps/web/src/mergeTaskPanel.test.tsx",
+        "services/api/src/data_workspace/merge_tasks.py"
+      ],
+      "kind": "implementation"
+    },
+    {
+      "id": "S4-B",
+      "label": "SDK 自主多工件合并与发布桥",
+      "items": [
+        "M04-S4-SDK-BATCH-BRIDGE"
+      ],
+      "tests": [
+        "m04-s4-sdk-batch-bridge"
+      ],
+      "source_paths": [
+        "services/api/src/data_workspace/sdk_batch_bridge.py",
+        "services/api/src/data_workspace/query_batch.py",
+        "services/api/src/data_workspace/sdk_agent_backend.py",
+        "services/api/src/data_workspace/sdk_agent_runner.py",
+        "services/api/src/data_workspace/sdk_web_service.py",
+        "services/api/src/data_workspace/sdk_skills/data-query/SKILL.md",
+        "services/api/tests/test_sdk_batch_bridge.py",
+        "apps/web/src/QueryBatchPanel.tsx",
+        "services/api/src/data_workspace/agent_routes.py"
+      ],
+      "kind": "implementation"
+    },
+    {
+      "id": "QF-UI",
+      "label": "自然语言首问 · 无预选项",
+      "items": [
+        "M04-QF-UI"
+      ],
+      "tests": [
+        "m04-qf-ui"
+      ],
+      "source_paths": [
+        "apps/web/src/App.tsx",
+        "apps/web/src/WorkbenchPanel.tsx",
+        "apps/web/src/AgentTaskCard.tsx",
+        "tests/agent-conversation.spec.mjs",
+        "tests/remote-onboarding.spec.mjs",
+        "tests/workspace.spec.mjs"
+      ],
+      "kind": "implementation"
+    },
+    {
+      "id": "QF-ROUTE",
+      "label": "自主选源与任务分流",
+      "items": [
+        "M04-QF-ROUTE"
+      ],
+      "tests": [
+        "m04-qf-route"
+      ],
+      "source_paths": [
+        "services/api/src/data_workspace/agent_contracts.py",
+        "services/api/src/data_workspace/agent_service.py",
+        "services/api/src/data_workspace/sdk_s1_context.py",
+        "services/api/src/data_workspace/sdk_agent_backend.py",
+        "services/api/src/data_workspace/sdk_agent_runner.py",
+        "services/api/src/data_workspace/sdk_web_service.py",
+        "services/api/src/data_workspace/sdk_dialogue.py",
+        "services/api/src/data_workspace/sdk_skills/data-query/SKILL.md",
+        "services/api/tests/test_question_first.py"
+      ],
+      "kind": "implementation"
+    },
+    {
+      "id": "QF-KNOWLEDGE",
+      "label": "知识证据兼容端口",
+      "items": [
+        "M04-QF-KNOWLEDGE"
+      ],
+      "tests": [],
+      "source_paths": [
+        "project-control/modules/M04/QUESTION_FIRST_ATTACHMENTS_PLAN.md"
+      ],
+      "kind": "implementation"
+    },
+    {
+      "id": "QF-ATTACH",
+      "label": "任务附件与临时关系",
+      "items": [
+        "M04-QF-ATTACH"
+      ],
+      "tests": [],
+      "source_paths": [
+        "project-control/modules/M04/QUESTION_FIRST_ATTACHMENTS_PLAN.md"
+      ],
+      "kind": "implementation"
+    },
+    {
+      "id": "LIVE",
+      "label": "真实模型与业务体验验收",
+      "items": [],
+      "tests": [
+        "agent-a3-m1-real-model",
+        "agent-public-intent-default-live"
+      ],
+      "source_paths": [],
+      "kind": "acceptance"
+    }
+  ],
+  "architecture": [
+    {
+      "id": "M01",
+      "area": "entry",
+      "caption": "连续会话 / 显式主题 / 开发身份历史"
+    },
+    {
+      "id": "M04",
+      "area": "coordinator",
+      "caption": "S1 合同 → S2 落地 → S3 路由 → S4 协调"
+    },
+    {
+      "id": "M04-A",
+      "area": "model",
+      "caption": "授权模型目录 / API 接入本机范围"
+    },
+    {
+      "id": "M03",
+      "area": "semantic",
+      "caption": "已验收单表口径；业务 RAG 后续"
+    },
+    {
+      "id": "M02",
+      "area": "data",
+      "caption": "授权元数据 / 治理 MCP / 受控数据适配"
+    },
+    {
+      "id": "M05",
+      "area": "assets",
+      "caption": "正式状态 / 偏好 / 知识 / 资产分离"
+    },
+    {
+      "id": "M06",
+      "area": "viz",
+      "caption": "授权资产驱动的图表与交互"
+    },
+    {
+      "id": "M07",
+      "area": "report",
+      "caption": "权威数字 / 来源 / 质量 / 限制"
+    },
+    {
+      "id": "M08",
+      "area": "acceptance",
+      "caption": "全链路任务成功 / 发布门禁"
+    }
+  ],
+  "baseline_steps": {
+    "M01": [
+      {
+        "id": "M01-I01",
+        "label": "API 与基础合同"
+      },
+      {
+        "id": "M01-I02",
+        "label": "Schema 与生成类型"
+      },
+      {
+        "id": "M01-I03",
+        "label": "双主题业务工作台"
+      },
+      {
+        "id": "M01-I04",
+        "label": "启动、测试与开发说明"
+      },
+      {
+        "id": "M01-I05",
+        "label": "开发身份的本地历史"
+      },
+      {
+        "id": "M01-I06",
+        "label": "实际状态与结果层级"
+      }
+    ],
+    "M02": [
+      {
+        "id": "M02-I-DATA-SEED",
+        "label": "自有合成测试材料"
+      },
+      {
+        "id": "M02-I-WAREHOUSE",
+        "label": "本机数据面"
+      },
+      {
+        "id": "M02-I-MCP-BACKEND",
+        "label": "治理 MCP 适配"
+      },
+      {
+        "id": "M02-I-API-WEB",
+        "label": "接入 API 与界面"
+      },
+      {
+        "id": "M02-I-USER-CONFIGURATION",
+        "label": "完整自助配置 · 原历史待办"
+      },
+      {
+        "id": "M02-I-LOCAL-ONBOARDING",
+        "label": "本机来源接入"
+      },
+      {
+        "id": "M02-I-XLSX-IMPORT",
+        "label": "Excel 安全导入"
+      },
+      {
+        "id": "M02-I-HTTP-TRANSPORT-BOUNDARY",
+        "label": "HTTP 传输治理边界"
+      },
+      {
+        "id": "M02-I-REMOTE-ONBOARDING",
+        "label": "完整远端接入 · 原历史待办"
+      },
+      {
+        "id": "M02-I-REMOTE-CONFIG-A",
+        "label": "受限远端配置合同"
+      },
+      {
+        "id": "M02-I-WORKER-W1",
+        "label": "Worker 操作隔离"
+      },
+      {
+        "id": "M02-I-STDIO-W2",
+        "label": "长驻 MCP 故障与恢复"
+      },
+      {
+        "id": "M02-I-UPLOAD-PREFLIGHT",
+        "label": "安全上传预检"
+      },
+      {
+        "id": "M02-I-STORAGE-INVENTORY",
+        "label": "只读存储盘点"
+      },
+      {
+        "id": "M02-I-RETENTION-EXECUTION",
+        "label": "保留策略受控执行"
+      },
+      {
+        "id": "M02-I-RETENTION-FOUNDATION",
+        "label": "保留策略安全底座"
+      },
+      {
+        "id": "M02-I-RETENTION-EXECUTOR-R2",
+        "label": "保留执行器与回执"
+      },
+      {
+        "id": "M02-I-RETENTION-AUTOMATIC-R3",
+        "label": "受限自动保留周期"
+      },
+      {
+        "id": "M02-I-WORKBENCH-UI-PREPARATION",
+        "label": "会话接入路径准备"
+      },
+      {
+        "id": "M02-I-CHAT-FILES-MULTISOURCE",
+        "label": "聊天附件与多来源选择"
+      }
+    ],
+    "M04-A": [
+      {
+        "id": "M04A-I-THIN-KEY-STATUS",
+        "label": "专用凭证状态隔离"
+      },
+      {
+        "id": "M04A-I-RESPONSES-CANDIDATE",
+        "label": "受支持协议候选"
+      },
+      {
+        "id": "M04A-I-ESTIMATED-BUDGET-TEST",
+        "label": "估算预算与显式测试"
+      },
+      {
+        "id": "M04A-I-CLAUDE-STYLE-PRESET",
+        "label": "协议套餐配置 · 非 SDK 验证"
+      },
+      {
+        "id": "M04A-I-RESPONSE-DIAGNOSTICS",
+        "label": "脱敏错误诊断"
+      },
+      {
+        "id": "M04A-I-OBSERVED-ALIAS",
+        "label": "模型别名与请求名分离"
+      },
+      {
+        "id": "M04A-I-GATEWAY-OPAQUE-THINKING",
+        "label": "不透明 thinking 隔离"
+      },
+      {
+        "id": "M04A-I-GENERIC-WEB-BYOK",
+        "label": "用户自带模型 API 接入"
+      },
+      {
+        "id": "M04A-I-SESSION-CATALOG",
+        "label": "服务端授权模型目录"
+      },
+      {
+        "id": "M04A-I-SETTINGS-MODEL-CHOICE",
+        "label": "设置与工作台模型选择"
+      },
+      {
+        "id": "M04A-I-MESSAGES-STREAM",
+        "label": "协议流式路径检查"
+      },
+      {
+        "id": "M04A-I-STREAM-SAFE-DIAGNOSTICS",
+        "label": "流式失败安全诊断"
+      }
+    ],
+    "M03": [
+      {
+        "id": "M03-I-SEMANTIC-VERTICAL",
+        "label": "单表结构化语义与批准"
+      },
+      {
+        "id": "M03-I-SOFT-PACK-LIFECYCLE",
+        "label": "口径版本与停用生命周期"
+      }
+    ]
+  }
+}

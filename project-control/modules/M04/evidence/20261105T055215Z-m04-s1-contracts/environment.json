@@ -1,0 +1,15 @@
+{
+  "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows",
+  "packages": {
+    "pydantic": "2.14.1",
+    "pytest": "9.1.1",
+    "fastapi": "0.162.0"
+  },
+  "git_head": "bb748dff587b8f629a8b9c84c487ffd805397990",
+  "git_status": "M project-control/HANDOFF.md\n M project-control/modules/M04/plan.md\n M project-control/prd/M04-B.md\n M project-control/progress.json\n?? project-control/checkpoints/revision-000208.json\n?? project-control/modules/M04/evidence/20261105T055123Z/\n?? project-control/modules/M04/evidence/20261105T055215Z-m04-s1-contracts/\n?? services/api/src/data_workspace/agent_v2_contracts.py\n?? services/api/tests/fixtures/\n?? services/api/tests/test_agent_v2_contracts.py",
+  "existing_runtime_checked": false,
+  "ledger_read": false,
+  "ledger_write": false,
+  "real_calls": 0
+}

@@ -1,0 +1,52 @@
+{
+  "status": "full_running",
+  "code_fingerprint": "e46d0a54825d540259a4c72483d093e996ea6689314ac113d4a4683ac6c18c1d",
+  "backend_focused": {
+    "command": [
+      "services/api/.venv/Scripts/python.exe",
+      "-m",
+      "pytest",
+      "services/api/tests/test_merge_tasks.py",
+      "services/api/tests/test_asset_merge.py",
+      "-q",
+      "--tb=short"
+    ],
+    "exit_code": 0,
+    "passed": 48,
+    "duration_seconds": 89.44
+  },
+  "frontend": {
+    "command": "tsc --noEmit and vitest run src/mergeTaskPanel.test.tsx",
+    "exit_code": 0,
+    "tests": 2
+  },
+  "browser": {
+    "exit_code": 0,
+    "checks": 6,
+    "scope": "actual React mounted into disposable Vite UI with real temporary FastAPI merge service+real synthetic MCP inputs; default services not accessed"
+  },
+  "failures": [
+    {
+      "exit_code": 1,
+      "passed": 14,
+      "failed": 1,
+      "cause": "FastAPI Python JSON lists strict tuple mismatch; field validator explicitly accepts JSON task_ids array as tuple only, retaining strict element types and no arbitrary asset fields"
+    },
+    {
+      "exit_code": 1,
+      "cause": "openapi-typescript absolute Unicode Windows path encoded wrong; generated via approved project-relative path from apps/web, no hand-edit"
+    },
+    {
+      "exit_code": 1,
+      "cause": "Browser fixture ReactDOM namespace export requires default fallback; fixture only repaired"
+    },
+    {
+      "exit_code": 1,
+      "cause": "Fixture random Vite Origin not in real API policy; disposable proxy forwards same-origin request without synthetic browser origin to owned loopback API, product origin policy unchanged"
+    }
+  ],
+  "real_models": "not_run",
+  "default_latest": "not_run",
+  "sdk_autonomous_asset_tool_bridge": "not_run",
+  "production": "not_run"
+}

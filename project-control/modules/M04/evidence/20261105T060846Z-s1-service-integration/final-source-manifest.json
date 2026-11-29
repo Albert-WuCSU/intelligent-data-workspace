@@ -1,0 +1,10 @@
+{
+  "services/api/src/data_workspace/agent_v2_contracts.py": "5ef3628278f6876d9b63e54f694782e507899afc9cabbdd4832033177449955e",
+  "services/api/src/data_workspace/model_budget.py": "758e15e1c6425cb851151c2be95c5bcf58ce46696028917469d8b9edf8ab3e45",
+  "services/api/src/data_workspace/sdk_agent_runner.py": "4ba9d06ee96240b3b3b49793666268210adffd9602027a8d595b2b6619280885",
+  "services/api/src/data_workspace/sdk_s1_context.py": "cff4b6060187e05b853c42a14b3efa4b6a60e0f54215a854e489e7b49d8b913e",
+  "services/api/src/data_workspace/sdk_skills/data-query/SKILL.md": "020ad4e34514eaa009c72eb8e6156f280382d1c437ddf871113989fac6b3e1f7",
+  "services/api/src/data_workspace/sdk_web_service.py": "3144196114e7a733446e5bedb1ae42adfb6b42879f4efb20c8b0cdd83fd1152e",
+  "services/api/tests/test_agent_v2_contracts.py": "09cfa1da7331caa0e0fc9c0a95e41332378b43757a8b6a321c4014be0801d6cf",
+  "services/api/tests/test_sdk_s1_context.py": "36d288d117238c06c48226d5bcd44d27afd41c0fc669266cb18ad291368788f8"
+}

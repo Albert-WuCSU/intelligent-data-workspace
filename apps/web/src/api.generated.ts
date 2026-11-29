@@ -532,6 +532,125 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/agent/merges": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Propose Merge */
+        post: operations["propose_merge_api_v1_agent_merges_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/agent/merges/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Read Merge */
+        get: operations["read_merge_api_v1_agent_merges__id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/agent/merges/{id}/confirm": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Confirm Merge */
+        post: operations["confirm_merge_api_v1_agent_merges__id__confirm_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/agent/merges/{id}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Cancel Merge */
+        post: operations["cancel_merge_api_v1_agent_merges__id__cancel_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/agent/batches/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Read Batch */
+        get: operations["read_batch_api_v1_agent_batches__id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/agent/batches/{id}/confirm": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Confirm Batch */
+        post: operations["confirm_batch_api_v1_agent_batches__id__confirm_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/agent/batches/{id}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Cancel Batch */
+        post: operations["cancel_batch_api_v1_agent_batches__id__cancel_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/model-service/status": {
         parameters: {
             query?: never;
@@ -1029,9 +1148,9 @@ export interface components {
             /** Model Ref */
             model_ref: string;
             /** Semantic Version Id */
-            semantic_version_id: string;
+            semantic_version_id?: string | null;
             /** Selected Source Refs */
-            selected_source_refs: string[];
+            selected_source_refs?: string[];
             /**
              * Accept Model Egress
              * @constant
@@ -1055,11 +1174,13 @@ export interface components {
              * Phase
              * @enum {string}
              */
-            phase: "PLANNING" | "NEEDS_CLARIFICATION" | "AWAITING_CONFIRMATION" | "VALIDATING" | "EXECUTING" | "CHECKING" | "SUCCEEDED" | "FAILED" | "UNKNOWN" | "EXPIRED" | "CANCELLED";
+            phase: "PLANNING" | "NEEDS_CLARIFICATION" | "AWAITING_CONFIRMATION" | "VALIDATING" | "EXECUTING" | "CHECKING" | "SUCCEEDED" | "CONSULTED" | "FAILED" | "UNKNOWN" | "EXPIRED" | "CANCELLED";
             /** Model Ref */
             model_ref: string;
             /** Semantic Version Id */
-            semantic_version_id: string;
+            semantic_version_id?: string | null;
+            /** Intent */
+            intent?: ("data_query" | "consulting" | "analysis" | "attribution") | null;
             /**
              * Engine
              * @default langgraph_governed_single_table_v1
@@ -1091,6 +1212,22 @@ export interface components {
             result?: components["schemas"]["AggregateResult"] | null;
             /** Execution Receipt */
             execution_receipt?: {
+                [key: string]: unknown;
+            } | null;
+            /** Batch Task Id */
+            batch_task_id?: string | null;
+            /** Batch Result */
+            batch_result?: {
+                [key: string]: unknown;
+            } | null;
+            /** Merge Task Id */
+            merge_task_id?: string | null;
+            /** Merged Result */
+            merged_result?: {
+                [key: string]: unknown;
+            } | null;
+            /** Consultation */
+            consultation?: {
                 [key: string]: unknown;
             } | null;
             /**
@@ -1225,6 +1362,93 @@ export interface components {
              * @enum {string}
              */
             mode: "development" | "production";
+        };
+        /** BatchConfirm */
+        BatchConfirm: {
+            /** Plan Hash */
+            plan_hash: string;
+            /** Generation */
+            generation: string;
+            /**
+             * Confirm Queries
+             * @constant
+             */
+            confirm_queries: true;
+        };
+        /** BatchTask */
+        BatchTask: {
+            /** Id */
+            id: string;
+            /** Parent Task Id */
+            parent_task_id: string;
+            /** Generation */
+            generation: string;
+            /**
+             * Phase
+             * @enum {string}
+             */
+            phase: "AWAITING_CONFIRMATION" | "EXECUTING" | "CHECKING" | "SUCCEEDED" | "FAILED" | "UNKNOWN" | "EXPIRED" | "CANCELLED";
+            /** Plan Hash */
+            plan_hash: string;
+            /** Child Ids */
+            child_ids: string[];
+            /**
+             * Operation
+             * @enum {string}
+             */
+            operation: "sum_disjoint" | "difference" | "ratio" | "relative_change";
+            /**
+             * Merge Order
+             * @default []
+             */
+            merge_order: string[];
+            /**
+             * Submitted Children
+             * @default []
+             */
+            submitted_children: string[];
+            /** Quality */
+            quality?: ("PASS" | "WARN") | null;
+            /**
+             * Rows
+             * @default []
+             */
+            rows: [
+                string[],
+                string | null
+            ][];
+            /** Unit */
+            unit?: string | null;
+            /**
+             * Limitations
+             * @default []
+             */
+            limitations: string[];
+            /** Receipt */
+            receipt?: {
+                [key: string]: unknown;
+            } | null;
+            /** Error Code */
+            error_code?: string | null;
+            /**
+             * Storage
+             * @default backend_session_memory
+             * @constant
+             */
+            storage: "backend_session_memory";
+            /**
+             * Model Calls Added
+             * @default 0
+             * @constant
+             */
+            model_calls_added: 0;
+            /**
+             * Query Scopes
+             * @default []
+             */
+            query_scopes: {
+                [key: string]: unknown;
+            }[];
         };
         /** Body_import_config_api_v1_source_profiles_import_config_post */
         Body_import_config_api_v1_source_profiles_import_config_post: {
@@ -1383,7 +1607,7 @@ export interface components {
             estimated_remaining_usd: string;
             /**
              * Target Usd
-             * @default 15
+             * @default 20
              */
             target_usd: string;
             /**
@@ -1400,7 +1624,7 @@ export interface components {
             reserved_requests: number;
             /**
              * Max Requests
-             * @default 60
+             * @default 80
              */
             max_requests: number;
             /**
@@ -1468,6 +1692,101 @@ export interface components {
         HTTPValidationError: {
             /** Detail */
             detail?: components["schemas"]["ValidationError"][];
+        };
+        /** MergeConfirm */
+        MergeConfirm: {
+            /** Plan Hash */
+            plan_hash: string;
+            /** Generation */
+            generation: string;
+            /**
+             * Confirm Merge
+             * @constant
+             */
+            confirm_merge: true;
+        };
+        /** MergeRequest */
+        MergeRequest: {
+            /** Request Id */
+            request_id: string;
+            /** Conversation Id */
+            conversation_id: string;
+            /** Task Ids */
+            task_ids: string[];
+            /**
+             * Operation
+             * @enum {string}
+             */
+            operation: "sum_disjoint" | "difference" | "ratio" | "relative_change";
+        };
+        /** MergeTask */
+        MergeTask: {
+            /** Id */
+            id: string;
+            /** Request Id */
+            request_id: string;
+            /** Conversation Id */
+            conversation_id: string;
+            /** Generation */
+            generation: string;
+            /**
+             * Phase
+             * @enum {string}
+             */
+            phase: "AWAITING_CONFIRMATION" | "CHECKING" | "SUCCEEDED" | "EXPIRED" | "CANCELLED";
+            /**
+             * Operation
+             * @enum {string}
+             */
+            operation: "sum_disjoint" | "difference" | "ratio" | "relative_change";
+            /** Task Ids */
+            task_ids: string[];
+            /** Plan Hash */
+            plan_hash: string;
+            /** Quality */
+            quality?: ("PASS" | "WARN") | null;
+            /**
+             * Rows
+             * @default []
+             */
+            rows: [
+                string[],
+                string | null
+            ][];
+            /**
+             * Dimensions
+             * @default []
+             */
+            dimensions: string[];
+            /** Unit */
+            unit?: string | null;
+            /**
+             * Limitations
+             * @default []
+             */
+            limitations: string[];
+            /** Receipt */
+            receipt?: {
+                [key: string]: unknown;
+            } | null;
+            /**
+             * Storage
+             * @default backend_session_memory
+             * @constant
+             */
+            storage: "backend_session_memory";
+            /**
+             * Sql Executed
+             * @default false
+             * @constant
+             */
+            sql_executed: false;
+            /**
+             * Model Called
+             * @default false
+             * @constant
+             */
+            model_called: false;
         };
         /** MetricRef */
         MetricRef: {
@@ -3634,6 +3953,233 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["AgentTask"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    propose_merge_api_v1_agent_merges_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MergeRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MergeTask"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    read_merge_api_v1_agent_merges__id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MergeTask"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    confirm_merge_api_v1_agent_merges__id__confirm_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MergeConfirm"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MergeTask"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    cancel_merge_api_v1_agent_merges__id__cancel_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MergeTask"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    read_batch_api_v1_agent_batches__id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BatchTask"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    confirm_batch_api_v1_agent_batches__id__confirm_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["BatchConfirm"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BatchTask"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    cancel_batch_api_v1_agent_batches__id__cancel_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BatchTask"];
                 };
             };
             /** @description Validation Error */

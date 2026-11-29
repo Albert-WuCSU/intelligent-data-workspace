@@ -1,0 +1,2 @@
+{"exit_code": 0, "scope": "independent sanitized project diagram"}
+{"status":"passed","checks":7}

@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "checks": [
+    "same-origin-only",
+    "refresh-poll-running",
+    "four-accepted-modules",
+    "four-checked-steps",
+    "no-runtime-errors"
+  ],
+  "mode": "isolated loopback dashboard; no default API/model/data source",
+  "errors": []
+}

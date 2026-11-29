@@ -1,0 +1,21 @@
+{
+  "status": "passed",
+  "command": [
+    "services/api/.venv/Scripts/python.exe",
+    "-m",
+    "pytest",
+    "services/api/tests/test_semantic_resolution.py",
+    "services/api/tests/test_project_dashboard.py",
+    "-q",
+    "--tb=short"
+  ],
+  "exit_code": 0,
+  "code_fingerprint": "06eda066e39fa6ac93168a90ee0c9ae3bd4bdf48e3c022ddcdb37c6310977512",
+  "checks": "35 offline time/catalog cases + 7 diagram/status/server contract tests",
+  "source_stability": "passed",
+  "integration": "synthetic_offline_and_loopback_dashboard_only",
+  "model_calls": 0,
+  "default_runtime": "not_run",
+  "real_claude": "not_run",
+  "s2_governed_integration": "not_run"
+}

@@ -1,0 +1,75 @@
+........................................................................ [  7%]
+........................................................................ [ 14%]
+........................................................................ [ 21%]
+........................................................................ [ 28%]
+........................................................................ [ 35%]
+........................................................................ [ 42%]
+........................................................................ [ 49%]
+........................................................................ [ 56%]
+........................................................................ [ 63%]
+......................................................................F. [ 70%]
+........................................................................ [ 77%]
+........................................................................ [ 84%]
+........................................................................ [ 91%]
+........................................................................ [ 98%]
+..............                                                           [100%]
+================================== FAILURES ===================================
+_ test_actual_sdk_model_selects_artifacts_parent_checks_and_publishes[confirm] _
+
+tmp_path = WindowsPath('D:/Users/luqianwu/AppData/Local/Temp/pytest-of-luqianwu/pytest-273/test_actual_sdk_model_selects_0')
+action = 'confirm'
+
+    @pytest.mark.parametrize('action',['confirm','cancel','revoke'])
+    def test_actual_sdk_model_selects_artifacts_parent_checks_and_publishes(tmp_path,action):
+        server=SlotsGateway('assets');server.RequestHandlerClass=AssetHandler
+        thread=threading.Thread(target=server.serve_forever,daemon=True);thread.start()
+        try:
+            app,sdk,body,a,b=prepared(tmp_path,server.server_port)
+            with TestClient(app,base_url=BASE,client=('127.0.0.1',1)) as client:
+                task=client.post('/api/v1/agent/tasks',json=body.model_dump(mode='json'),headers=H)
+                assert task.status_code==200,task.text;id=task.json()['id']
+                try:waiting=wait_task(client,id,'AWAITING_CONFIRMATION')
+                except AssertionError:
+                    codes=[]
+                    def scan(v):
+                        if isinstance(v,dict):
+                            if 'error' in v:codes.append(v['error'])
+                            for x in v.values():scan(x)
+                        elif isinstance(v,list):
+                            for x in v:scan(x)
+                        elif isinstance(v,str) and v.startswith('{'):
+                            try:scan(json.loads(v))
+                            except ValueError:pass
+                    for r in server.requests:scan(r)
+                    raise AssertionError(json.dumps({'step':server.step,'errors':server.errors,'tool_error_codes':codes,'phase':sdk.tasks[id].phase,'code':sdk.tasks[id].error_code})) from None
+                assert waiting['merge_task_id'] and waiting['result'] is None and not waiting['sql_executed']
+                merge_id=waiting['merge_task_id'];merge=client.get('/api/v1/agent/merges/'+merge_id).json()
+                assert len(sdk.merges.plans[merge_id].nodes)==3 and server.step==3
+                # SQL confirmation is never sufficient for a model merge proposal.
+                assert client.post(f'/api/v1/agent/tasks/{id}/confirm',json={'plan_hash':waiting['plan_hash'],'execution_generation':waiting['execution_generation'],'confirm_execute':True},headers=H).status_code==409
+                if action=='cancel':
+                    client.post(f'/api/v1/agent/tasks/{id}/cancel',json={},headers=H)
+                    assert sdk.merges.read(AUTH,merge_id).phase=='CANCELLED'
+                    assert not sdk.records[id].submitted
+                elif action=='revoke':
+                    a.s1_consent_active=False
+                    result=client.post(f'/api/v1/agent/merges/{merge_id}/confirm',json={'plan_hash':merge['plan_hash'],'generation':merge['generation'],'confirm_merge':True},headers=H)
+                    assert result.status_code==409 and sdk.merges.read(AUTH,merge_id).phase=='EXPIRED'
+                else:
+                    response=client.post(f'/api/v1/agent/merges/{merge_id}/confirm',json={'plan_hash':merge['plan_hash'],'generation':merge['generation'],'confirm_merge':True},headers=H)
+>                   assert response.status_code==200,response.text
+E                   AssertionError: {"code":"MERGE_TASK_EXPIRED","safe_message":"已有查询工件、授权或合并口径已变化；未执行新查询、未发布合并结果。","trace_id":"fca49580-2ab8-4d68-aee7-78a9cdb56317"}
+E                   assert 409 == 200
+E                    +  where 409 = <Response [409 Conflict]>.status_code
+
+services\api\tests\test_sdk_asset_bridge.py:105: AssertionError
+============================== warnings summary ===============================
+tests/test_capability_routing.py::test_model_copy_does_not_bypass_strict_context_validation
+  D:\Users\luqianwu\Desktop\智能问数\services\api\.venv\Lib\site-packages\pydantic\main.py:587: UserWarning: Pydantic serializer warnings:
+    PydanticSerializationUnexpectedValue(Expected `bool` - serialized value may not be as expected [field_name='permission_active', input_value=1, input_type=int])
+    return self.__pydantic_serializer__.to_json(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED services\api\tests\test_sdk_asset_bridge.py::test_actual_sdk_model_selects_artifacts_parent_checks_and_publishes[confirm]
+1 failed, 1021 passed, 1 warning in 817.60s (0:13:37)

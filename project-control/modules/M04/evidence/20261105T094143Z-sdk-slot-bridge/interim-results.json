@@ -1,0 +1,46 @@
+{
+  "status": "partial_checks_running",
+  "initial_sandbox": "pytest temp cleanup WinError5 and native pinned budget handle denied; requested bounded escalation, no product gate weakened",
+  "first_actual_sdk": {
+    "command": [
+      "services/api/.venv/Scripts/python.exe",
+      "-m",
+      "pytest",
+      "services/api/tests/test_sdk_slot_bridge.py",
+      "-q",
+      "--tb=short",
+      "-x"
+    ],
+    "exit_code": 1,
+    "passed": 1,
+    "failed": 1,
+    "cause": "Nested JSON Schema $defs inside slots did not resolve from tool root; actual time slot tool failed. Hoisted $defs to top-level MCP tool schema; no new scopes or relaxed assertions."
+  },
+  "time_rerun": {
+    "command": [
+      "services/api/.venv/Scripts/python.exe",
+      "-m",
+      "pytest",
+      "services/api/tests/test_sdk_slot_bridge.py",
+      "-q",
+      "--tb=short",
+      "-x",
+      "-k",
+      "time"
+    ],
+    "exit_code": 0,
+    "passed": 4,
+    "duration_seconds": 25.16
+  },
+  "pure_contract_probe": {
+    "exit_code": 0,
+    "passed": 3
+  },
+  "current_focused": "running actual SDK/Web synthetic regression",
+  "real_model": "not_run",
+  "default_latest": "not_run",
+  "extra_fees": false,
+  "install": false,
+  "git_write": false,
+  "code_fingerprint": "c7ba36ef535914ad3747c92efecb6db93f2cccc9e8a2ecc0fc05658197911d82"
+}

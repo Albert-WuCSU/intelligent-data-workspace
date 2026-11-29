@@ -1,0 +1,104 @@
+services/api/src/data_workspace/sdk_web_service.py:22: trailing whitespace.
++from .sdk_s1_context import assemble as assemble_s1, validate_current as validate_s1
+services/api/src/data_workspace/sdk_web_service.py:23: trailing whitespace.
++from .agent_v2_contracts import S1Denied
+services/api/src/data_workspace/sdk_web_service.py:110: trailing whitespace.
++    s1_bundle: object = field(default=None, repr=False)
+services/api/src/data_workspace/sdk_web_service.py:111: trailing whitespace.
++    s1_consent_active: bool = True
+services/api/src/data_workspace/sdk_web_service.py:112: trailing whitespace.
++    s1_stale_plan_hashes: set[str] = field(default_factory=set, repr=False)
+services/api/src/data_workspace/sdk_web_service.py:273: trailing whitespace.
++            budget_ids=[],
+services/api/src/data_workspace/sdk_web_service.py:275: trailing whitespace.
++        try:
+services/api/src/data_workspace/sdk_web_service.py:276: trailing whitespace.
++            self._prepare_s1(record)
+services/api/src/data_workspace/sdk_web_service.py:277: trailing whitespace.
++            record.budget_ids = await budget.reserve_sdk_task()
+services/api/src/data_workspace/sdk_web_service.py:278: trailing whitespace.
++        except Exception:
+services/api/src/data_workspace/sdk_web_service.py:279: trailing whitespace.
++            shutil.rmtree(runtime_root, ignore_errors=True)
+services/api/src/data_workspace/sdk_web_service.py:280: trailing whitespace.
++            raise
+services/api/src/data_workspace/sdk_web_service.py:340: trailing whitespace.
++    def _prepare_s1(self, record):
+services/api/src/data_workspace/sdk_web_service.py:341: trailing whitespace.
++        try:
+services/api/src/data_workspace/sdk_web_service.py:342: trailing whitespace.
++            record.s1_bundle = assemble_s1(self, record)
+services/api/src/data_workspace/sdk_web_service.py:343: trailing whitespace.
++        except (S1Denied, ValueError, TypeError):
+services/api/src/data_workspace/sdk_web_service.py:344: trailing whitespace.
++            raise PublicError(409, "SDK_CONTEXT_INVALID", "当前上下文合同不可用，未新增调用；请重新核对授权口径。") from None
+services/api/src/data_workspace/sdk_web_service.py:345: trailing whitespace.
++
+services/api/src/data_workspace/sdk_web_service.py:346: trailing whitespace.
++    def _validate_s1(self, record, schema=None, bundle=None):
+services/api/src/data_workspace/sdk_web_service.py:347: trailing whitespace.
++        try:
+services/api/src/data_workspace/sdk_web_service.py:348: trailing whitespace.
++            if record.s1_bundle is None:
+services/api/src/data_workspace/sdk_web_service.py:349: trailing whitespace.
++                raise S1Denied("S1_CONTEXT_MISSING")
+services/api/src/data_workspace/sdk_web_service.py:350: trailing whitespace.
++            return validate_s1(self, record, bundle or record.s1_bundle, schema)
+services/api/src/data_workspace/sdk_web_service.py:351: trailing whitespace.
++        except (S1Denied, ValueError, TypeError):
+services/api/src/data_workspace/sdk_web_service.py:352: trailing whitespace.
++            raise PublicError(409, "SDK_CONTEXT_EXPIRED", "上下文、同意或版本已变化；旧计划不可复用。") from None
+services/api/src/data_workspace/sdk_web_service.py:353: trailing whitespace.
++
+services/api/src/data_workspace/sdk_web_service.py:355: trailing whitespace.
++        self._validate_s1(record)
+services/api/src/data_workspace/sdk_web_service.py:462: trailing whitespace.
++        if record.task.plan_hash in record.s1_stale_plan_hashes:
+services/api/src/data_workspace/sdk_web_service.py:463: trailing whitespace.
++            record.task.plan_hash = None
+services/api/src/data_workspace/sdk_web_service.py:464: trailing whitespace.
++            record.task.plan = None
+services/api/src/data_workspace/sdk_web_service.py:465: trailing whitespace.
++            record.task.sql = None
+services/api/src/data_workspace/sdk_web_service.py:466: trailing whitespace.
++            record.confirmation_id = None
+services/api/src/data_workspace/sdk_web_service.py:467: trailing whitespace.
++            if record.task.phase == "AWAITING_CONFIRMATION":
+services/api/src/data_workspace/sdk_web_service.py:468: trailing whitespace.
++                record.task.phase = "PLANNING"
+services/api/src/data_workspace/sdk_web_service.py:517: trailing whitespace.
++        if (record.owner != self._owner(record.auth)
+services/api/src/data_workspace/sdk_web_service.py:518: trailing whitespace.
++                or record.task.execution_generation != self.generation
+services/api/src/data_workspace/sdk_web_service.py:519: trailing whitespace.
++                or record.task.conversation_id != record.body.conversation_id):
+services/api/src/data_workspace/sdk_web_service.py:520: trailing whitespace.
++            return False, "SDK_CONTEXT_EXPIRED"
+services/api/src/data_workspace/sdk_web_service.py:521: trailing whitespace.
++        if not record.s1_consent_active or record.body.accept_model_egress is not True:
+services/api/src/data_workspace/sdk_web_service.py:522: trailing whitespace.
++            return False, "SDK_CONTEXT_EXPIRED"
+services/api/src/data_workspace/sdk_web_service.py:567: trailing whitespace.
++        try:
+services/api/src/data_workspace/sdk_web_service.py:568: trailing whitespace.
++            self._validate_s1(record, schema)
+services/api/src/data_workspace/sdk_web_service.py:569: trailing whitespace.
++        except PublicError as exc:
+services/api/src/data_workspace/sdk_web_service.py:570: trailing whitespace.
++            return False, exc.code
+services/api/src/data_workspace/sdk_web_service.py:603: trailing whitespace.
++            self._validate_s1(record)
+services/api/src/data_workspace/sdk_web_service.py:668: trailing whitespace.
++            self._prepare_s1(record)
+services/api/src/data_workspace/sdk_web_service.py:669: trailing whitespace.
++            if record.task.plan_hash:
+services/api/src/data_workspace/sdk_web_service.py:670: trailing whitespace.
++                record.s1_stale_plan_hashes.add(record.task.plan_hash)
+services/api/src/data_workspace/sdk_web_service.py:671: trailing whitespace.
++            record.task.plan_hash = None
+services/api/src/data_workspace/sdk_web_service.py:672: trailing whitespace.
++            record.task.plan = None
+services/api/src/data_workspace/sdk_web_service.py:673: trailing whitespace.
++            record.task.sql = None
+services/api/src/data_workspace/sdk_web_service.py:674: trailing whitespace.
++            record.confirmation_id = None

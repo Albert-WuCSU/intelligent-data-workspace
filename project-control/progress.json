@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "revision": 208,
-  "updated_at": "2026-11-05T05:42:23.160914+00:00",
+  "revision": 266,
+  "updated_at": "2026-11-29T10:49:47.062286+00:00",
   "project": {
     "id": "universal-data-agent",
     "name": "通用企业智能数据分析平台",
@@ -7816,6 +7816,245 @@
             "project-control/modules/M04/plan.md",
             "project-control/prd/M04-B.md"
           ]
+        },
+        {
+          "id": "M04-S1-CONTRACTS",
+          "status": "done",
+          "paths": [
+            "services/api/src/data_workspace/agent_v2_contracts.py",
+            "services/api/tests/test_agent_v2_contracts.py",
+            "services/api/tests/fixtures/m04_s1_gold.json"
+          ],
+          "description": "M04-S1 strict offline RequestIntent/ContextEnvelope/TaskPlan and legacy bridge; 84 synthetic tests passed. No default API/SDK execution integration or new grants."
+        },
+        {
+          "id": "M04-S1-SERVICE-BINDING",
+          "status": "done",
+          "paths": [
+            "services/api/src/data_workspace/sdk_s1_context.py",
+            "services/api/src/data_workspace/sdk_web_service.py",
+            "services/api/tests/test_sdk_s1_context.py"
+          ],
+          "description": "Authenticated SDK task record→S1 grant/bundle, prebudget/config/live confirmation checks, clarification refresh and stale-plan tombstones. 101 focused pass; full CLI regression running. Projection is internal only; not sent to model or exposed via HTTP."
+        },
+        {
+          "id": "M04-S2-TIME-OFFLINE",
+          "status": "done",
+          "paths": [
+            "services/api/src/data_workspace/semantic_resolution.py",
+            "services/api/tests/test_semantic_resolution.py"
+          ],
+          "description": "S2 offline civil-time contract/resolver and synthetic gold cases; explicit approved timezone/calendar/cutoff, half-open UTC boundaries, DST/ambiguity checks. No SDK/query integration."
+        },
+        {
+          "id": "M04-S2-CATALOG-OFFLINE",
+          "status": "done",
+          "paths": [
+            "services/api/src/data_workspace/semantic_resolution.py",
+            "services/api/tests/test_semantic_resolution.py"
+          ],
+          "description": "Approved catalog/version/evidence and enum parent scope, multiple/unknown candidates fail closed. Offline only; no company defaults/ML/embeddings."
+        },
+        {
+          "id": "M04-PROGRESS-DIAGRAMS",
+          "status": "done",
+          "paths": [
+            "scripts/project_dashboard.py",
+            "scripts/check_project_dashboard.mjs",
+            "services/api/tests/test_project_dashboard.py",
+            "project-control/dashboard/template.html",
+            "project-control/dashboard/layout.json",
+            "view-project-progress.cmd"
+          ],
+          "description": "Standalone HTML architecture/progress with green checked steps, fluorescent user-accepted modules, sanitized state, one-click loopback refresh and safe snapshots. Separate from business workspace; no deployment/push."
+        },
+        {
+          "id": "M04-S2-COORDINATOR-GATES",
+          "status": "done",
+          "paths": [
+            "services/api/src/data_workspace/sdk_s2_coordinator.py",
+            "services/api/src/data_workspace/sdk_web_service.py",
+            "services/api/tests/test_sdk_s2_coordinator.py"
+          ],
+          "description": "S2-C1 internal trusted temporal authority+current semantic catalog/task receipts; S1-bound metric/dimension/time plan validation before confirmation/publication; no new SDK slot tool/HTTP/prompt. 27 service+35 offline tests passed; full regressions pending."
+        },
+        {
+          "id": "M04-S2-SLOT-BRIDGE",
+          "status": "done",
+          "paths": [
+            "services/api/src/data_workspace/sdk_slot_bridge.py",
+            "services/api/src/data_workspace/sdk_agent_backend.py",
+            "services/api/src/data_workspace/sdk_agent_runner.py",
+            "services/api/src/data_workspace/sdk_web_service.py",
+            "services/api/src/data_workspace/sdk_skills/data-query/SKILL.md",
+            "services/api/tests/test_sdk_slot_bridge.py"
+          ],
+          "description": "Web-only fixed governed slots tool+bounded workspace_slots_v1 IPC, Skill1.0.7/MCP1.0.2; actual SDK CLI+fake gateway+synthetic MCP clarification/reproposal/time/confirm/QA/publication checked in 854 backend regression. No real provider/default runtime/new authority inferred."
+        },
+        {
+          "id": "M04-S3-APPLICABILITY-CONTRACTS",
+          "status": "done",
+          "paths": [
+            "services/api/src/data_workspace/capability_routing.py",
+            "services/api/src/data_workspace/sdk_agent_backend.py",
+            "services/api/tests/test_capability_routing.py"
+          ],
+          "description": "S3-A1 versioned CapabilityManifest/RouteContext/opaque scoped token directory + conservative failure matrix. SDK _safe returns machine recovery without auto retry/resubmit/publish.55 focused pass; SDK capability selection/Skill retrieval not integrated yet."
+        },
+        {
+          "id": "M04-S3-ROUTING",
+          "status": "done",
+          "paths": [
+            "services/api/src/data_workspace/sdk_capability_gate.py",
+            "services/api/src/data_workspace/capability_routing.py",
+            "services/api/src/data_workspace/sdk_agent_backend.py",
+            "services/api/src/data_workspace/sdk_agent_runner.py",
+            "services/api/src/data_workspace/sdk_web_service.py",
+            "services/api/tests/test_sdk_capability_gate.py"
+          ],
+          "description": "Fixed Web SDK list/select capability gate, opaque scoped route tokens, dangerous proposal/confirm/execute/publish revalidation + parent scope/Skill receipt checks; actual L1/L2/denied synthetic SDK tests pass; final regression running. Final stable regression958/23 passed; finite local scope, no production or user module delivery."
+        },
+        {
+          "id": "M04-S3-SKILL-CATALOG",
+          "status": "done",
+          "paths": [
+            "services/api/src/data_workspace/sdk_capability_gate.py",
+            "services/api/src/data_workspace/sdk_agent_runner.py",
+            "services/api/src/data_workspace/sdk_skills/data-query/SKILL.md",
+            "services/api/tests/test_sdk_capability_gate.py"
+          ],
+          "description": "Reviewed one-entry description-first project Skill loader, no arbitrary file path, exact version/hash before every dangerous step. Skill1.0.8/Web tools1.0.3; default old governed path compatibility retained. Final stable regression958/23 passed; finite local scope, no production or user module delivery."
+        },
+        {
+          "id": "M04-S4-MERGE-OFFLINE",
+          "status": "done",
+          "paths": [
+            "services/api/src/data_workspace/asset_merge.py",
+            "services/api/tests/test_asset_merge.py"
+          ],
+          "description": "Offline max4 verified backend asset arithmetic: explicit identical ACL/source/semantic/unit/grain/keys, adjacent disjoint sum, equal-length comparisons, same-period ratio, zero/negative denominator/QA warnings. No actual asset service/scheduler/query/Python sandbox/model or publication.30 gold pass. Final stable regression958/23 passed; finite local scope, no production or user module delivery."
+        },
+        {
+          "id": "M04-S4-SESSION-MERGE",
+          "status": "done",
+          "paths": [
+            "services/api/src/data_workspace/merge_tasks.py",
+            "services/api/src/data_workspace/agent_routes.py",
+            "services/api/src/data_workspace/sdk_web_service.py",
+            "services/api/tests/test_merge_tasks.py"
+          ],
+          "description": "Actual published SDK task records→owner/conversation/source/complete metric/time/QA-bound artifact handles→max4 TaskPlan nodes→explicit merge confirmation/live metadata→bounded arithmetic QA/publication receipt. Backend session only, no SQL/model or user-signed assets. Final stable975/25 and6 real React/API synthetic browser checks passed. Does not implement model-autonomous SDK multi-result bridge or entire M04 delivery."
+        },
+        {
+          "id": "M04-S4-MERGE-UI",
+          "status": "done",
+          "paths": [
+            "apps/web/src/MergeTaskPanel.tsx",
+            "apps/web/src/AgentTaskCard.tsx",
+            "apps/web/src/api.ts",
+            "apps/web/src/mergeTaskPanel.test.tsx",
+            "apps/web/src/styles.css",
+            "contracts/openapi.json",
+            "apps/web/src/api.generated.ts"
+          ],
+          "description": "Business existing result reuse panel, chosen operation/order and explicit confirmation; result table/quality/provenance, cancel/status/recovery. Generated schemas from Pydantic, no new model/data egress. Not SDK autonomous multi-query planning. Final stable975/25 and6 real React/API synthetic browser checks passed. Does not implement model-autonomous SDK multi-result bridge or entire M04 delivery."
+        },
+        {
+          "id": "M04-S4-SDK-EXISTING-ASSETS",
+          "status": "done",
+          "paths": [
+            "services/api/src/data_workspace/sdk_asset_bridge.py",
+            "services/api/src/data_workspace/sdk_agent_backend.py",
+            "services/api/src/data_workspace/sdk_agent_runner.py",
+            "services/api/src/data_workspace/sdk_web_service.py",
+            "services/api/src/data_workspace/sdk_skills/data-query/SKILL.md",
+            "services/api/tests/test_sdk_asset_bridge.py",
+            "services/api/src/data_workspace/agent_contracts.py",
+            "apps/web/src/MergeTaskPanel.tsx",
+            "apps/web/src/AgentTaskCard.tsx",
+            "apps/web/src/api.generated.ts",
+            "contracts/openapi.json"
+          ],
+          "description": "Finite SDK model chooses existing authorized same-session artifacts/operation→parent serialTaskPlan/ACL→explicit usermergeconfirm→QA/publication receipt→authoritative parentrows.983/26 stable full+7 actual UI passed; Skill1.0.9/MCP1.0.4. Not autonomous NEW-queryDAG or completeM04. No real model/default runtime/fee/data change."
+        },
+        {
+          "id": "M04-S4-QUERY-COORDINATOR",
+          "status": "done",
+          "paths": [
+            "services/api/src/data_workspace/query_batch.py",
+            "services/api/src/data_workspace/sdk_web_service.py",
+            "services/api/tests/test_query_batch.py"
+          ],
+          "description": "Internal new-query coordinator with canonical single-source UTC2-3child+merge boundedDAG, trusted remaining tool/meta/wall admission, explicit batchconfirm, actualMCP serial queries/QA/currentcontext rechecks and merge receipts.1014/26 stable full31coretests pass. No new model call/reservation. Actual SDKbudget pause/toolIPC/confirmationUI adapter not wired; live model-loop refused until adapter exists. Not completeM04."
+        },
+        {
+          "id": "M04-S4-SDK-BATCH-BRIDGE",
+          "status": "done",
+          "paths": [
+            "services/api/src/data_workspace/sdk_batch_bridge.py",
+            "services/api/src/data_workspace/query_batch.py",
+            "services/api/src/data_workspace/sdk_agent_backend.py",
+            "services/api/src/data_workspace/sdk_agent_runner.py",
+            "services/api/src/data_workspace/sdk_web_service.py",
+            "services/api/src/data_workspace/sdk_skills/data-query/SKILL.md",
+            "services/api/src/data_workspace/agent_routes.py",
+            "services/api/src/data_workspace/agent_contracts.py",
+            "services/api/tests/test_sdk_batch_bridge.py",
+            "apps/web/src/QueryBatchPanel.tsx",
+            "apps/web/src/AgentTaskCard.tsx",
+            "apps/web/src/api.ts",
+            "apps/web/src/api.generated.ts",
+            "contracts/openapi.json"
+          ],
+          "description": "Finite Web fixedbatchtool+actualSdkBudget counters/deadline/Skillscope at single-flight pause; parent canonicalUTC currentS1/max4serialquery+merge admission, independent userwholeplanconfirm, actualMCP childQA/mergepublication and counterreturn.1023/27 stable full9newtests+8actualSDKReactUI passed. Skill1.0.10/tool1.0.5. No extra model/fee reservations or production/userdelivery."
+        },
+        {
+          "id": "M04-QF-UI",
+          "status": "pending",
+          "paths": [
+            "project-control/modules/M04/QUESTION_FIRST_ATTACHMENTS_PLAN.md"
+          ],
+          "description": "自然语言首问 · 无预选项；D086规划，implementation not_run，不以旧测试或文档标done。"
+        },
+        {
+          "id": "M04-QF-ROUTE",
+          "status": "pending",
+          "paths": [
+            "project-control/modules/M04/QUESTION_FIRST_ATTACHMENTS_PLAN.md"
+          ],
+          "description": "自主选源与任务分流；D086规划，implementation not_run，不以旧测试或文档标done。"
+        },
+        {
+          "id": "M04-QF-KNOWLEDGE",
+          "status": "pending",
+          "paths": [
+            "project-control/modules/M04/QUESTION_FIRST_ATTACHMENTS_PLAN.md"
+          ],
+          "description": "知识证据兼容端口；D086规划，implementation not_run，不以旧测试或文档标done。"
+        },
+        {
+          "id": "M04-QF-ATTACH",
+          "status": "pending",
+          "paths": [
+            "project-control/modules/M04/QUESTION_FIRST_ATTACHMENTS_PLAN.md"
+          ],
+          "description": "任务附件与临时关系；D086规划，implementation not_run，不以旧测试或文档标done。"
+        },
+        {
+          "id": "M04B-BUDGET-EXT-80",
+          "status": "done",
+          "paths": [
+            "services/api/src/data_workspace/model_budget.py",
+            "services/api/src/data_workspace/model_routes.py",
+            "services/api/tests/test_model_budget.py",
+            "apps/web/src/ModelServiceReadiness.tsx",
+            "tests/remote-onboarding.spec.mjs",
+            "contracts/openapi.json",
+            "apps/web/src/api.generated.ts",
+            "project-control/modules/M04/plan.md",
+            "project-control/modules/M04/evidence/20261112T-budget-extension/results.json"
+          ],
+          "description": "D053 campaign 60/$15 -> 80/$20；旧账本事务内迁移保留60条预留；预算耗尽next_action/UI状态明确要求用户决定；预算专项17、前端27、types/build/pip通过；完整回归与真实模型复测待用户重启后执行。"
         }
       ],
       "tests": [
@@ -7863,7 +8102,7 @@
         {
           "id": "sdk-full-regression",
           "required": true,
-          "status": "passed",
+          "status": "stale",
           "environment": "local",
           "integration": "real",
           "command": [
@@ -7879,7 +8118,9 @@
           "log": "project-control/modules/M04/evidence/20261105T024331Z/results.json",
           "evidence_id": "M04B-A22-FINAL-CHECK",
           "cwd": ".",
-          "note": "669backend/23frontend/45browser/types/build/pip/source-stability passed. SDK fake gateway real synthetic MCP; UI-only mock labelled. Real/model/default latest runtime/production not_run."
+          "note": "669backend/23frontend/45browser/types/build/pip/source-stability passed. SDK fake gateway real synthetic MCP; UI-only mock labelled. Real/model/default latest runtime/production not_run.",
+          "previous_status": "passed",
+          "stale_reason": "2026-11-10 handoff found source drift from tested snapshot; no product rerun this turn."
         },
         {
           "id": "sdk-package-offline-resolution",
@@ -8043,7 +8284,7 @@
         {
           "id": "model-picker-full-regression",
           "required": true,
-          "status": "passed",
+          "status": "stale",
           "environment": "local",
           "integration": "real",
           "command": [
@@ -8057,12 +8298,14 @@
           "exit_code": 0,
           "code_fingerprint": "aebfe103dee3537d5214e67cf73e9ee954c19e71ed4b54e0c0cfb29b3fe36e7b",
           "log": "project-control/modules/M04/evidence/20261103T101648Z/results.json",
-          "evidence_id": "M04-MODEL-PICKER-FULL-20261103"
+          "evidence_id": "M04-MODEL-PICKER-FULL-20261103",
+          "previous_status": "passed",
+          "stale_reason": "2026-11-10 handoff found source drift from tested snapshot; no product rerun this turn."
         },
         {
           "id": "model-picker-browser",
           "required": true,
-          "status": "passed",
+          "status": "stale",
           "environment": "local",
           "integration": "real",
           "command": [
@@ -8076,12 +8319,14 @@
           "exit_code": 0,
           "code_fingerprint": "aebfe103dee3537d5214e67cf73e9ee954c19e71ed4b54e0c0cfb29b3fe36e7b",
           "log": "project-control/modules/M04/evidence/20261103T101648Z/browser.txt",
-          "evidence_id": "M04-MODEL-PICKER-FULL-20261103"
+          "evidence_id": "M04-MODEL-PICKER-FULL-20261103",
+          "previous_status": "passed",
+          "stale_reason": "2026-11-10 handoff found source drift from tested snapshot; no product rerun this turn."
         },
         {
           "id": "sdk-web-binding-focused",
           "required": true,
-          "status": "passed",
+          "status": "stale",
           "environment": "local",
           "integration": "real",
           "command": [
@@ -8095,12 +8340,14 @@
           "exit_code": 0,
           "code_fingerprint": "1fd8ffff644261a56caf5c6abcfa1b55895a9fa6d3b4c29a5a6952a282fcc628",
           "log": "project-control/modules/M04/evidence/20261104T032252Z/backend.txt",
-          "evidence_id": "M04-SDK-WEB-BINDING-FULL-20261104"
+          "evidence_id": "M04-SDK-WEB-BINDING-FULL-20261104",
+          "previous_status": "passed",
+          "stale_reason": "2026-11-10 handoff found source drift from tested snapshot; no product rerun this turn."
         },
         {
           "id": "sdk-web-binding-full-regression",
           "required": true,
-          "status": "passed",
+          "status": "stale",
           "environment": "local",
           "integration": "real",
           "command": [
@@ -8114,12 +8361,14 @@
           "exit_code": 0,
           "code_fingerprint": "1fd8ffff644261a56caf5c6abcfa1b55895a9fa6d3b4c29a5a6952a282fcc628",
           "log": "project-control/modules/M04/evidence/20261104T032252Z/results.json",
-          "evidence_id": "M04-SDK-WEB-BINDING-FULL-20261104"
+          "evidence_id": "M04-SDK-WEB-BINDING-FULL-20261104",
+          "previous_status": "passed",
+          "stale_reason": "2026-11-10 handoff found source drift from tested snapshot; no product rerun this turn."
         },
         {
           "id": "sdk-web-binding-browser",
           "required": true,
-          "status": "passed",
+          "status": "stale",
           "environment": "local",
           "integration": "real",
           "command": [
@@ -8133,7 +8382,9 @@
           "exit_code": 0,
           "code_fingerprint": "1fd8ffff644261a56caf5c6abcfa1b55895a9fa6d3b4c29a5a6952a282fcc628",
           "log": "project-control/modules/M04/evidence/20261104T032252Z/browser.txt",
-          "evidence_id": "M04-SDK-WEB-BINDING-FULL-20261104"
+          "evidence_id": "M04-SDK-WEB-BINDING-FULL-20261104",
+          "previous_status": "passed",
+          "stale_reason": "2026-11-10 handoff found source drift from tested snapshot; no product rerun this turn."
         },
         {
           "id": "sdk-web-real-deepseek",
@@ -8149,7 +8400,7 @@
         {
           "id": "agentic-sql-filters",
           "required": true,
-          "status": "passed",
+          "status": "stale",
           "environment": "local",
           "integration": "real",
           "command": [
@@ -8163,12 +8414,14 @@
           "exit_code": 0,
           "code_fingerprint": "1850298d4ecc5fcb66ebb031d0ae03022bbaff32bdbc45de4a4dcd83d375e144",
           "log": "project-control/modules/M04/evidence/20261104T062640Z/backend.txt",
-          "evidence_id": "M04-AGENTIC-SQL-A1-FULL-20261104"
+          "evidence_id": "M04-AGENTIC-SQL-A1-FULL-20261104",
+          "previous_status": "passed",
+          "stale_reason": "2026-11-10 handoff found source drift from tested snapshot; no product rerun this turn."
         },
         {
           "id": "agentic-sql-a1-sdk-web",
           "required": true,
-          "status": "passed",
+          "status": "stale",
           "environment": "local",
           "integration": "real",
           "command": [
@@ -8182,12 +8435,14 @@
           "exit_code": 0,
           "code_fingerprint": "1850298d4ecc5fcb66ebb031d0ae03022bbaff32bdbc45de4a4dcd83d375e144",
           "log": "project-control/modules/M04/evidence/20261104T062640Z/backend.txt",
-          "evidence_id": "M04-AGENTIC-SQL-A1-FULL-20261104"
+          "evidence_id": "M04-AGENTIC-SQL-A1-FULL-20261104",
+          "previous_status": "passed",
+          "stale_reason": "2026-11-10 handoff found source drift from tested snapshot; no product rerun this turn."
         },
         {
           "id": "agentic-sql-a1-full-regression",
           "required": true,
-          "status": "passed",
+          "status": "stale",
           "environment": "local",
           "integration": "real",
           "command": [
@@ -8201,12 +8456,14 @@
           "exit_code": 0,
           "code_fingerprint": "1850298d4ecc5fcb66ebb031d0ae03022bbaff32bdbc45de4a4dcd83d375e144",
           "log": "project-control/modules/M04/evidence/20261104T062640Z/results.json",
-          "evidence_id": "M04-AGENTIC-SQL-A1-FULL-20261104"
+          "evidence_id": "M04-AGENTIC-SQL-A1-FULL-20261104",
+          "previous_status": "passed",
+          "stale_reason": "2026-11-10 handoff found source drift from tested snapshot; no product rerun this turn."
         },
         {
           "id": "agentic-sql-a1-browser",
           "required": true,
-          "status": "passed",
+          "status": "stale",
           "environment": "local",
           "integration": "real",
           "command": [
@@ -8220,7 +8477,9 @@
           "exit_code": 0,
           "code_fingerprint": "1850298d4ecc5fcb66ebb031d0ae03022bbaff32bdbc45de4a4dcd83d375e144",
           "log": "project-control/modules/M04/evidence/20261104T062640Z/browser.txt",
-          "evidence_id": "M04-AGENTIC-SQL-A1-FULL-20261104"
+          "evidence_id": "M04-AGENTIC-SQL-A1-FULL-20261104",
+          "previous_status": "passed",
+          "stale_reason": "2026-11-10 handoff found source drift from tested snapshot; no product rerun this turn."
         },
         {
           "id": "agentic-sql-a1-real-model",
@@ -8257,7 +8516,7 @@
         {
           "id": "sdk-web-reliability-full",
           "required": true,
-          "status": "passed",
+          "status": "stale",
           "environment": "local",
           "integration": "real",
           "command": [
@@ -8273,12 +8532,14 @@
           "code_fingerprint": "5affed8ff4be07d2e1e5086a81be2233cd41060ec98399140554458213495543",
           "evidence_id": "M04B-A22-FINAL-CHECK",
           "log": "project-control/modules/M04/evidence/20261105T024331Z/results.json",
-          "note": "669backend/23frontend/45browser/types/build/pip/source-stability passed. SDK fake gateway real synthetic MCP; UI-only mock labelled. Real/model/default latest runtime/production not_run."
+          "note": "669backend/23frontend/45browser/types/build/pip/source-stability passed. SDK fake gateway real synthetic MCP; UI-only mock labelled. Real/model/default latest runtime/production not_run.",
+          "previous_status": "passed",
+          "stale_reason": "2026-11-10 handoff found source drift from tested snapshot; no product rerun this turn."
         },
         {
           "id": "agentic-conversation-a2-full",
           "required": true,
-          "status": "passed",
+          "status": "stale",
           "environment": "local",
           "integration": "unit",
           "exit_code": 0,
@@ -8293,7 +8554,9 @@
           "code_fingerprint": "5affed8ff4be07d2e1e5086a81be2233cd41060ec98399140554458213495543",
           "evidence_id": "M04B-A22-FINAL-CHECK",
           "log": "project-control/modules/M04/evidence/20261105T024331Z/results.json",
-          "note": "669backend/23frontend/45browser/types/build/pip/source-stability passed. SDK fake gateway real synthetic MCP; UI-only mock labelled. Real/model/default latest runtime/production not_run."
+          "note": "669backend/23frontend/45browser/types/build/pip/source-stability passed. SDK fake gateway real synthetic MCP; UI-only mock labelled. Real/model/default latest runtime/production not_run.",
+          "previous_status": "passed",
+          "stale_reason": "2026-11-10 handoff found source drift from tested snapshot; no product rerun this turn."
         },
         {
           "id": "agentic-conversation-a2-real-deepseek",
@@ -8314,18 +8577,20 @@
           ],
           "cwd": ".",
           "exit_code": 0,
-          "status": "passed",
+          "status": "stale",
           "environment": "local",
           "integration": "unit",
           "code_fingerprint": "5affed8ff4be07d2e1e5086a81be2233cd41060ec98399140554458213495543",
           "log": "project-control/modules/M04/evidence/20261105T024331Z/results.json",
           "evidence_id": "M04B-A22-FINAL-CHECK",
-          "note": "669backend/23frontend/45browser/types/build/pip/source-stability passed. SDK fake gateway real synthetic MCP; UI-only mock labelled. Real/model/default latest runtime/production not_run."
+          "note": "669backend/23frontend/45browser/types/build/pip/source-stability passed. SDK fake gateway real synthetic MCP; UI-only mock labelled. Real/model/default latest runtime/production not_run.",
+          "previous_status": "passed",
+          "stale_reason": "2026-11-10 handoff found source drift from tested snapshot; no product rerun this turn."
         },
         {
           "id": "agent-conventional-dialogue-a21-full",
           "required": true,
-          "status": "passed",
+          "status": "stale",
           "environment": "local",
           "integration": "unit",
           "exit_code": 0,
@@ -8340,7 +8605,9 @@
           "evidence_id": "M04B-A22-FINAL-CHECK",
           "log": "project-control/modules/M04/evidence/20261105T024331Z/results.json",
           "note": "669backend/23frontend/45browser/types/build/pip/source-stability passed. SDK fake gateway real synthetic MCP; UI-only mock labelled. Real/model/default latest runtime/production not_run.",
-          "cwd": "."
+          "cwd": ".",
+          "previous_status": "passed",
+          "stale_reason": "2026-11-10 handoff found source drift from tested snapshot; no product rerun this turn."
         },
         {
           "id": "agent-conventional-dialogue-default-live",
@@ -8353,7 +8620,7 @@
         {
           "id": "agent-a3-m1-full",
           "required": true,
-          "status": "passed",
+          "status": "stale",
           "environment": "local",
           "integration": "unit",
           "exit_code": 0,
@@ -8368,7 +8635,9 @@
           "code_fingerprint": "5affed8ff4be07d2e1e5086a81be2233cd41060ec98399140554458213495543",
           "evidence_id": "M04B-A22-FINAL-CHECK",
           "log": "project-control/modules/M04/evidence/20261105T024331Z/results.json",
-          "note": "669backend/23frontend/45browser/types/build/pip/source-stability passed. SDK fake gateway real synthetic MCP; UI-only mock labelled. Real/model/default latest runtime/production not_run."
+          "note": "669backend/23frontend/45browser/types/build/pip/source-stability passed. SDK fake gateway real synthetic MCP; UI-only mock labelled. Real/model/default latest runtime/production not_run.",
+          "previous_status": "passed",
+          "stale_reason": "2026-11-10 handoff found source drift from tested snapshot; no product rerun this turn."
         },
         {
           "id": "agent-a3-m1-real-model",
@@ -8388,7 +8657,7 @@
         {
           "id": "agent-public-intent-a22-full",
           "required": true,
-          "status": "passed",
+          "status": "stale",
           "environment": "local",
           "integration": "unit",
           "exit_code": 0,
@@ -8403,7 +8672,9 @@
           "code_fingerprint": "5affed8ff4be07d2e1e5086a81be2233cd41060ec98399140554458213495543",
           "evidence_id": "M04B-A22-FINAL-CHECK",
           "log": "project-control/modules/M04/evidence/20261105T024331Z/results.json",
-          "note": "669backend/23frontend/45browser/types/build/pip/source-stability passed. SDK fake gateway real synthetic MCP; UI-only mock labelled. Real/model/default latest runtime/production not_run."
+          "note": "669backend/23frontend/45browser/types/build/pip/source-stability passed. SDK fake gateway real synthetic MCP; UI-only mock labelled. Real/model/default latest runtime/production not_run.",
+          "previous_status": "passed",
+          "stale_reason": "2026-11-10 handoff found source drift from tested snapshot; no product rerun this turn."
         },
         {
           "id": "agent-public-intent-default-live",
@@ -8419,7 +8690,520 @@
           "status": "not_run",
           "environment": "local",
           "integration": "unit",
-          "note": "D080 adds planning only; RequestIntent/TemporalResolver/TaskPlan/ContextEnvelope/capability contracts not implemented by docs."
+          "note": "Finite minimum S1-S4 contracts/SDK capability/skills/slots/existingasset/newbatch budget/confirmation/queryQA/merge checked. Broader enterpriseauthorities/calendarcutoffenum management/RAG/nonUTC/realprovider/defaultlatest/userdelivery not_run; whole enterpriseV2/AC06 not automatically verified."
+        },
+        {
+          "id": "m04-s1-offline-contracts",
+          "required": true,
+          "status": "passed",
+          "environment": "local",
+          "integration": "unit",
+          "command": [
+            "services/api/.venv/Scripts/python.exe",
+            "-m",
+            "pytest",
+            "services/api/tests/test_agent_v2_contracts.py",
+            "-q"
+          ],
+          "exit_code": 0,
+          "code_fingerprint": "46bd1044130feb5332de708d52bbd38c16e1128cb6a926fae45e39769bbe3802",
+          "evidence_id": "M04-S1-FOCUSED"
+        },
+        {
+          "id": "m04-s1-full-nonbrowser",
+          "required": true,
+          "status": "stale",
+          "environment": "local",
+          "integration": "unit",
+          "command": [
+            "services/api/.venv/Scripts/python.exe",
+            "scripts/check.py",
+            "--module",
+            "M04"
+          ],
+          "exit_code": 0,
+          "code_fingerprint": "46bd1044130feb5332de708d52bbd38c16e1128cb6a926fae45e39769bbe3802",
+          "evidence_id": "M04-S1-FULL",
+          "note": "753 backend/23 frontend/types/build/pip/source-stability pass. Existing SDK fake gateway + real synthetic MCP tests retained. Browser/default latest/real Claude/production not_run.",
+          "previous_status": "passed",
+          "stale_reason": "2026-11-10 handoff found source drift from tested snapshot; no product rerun this turn."
+        },
+        {
+          "id": "m04-s1-governed-sdk-integration",
+          "required": true,
+          "status": "stale",
+          "environment": "local",
+          "integration": "real",
+          "note": "Stable1023backend/27frontend/types/build/pip/source-stability; actualSDKCLI/fakeMessages/ownedMCP finite S1-S4 single-source canonicalUTC max2-3independentquery+1merge, actualbudget snapshot/singleflight/userwholeplanconfirmation/childQA/publication. Current8realReact/SDK/API/MCPUI separateproof, not45businessbrowser/defaultlatest/realprovider/userresearch/production. Broader arbitrarygraphs/enterpriseauthorities/RAG/nonUTC not implemented by this test.",
+          "command": [
+            "services/api/.venv/Scripts/python.exe",
+            "scripts/check.py",
+            "--module",
+            "M04"
+          ],
+          "exit_code": 0,
+          "code_fingerprint": "ca17f462058028b545c86ae6d018931035b6c2c0fd39793aec465b80959d953a",
+          "evidence_id": "M04-SDK-NEW-BATCH-FINAL-FULL",
+          "previous_status": "passed",
+          "stale_reason": "2026-11-10 handoff found source drift from tested snapshot; no product rerun this turn."
+        },
+        {
+          "id": "m04-s1-service-full-nonbrowser",
+          "required": true,
+          "status": "stale",
+          "environment": "local",
+          "integration": "real",
+          "command": [
+            "services/api/.venv/Scripts/python.exe",
+            "scripts/check.py",
+            "--module",
+            "M04"
+          ],
+          "exit_code": 0,
+          "code_fingerprint": "ca17f462058028b545c86ae6d018931035b6c2c0fd39793aec465b80959d953a",
+          "evidence_id": "M04-SDK-NEW-BATCH-FINAL-FULL",
+          "note": "Stable1023backend/27frontend/types/build/pip/source-stability; actualSDKCLI/fakeMessages/ownedMCP finite S1-S4 single-source canonicalUTC max2-3independentquery+1merge, actualbudget snapshot/singleflight/userwholeplanconfirmation/childQA/publication. Current8realReact/SDK/API/MCPUI separateproof, not45businessbrowser/defaultlatest/realprovider/userresearch/production. Broader arbitrarygraphs/enterpriseauthorities/RAG/nonUTC not implemented by this test.",
+          "previous_status": "passed",
+          "stale_reason": "2026-11-10 handoff found source drift from tested snapshot; no product rerun this turn."
+        },
+        {
+          "id": "m04-s2-offline-resolution",
+          "required": true,
+          "status": "stale",
+          "environment": "local",
+          "integration": "unit",
+          "command": [
+            "services/api/.venv/Scripts/python.exe",
+            "scripts/check.py",
+            "--module",
+            "M04"
+          ],
+          "exit_code": 0,
+          "code_fingerprint": "ca17f462058028b545c86ae6d018931035b6c2c0fd39793aec465b80959d953a",
+          "evidence_id": "M04-SDK-NEW-BATCH-FINAL-FULL",
+          "note": "Stable1023backend/27frontend/types/build/pip/source-stability; actualSDKCLI/fakeMessages/ownedMCP finite S1-S4 single-source canonicalUTC max2-3independentquery+1merge, actualbudget snapshot/singleflight/userwholeplanconfirmation/childQA/publication. Current8realReact/SDK/API/MCPUI separateproof, not45businessbrowser/defaultlatest/realprovider/userresearch/production. Broader arbitrarygraphs/enterpriseauthorities/RAG/nonUTC not implemented by this test.",
+          "previous_status": "passed",
+          "stale_reason": "2026-11-10 handoff found source drift from tested snapshot; no product rerun this turn."
+        },
+        {
+          "id": "project-progress-diagrams-contracts",
+          "required": true,
+          "status": "stale",
+          "environment": "local",
+          "integration": "unit",
+          "command": [
+            "services/api/.venv/Scripts/python.exe",
+            "scripts/check.py",
+            "--module",
+            "M04"
+          ],
+          "exit_code": 0,
+          "code_fingerprint": "ca17f462058028b545c86ae6d018931035b6c2c0fd39793aec465b80959d953a",
+          "evidence_id": "M04-SDK-NEW-BATCH-FINAL-FULL",
+          "note": "Stable1023backend/27frontend/types/build/pip/source-stability; actualSDKCLI/fakeMessages/ownedMCP finite S1-S4 single-source canonicalUTC max2-3independentquery+1merge, actualbudget snapshot/singleflight/userwholeplanconfirmation/childQA/publication. Current8realReact/SDK/API/MCPUI separateproof, not45businessbrowser/defaultlatest/realprovider/userresearch/production. Broader arbitrarygraphs/enterpriseauthorities/RAG/nonUTC not implemented by this test.",
+          "previous_status": "passed",
+          "stale_reason": "2026-11-10 handoff found source drift from tested snapshot; no product rerun this turn."
+        },
+        {
+          "id": "m04-s2-governed-integration",
+          "required": true,
+          "status": "stale",
+          "environment": "local",
+          "integration": "real",
+          "note": "Stable1023backend/27frontend/types/build/pip/source-stability; actualSDKCLI/fakeMessages/ownedMCP finite S1-S4 single-source canonicalUTC max2-3independentquery+1merge, actualbudget snapshot/singleflight/userwholeplanconfirmation/childQA/publication. Current8realReact/SDK/API/MCPUI separateproof, not45businessbrowser/defaultlatest/realprovider/userresearch/production. Broader arbitrarygraphs/enterpriseauthorities/RAG/nonUTC not implemented by this test.",
+          "command": [
+            "services/api/.venv/Scripts/python.exe",
+            "scripts/check.py",
+            "--module",
+            "M04"
+          ],
+          "exit_code": 0,
+          "code_fingerprint": "ca17f462058028b545c86ae6d018931035b6c2c0fd39793aec465b80959d953a",
+          "evidence_id": "M04-SDK-NEW-BATCH-FINAL-FULL",
+          "previous_status": "passed",
+          "stale_reason": "2026-11-10 handoff found source drift from tested snapshot; no product rerun this turn."
+        },
+        {
+          "id": "project-progress-diagrams-browser",
+          "required": true,
+          "status": "passed",
+          "environment": "local",
+          "integration": "real",
+          "command": [
+            "node",
+            "scripts/check_project_dashboard.mjs",
+            "<project-root>",
+            "<diagram-evidence>"
+          ],
+          "exit_code": 0,
+          "code_fingerprint": "06eda066e39fa6ac93168a90ee0c9ae3bd4bdf48e3c022ddcdb37c6310977512",
+          "evidence_id": "M04-DIAGRAM-BROWSER",
+          "note": "7 independent file-page UI checks using verified existing Chrome. Not the old 45 business-browser suite, not user research; current diagram 5 actual live-page checks also pass."
+        },
+        {
+          "id": "m04-s2-coordinator-gates",
+          "required": true,
+          "status": "stale",
+          "environment": "local",
+          "integration": "real",
+          "command": [
+            "services/api/.venv/Scripts/python.exe",
+            "scripts/check.py",
+            "--module",
+            "M04"
+          ],
+          "exit_code": 0,
+          "code_fingerprint": "ca17f462058028b545c86ae6d018931035b6c2c0fd39793aec465b80959d953a",
+          "evidence_id": "M04-SDK-NEW-BATCH-FINAL-FULL",
+          "note": "Stable1023backend/27frontend/types/build/pip/source-stability; actualSDKCLI/fakeMessages/ownedMCP finite S1-S4 single-source canonicalUTC max2-3independentquery+1merge, actualbudget snapshot/singleflight/userwholeplanconfirmation/childQA/publication. Current8realReact/SDK/API/MCPUI separateproof, not45businessbrowser/defaultlatest/realprovider/userresearch/production. Broader arbitrarygraphs/enterpriseauthorities/RAG/nonUTC not implemented by this test.",
+          "previous_status": "passed",
+          "stale_reason": "2026-11-10 handoff found source drift from tested snapshot; no product rerun this turn."
+        },
+        {
+          "id": "m04-s2-slot-bridge-full",
+          "required": true,
+          "status": "stale",
+          "environment": "local",
+          "integration": "real",
+          "command": [
+            "services/api/.venv/Scripts/python.exe",
+            "scripts/check.py",
+            "--module",
+            "M04"
+          ],
+          "exit_code": 0,
+          "code_fingerprint": "ca17f462058028b545c86ae6d018931035b6c2c0fd39793aec465b80959d953a",
+          "evidence_id": "M04-SDK-NEW-BATCH-FINAL-FULL",
+          "note": "Stable1023backend/27frontend/types/build/pip/source-stability; actualSDKCLI/fakeMessages/ownedMCP finite S1-S4 single-source canonicalUTC max2-3independentquery+1merge, actualbudget snapshot/singleflight/userwholeplanconfirmation/childQA/publication. Current8realReact/SDK/API/MCPUI separateproof, not45businessbrowser/defaultlatest/realprovider/userresearch/production. Broader arbitrarygraphs/enterpriseauthorities/RAG/nonUTC not implemented by this test.",
+          "previous_status": "passed",
+          "stale_reason": "2026-11-10 handoff found source drift from tested snapshot; no product rerun this turn."
+        },
+        {
+          "id": "m04-s3-contracts",
+          "required": true,
+          "status": "stale",
+          "environment": "local",
+          "integration": "unit",
+          "command": [
+            "services/api/.venv/Scripts/python.exe",
+            "scripts/check.py",
+            "--module",
+            "M04"
+          ],
+          "exit_code": 0,
+          "code_fingerprint": "ca17f462058028b545c86ae6d018931035b6c2c0fd39793aec465b80959d953a",
+          "evidence_id": "M04-SDK-NEW-BATCH-FINAL-FULL",
+          "note": "Stable1023backend/27frontend/types/build/pip/source-stability; actualSDKCLI/fakeMessages/ownedMCP finite S1-S4 single-source canonicalUTC max2-3independentquery+1merge, actualbudget snapshot/singleflight/userwholeplanconfirmation/childQA/publication. Current8realReact/SDK/API/MCPUI separateproof, not45businessbrowser/defaultlatest/realprovider/userresearch/production. Broader arbitrarygraphs/enterpriseauthorities/RAG/nonUTC not implemented by this test.",
+          "previous_status": "passed",
+          "stale_reason": "2026-11-10 handoff found source drift from tested snapshot; no product rerun this turn."
+        },
+        {
+          "id": "m04-s3-routing",
+          "required": true,
+          "status": "stale",
+          "environment": "local",
+          "integration": "real",
+          "note": "Stable1023backend/27frontend/types/build/pip/source-stability; actualSDKCLI/fakeMessages/ownedMCP finite S1-S4 single-source canonicalUTC max2-3independentquery+1merge, actualbudget snapshot/singleflight/userwholeplanconfirmation/childQA/publication. Current8realReact/SDK/API/MCPUI separateproof, not45businessbrowser/defaultlatest/realprovider/userresearch/production. Broader arbitrarygraphs/enterpriseauthorities/RAG/nonUTC not implemented by this test.",
+          "command": [
+            "services/api/.venv/Scripts/python.exe",
+            "scripts/check.py",
+            "--module",
+            "M04"
+          ],
+          "exit_code": 0,
+          "code_fingerprint": "ca17f462058028b545c86ae6d018931035b6c2c0fd39793aec465b80959d953a",
+          "evidence_id": "M04-SDK-NEW-BATCH-FINAL-FULL",
+          "previous_status": "passed",
+          "stale_reason": "2026-11-10 handoff found source drift from tested snapshot; no product rerun this turn."
+        },
+        {
+          "id": "m04-s3-skill-catalog",
+          "required": true,
+          "status": "stale",
+          "environment": "local",
+          "integration": "real",
+          "command": [
+            "services/api/.venv/Scripts/python.exe",
+            "scripts/check.py",
+            "--module",
+            "M04"
+          ],
+          "exit_code": 0,
+          "code_fingerprint": "ca17f462058028b545c86ae6d018931035b6c2c0fd39793aec465b80959d953a",
+          "evidence_id": "M04-SDK-NEW-BATCH-FINAL-FULL",
+          "note": "Stable1023backend/27frontend/types/build/pip/source-stability; actualSDKCLI/fakeMessages/ownedMCP finite S1-S4 single-source canonicalUTC max2-3independentquery+1merge, actualbudget snapshot/singleflight/userwholeplanconfirmation/childQA/publication. Current8realReact/SDK/API/MCPUI separateproof, not45businessbrowser/defaultlatest/realprovider/userresearch/production. Broader arbitrarygraphs/enterpriseauthorities/RAG/nonUTC not implemented by this test.",
+          "previous_status": "passed",
+          "stale_reason": "2026-11-10 handoff found source drift from tested snapshot; no product rerun this turn."
+        },
+        {
+          "id": "m04-s4-merge-offline",
+          "required": true,
+          "status": "stale",
+          "environment": "local",
+          "integration": "unit",
+          "command": [
+            "services/api/.venv/Scripts/python.exe",
+            "scripts/check.py",
+            "--module",
+            "M04"
+          ],
+          "exit_code": 0,
+          "code_fingerprint": "ca17f462058028b545c86ae6d018931035b6c2c0fd39793aec465b80959d953a",
+          "evidence_id": "M04-SDK-NEW-BATCH-FINAL-FULL",
+          "note": "Stable1023backend/27frontend/types/build/pip/source-stability; actualSDKCLI/fakeMessages/ownedMCP finite S1-S4 single-source canonicalUTC max2-3independentquery+1merge, actualbudget snapshot/singleflight/userwholeplanconfirmation/childQA/publication. Current8realReact/SDK/API/MCPUI separateproof, not45businessbrowser/defaultlatest/realprovider/userresearch/production. Broader arbitrarygraphs/enterpriseauthorities/RAG/nonUTC not implemented by this test.",
+          "previous_status": "passed",
+          "stale_reason": "2026-11-10 handoff found source drift from tested snapshot; no product rerun this turn."
+        },
+        {
+          "id": "m04-s4-tasks",
+          "required": true,
+          "status": "stale",
+          "environment": "local",
+          "integration": "real",
+          "note": "Stable1023backend/27frontend/types/build/pip/source-stability; actualSDKCLI/fakeMessages/ownedMCP finite S1-S4 single-source canonicalUTC max2-3independentquery+1merge, actualbudget snapshot/singleflight/userwholeplanconfirmation/childQA/publication. Current8realReact/SDK/API/MCPUI separateproof, not45businessbrowser/defaultlatest/realprovider/userresearch/production. Broader arbitrarygraphs/enterpriseauthorities/RAG/nonUTC not implemented by this test.",
+          "command": [
+            "services/api/.venv/Scripts/python.exe",
+            "scripts/check.py",
+            "--module",
+            "M04"
+          ],
+          "exit_code": 0,
+          "code_fingerprint": "ca17f462058028b545c86ae6d018931035b6c2c0fd39793aec465b80959d953a",
+          "evidence_id": "M04-SDK-NEW-BATCH-FINAL-FULL",
+          "previous_status": "passed",
+          "stale_reason": "2026-11-10 handoff found source drift from tested snapshot; no product rerun this turn."
+        },
+        {
+          "id": "m04-s4-merge",
+          "required": true,
+          "status": "stale",
+          "environment": "local",
+          "integration": "real",
+          "note": "Stable1023backend/27frontend/types/build/pip/source-stability; actualSDKCLI/fakeMessages/ownedMCP finite S1-S4 single-source canonicalUTC max2-3independentquery+1merge, actualbudget snapshot/singleflight/userwholeplanconfirmation/childQA/publication. Current8realReact/SDK/API/MCPUI separateproof, not45businessbrowser/defaultlatest/realprovider/userresearch/production. Broader arbitrarygraphs/enterpriseauthorities/RAG/nonUTC not implemented by this test.",
+          "command": [
+            "services/api/.venv/Scripts/python.exe",
+            "scripts/check.py",
+            "--module",
+            "M04"
+          ],
+          "exit_code": 0,
+          "code_fingerprint": "ca17f462058028b545c86ae6d018931035b6c2c0fd39793aec465b80959d953a",
+          "evidence_id": "M04-SDK-NEW-BATCH-FINAL-FULL",
+          "previous_status": "passed",
+          "stale_reason": "2026-11-10 handoff found source drift from tested snapshot; no product rerun this turn."
+        },
+        {
+          "id": "m04-s4-session-merge",
+          "required": true,
+          "status": "stale",
+          "environment": "local",
+          "integration": "real",
+          "command": [
+            "services/api/.venv/Scripts/python.exe",
+            "scripts/check.py",
+            "--module",
+            "M04"
+          ],
+          "exit_code": 0,
+          "code_fingerprint": "ca17f462058028b545c86ae6d018931035b6c2c0fd39793aec465b80959d953a",
+          "evidence_id": "M04-SDK-NEW-BATCH-FINAL-FULL",
+          "note": "Stable1023backend/27frontend/types/build/pip/source-stability; actualSDKCLI/fakeMessages/ownedMCP finite S1-S4 single-source canonicalUTC max2-3independentquery+1merge, actualbudget snapshot/singleflight/userwholeplanconfirmation/childQA/publication. Current8realReact/SDK/API/MCPUI separateproof, not45businessbrowser/defaultlatest/realprovider/userresearch/production. Broader arbitrarygraphs/enterpriseauthorities/RAG/nonUTC not implemented by this test.",
+          "previous_status": "passed",
+          "stale_reason": "2026-11-10 handoff found source drift from tested snapshot; no product rerun this turn."
+        },
+        {
+          "id": "m04-s4-merge-ui",
+          "required": true,
+          "status": "stale",
+          "environment": "local",
+          "integration": "real",
+          "command": [
+            "services/api/.venv/Scripts/python.exe",
+            "scripts/check.py",
+            "--module",
+            "M04"
+          ],
+          "exit_code": 0,
+          "code_fingerprint": "ca17f462058028b545c86ae6d018931035b6c2c0fd39793aec465b80959d953a",
+          "evidence_id": "M04-SDK-NEW-BATCH-FINAL-FULL",
+          "note": "Stable1023backend/27frontend/types/build/pip/source-stability; actualSDKCLI/fakeMessages/ownedMCP finite S1-S4 single-source canonicalUTC max2-3independentquery+1merge, actualbudget snapshot/singleflight/userwholeplanconfirmation/childQA/publication. Current8realReact/SDK/API/MCPUI separateproof, not45businessbrowser/defaultlatest/realprovider/userresearch/production. Broader arbitrarygraphs/enterpriseauthorities/RAG/nonUTC not implemented by this test.",
+          "previous_status": "passed",
+          "stale_reason": "2026-11-10 handoff found source drift from tested snapshot; no product rerun this turn."
+        },
+        {
+          "id": "m04-s4-sdk-existing-assets",
+          "required": true,
+          "status": "stale",
+          "environment": "local",
+          "integration": "real",
+          "command": [
+            "services/api/.venv/Scripts/python.exe",
+            "scripts/check.py",
+            "--module",
+            "M04"
+          ],
+          "exit_code": 0,
+          "code_fingerprint": "ca17f462058028b545c86ae6d018931035b6c2c0fd39793aec465b80959d953a",
+          "evidence_id": "M04-SDK-NEW-BATCH-FINAL-FULL",
+          "note": "Stable1023backend/27frontend/types/build/pip/source-stability; actualSDKCLI/fakeMessages/ownedMCP finite S1-S4 single-source canonicalUTC max2-3independentquery+1merge, actualbudget snapshot/singleflight/userwholeplanconfirmation/childQA/publication. Current8realReact/SDK/API/MCPUI separateproof, not45businessbrowser/defaultlatest/realprovider/userresearch/production. Broader arbitrarygraphs/enterpriseauthorities/RAG/nonUTC not implemented by this test.",
+          "previous_status": "passed",
+          "stale_reason": "2026-11-10 handoff found source drift from tested snapshot; no product rerun this turn."
+        },
+        {
+          "id": "m04-s4-query-coordinator",
+          "required": true,
+          "status": "stale",
+          "environment": "local",
+          "integration": "real",
+          "command": [
+            "services/api/.venv/Scripts/python.exe",
+            "scripts/check.py",
+            "--module",
+            "M04"
+          ],
+          "exit_code": 0,
+          "code_fingerprint": "ca17f462058028b545c86ae6d018931035b6c2c0fd39793aec465b80959d953a",
+          "evidence_id": "M04-SDK-NEW-BATCH-FINAL-FULL",
+          "note": "Stable1023backend/27frontend/types/build/pip/source-stability; actualSDKCLI/fakeMessages/ownedMCP finite S1-S4 single-source canonicalUTC max2-3independentquery+1merge, actualbudget snapshot/singleflight/userwholeplanconfirmation/childQA/publication. Current8realReact/SDK/API/MCPUI separateproof, not45businessbrowser/defaultlatest/realprovider/userresearch/production. Broader arbitrarygraphs/enterpriseauthorities/RAG/nonUTC not implemented by this test.",
+          "previous_status": "passed",
+          "stale_reason": "2026-11-10 handoff found source drift from tested snapshot; no product rerun this turn."
+        },
+        {
+          "id": "m04-s4-sdk-batch-bridge",
+          "required": true,
+          "status": "stale",
+          "environment": "local",
+          "integration": "real",
+          "command": [
+            "services/api/.venv/Scripts/python.exe",
+            "scripts/check.py",
+            "--module",
+            "M04"
+          ],
+          "exit_code": 0,
+          "code_fingerprint": "ca17f462058028b545c86ae6d018931035b6c2c0fd39793aec465b80959d953a",
+          "evidence_id": "M04-SDK-NEW-BATCH-FINAL-FULL",
+          "note": "9new tests inclactualSDKpause budget+MCP2queryQA/mergeconfirm/cancel/revoke/missingcalendar, counters/deadline/scope/protocol and multiToolUse singleflight.8currentactualReactUI checks separateproof; no real model/new fee/default runtime.",
+          "previous_status": "passed",
+          "stale_reason": "2026-11-10 handoff found source drift from tested snapshot; no product rerun this turn."
+        },
+        {
+          "id": "m04-qf-ui-route-backend-current",
+          "required": true,
+          "status": "passed",
+          "environment": "local",
+          "integration": "unit",
+          "command": [
+            "services/api/.venv/Scripts/python.exe",
+            "-m",
+            "pytest",
+            "services/api/tests",
+            "-q"
+          ],
+          "cwd": ".",
+          "exit_code": 0,
+          "code_fingerprint": "5109319fb34cb8f6c43611f0ea93e4309e18e26935608ffb84155c378312b98f",
+          "scope": "Current-source backend suite 1032 passed, including the 9 QF contract/E2E tests; fake gateway and synthetic MCP only, no real model",
+          "evidence_id": "M04-QF-UI-ROUTE-FULL-B",
+          "log": "project-control/modules/M04/evidence/20261110T073824Z/backend.txt"
+        },
+        {
+          "id": "m04-qf-ui-route-browser-current",
+          "required": true,
+          "status": "passed",
+          "environment": "local",
+          "integration": "real",
+          "command": [
+            "node",
+            "apps/web/node_modules/@playwright/test/cli.js",
+            "test",
+            "--config",
+            "playwright.config.mjs"
+          ],
+          "cwd": ".",
+          "exit_code": 0,
+          "code_fingerprint": "5109319fb34cb8f6c43611f0ea93e4309e18e26935608ffb84155c378312b98f",
+          "scope": "Current-source browser suite 45/45 passed in run A, including the question-first workbench bind/confirm/11325/refresh walk-through; no real model",
+          "evidence_id": "M04-QF-UI-ROUTE-FULL-A",
+          "log": "project-control/modules/M04/evidence/20261110T072201Z/browser.txt"
+        },
+        {
+          "id": "m04-qf-ui-route-full-regression",
+          "required": true,
+          "status": "failed",
+          "environment": "local",
+          "integration": "real",
+          "command": [
+            "services/api/.venv/Scripts/python.exe",
+            "scripts/check.py",
+            "--module",
+            "M04",
+            "--browser"
+          ],
+          "cwd": ".",
+          "exit_code": 1,
+          "code_fingerprint": "5109319fb34cb8f6c43611f0ea93e4309e18e26935608ffb84155c378312b98f",
+          "scope": "No single all-green full run: run A failed one backend batch-confirm case (rows race) and run B failed one Playwright route.fulfill case; frontend 27/27, types, build and pip passed in both. Both failures are test-harness intermittent on the same fingerprint, root cause unproven",
+          "evidence_id": "M04-QF-UI-ROUTE-FULL-B",
+          "log": "project-control/modules/M04/evidence/20261110T073824Z/results.json",
+          "note": "Run A: project-control/modules/M04/evidence/20261110T072201Z/results.json; run B: project-control/modules/M04/evidence/20261110T073824Z/results.json. The QF-specific backend and browser tests passed in the respective clean suites."
+        },
+        {
+          "id": "m04-budget-extension-backend",
+          "required": true,
+          "status": "passed",
+          "environment": "local",
+          "integration": "unit",
+          "command": [
+            "services/api/.venv/Scripts/python.exe",
+            "-m",
+            "pytest",
+            "services/api/tests/test_model_budget.py",
+            "-q"
+          ],
+          "cwd": ".",
+          "exit_code": 0,
+          "code_fingerprint": "02aea1bb90550df4eb7488ad2fbd0486969e2ee94983db38300e85d6106d2ad3",
+          "scope": "17 budget tests passed, including legacy (1,1,25,60) -> (1,2,25,80) migration preserving 60 reservations, 80-unit cap, concurrent no-overspend, and exhausted next_action",
+          "evidence_id": "M04-BUDGET-EXT-20261112",
+          "log": "project-control/modules/M04/evidence/20261112T-budget-extension/backend-budget.txt"
+        },
+        {
+          "id": "m04-budget-extension-frontend",
+          "required": true,
+          "status": "passed",
+          "environment": "local",
+          "integration": "unit",
+          "command": [
+            "node",
+            "node_modules/vitest/vitest.mjs",
+            "run"
+          ],
+          "cwd": "apps/web",
+          "exit_code": 0,
+          "code_fingerprint": "02aea1bb90550df4eb7488ad2fbd0486969e2ee94983db38300e85d6106d2ad3",
+          "scope": "27 frontend tests, TypeScript, Vite build and pip check passed; UI reads actual max/target and shows the exhausted state instead of a hidden test button",
+          "evidence_id": "M04-BUDGET-EXT-20261112",
+          "log": "project-control/modules/M04/evidence/20261112T-budget-extension/frontend.txt"
+        },
+        {
+          "id": "m04-budget-extension-full-regression",
+          "required": true,
+          "status": "not_run",
+          "environment": "local",
+          "integration": "real",
+          "note": "Full backend/browser regression after the cap extension is not run yet; requires the user to restart the service to load the new code, then run check.py --browser. Targeted budget/frontend/types/build/pip passed."
+        },
+        {
+          "id": "m04-model-test-real-403",
+          "required": true,
+          "status": "failed",
+          "environment": "local",
+          "integration": "real",
+          "cwd": ".",
+          "scope": "User-initiated model test through the product UI: AI Plan preset coding-plan/v1/messages + Bearer + deepseek-v4.1-flash; upstream HTTP 403 MODEL_ACCESS_DENIED; no diagnostics body, no SQL; one reservation retained",
+          "evidence_id": "M04-MODEL-403-20261112",
+          "log": "project-control/modules/M04/evidence/20261112T-model-403/diagnostics.json"
         }
       ],
       "evidence": [
@@ -9114,7 +9898,8 @@
           "kind": "implementation",
           "path": "project-control/ARCHITECTURE_V2.md",
           "sha256": "0e1414023e488b7ba1c823b1495ab0fc9115258cb549473f55b7e6745e436ffd",
-          "stale": false
+          "stale": true,
+          "note": "D086 revised planning; original D081 hash retained as historical, not current proof."
         },
         {
           "id": "M04B-D081-GITHUB-SYNC",
@@ -9122,6 +9907,716 @@
           "path": "project-control/modules/M04/evidence/20261105T053904Z-d081-handoff/push-receipt.json",
           "sha256": "02bd7725ab2604f63977a6bbf8142bf1eeefc79ef7e471775fe8ba8823b0e3e6",
           "stale": false
+        },
+        {
+          "id": "M04-S1-FOCUSED",
+          "kind": "test",
+          "path": "project-control/modules/M04/evidence/20261105T055215Z-m04-s1-contracts/results.json",
+          "sha256": "8c9a4be86daa527d8a70a26a5ad9efc67d5fb0443ffbeaf518e09e31c6bf84b3",
+          "stale": false
+        },
+        {
+          "id": "M04-S1-FULL",
+          "kind": "test",
+          "path": "project-control/modules/M04/evidence/20261105T055123Z/results.json",
+          "sha256": "c26c4e2570cf5881f3e0b8ca76500eb2c05e0b53fdaeb0ac5b48691120fb42be",
+          "stale": false
+        },
+        {
+          "id": "M04-S1-SELF-REVIEW",
+          "kind": "audit",
+          "path": "project-control/modules/M04/evidence/20261105T055215Z-m04-s1-contracts/S1_CHECK_REPORT.md",
+          "sha256": "e6734d36bbe48fb52f07a76af15c2dd3ef908541003bb1a48b35bb58947eb96d",
+          "stale": false
+        },
+        {
+          "id": "M04-S1-BOUNDARY-PROBES",
+          "kind": "test",
+          "path": "project-control/modules/M04/evidence/20261105T055215Z-m04-s1-contracts/probes-results.json",
+          "sha256": "c63436c8b1ce705ec6b3f01375df1c237d8b6762758607492f9712bc2b609b25",
+          "stale": false
+        },
+        {
+          "id": "M04-S1-DOCUMENTATION",
+          "kind": "test",
+          "path": "project-control/modules/M04/evidence/20261105T055215Z-m04-s1-contracts/documentation-results.json",
+          "sha256": "8c575cb8419e206d8de92b736af881f9b2c2d37a34ecbb2466e565dbd9d8eb8d",
+          "stale": false
+        },
+        {
+          "id": "M04-S1-SCHEMAS",
+          "kind": "implementation",
+          "path": "project-control/modules/M04/evidence/20261105T055215Z-m04-s1-contracts/schemas.json",
+          "sha256": "feab2eefeb346681ec395221a0223308d9df70a9a1333cf839aa13582caf560e",
+          "stale": false
+        },
+        {
+          "id": "M04-S1-FINAL-INTEGRITY",
+          "kind": "test",
+          "path": "project-control/modules/M04/evidence/20261105T055215Z-m04-s1-contracts/final-integrity.json",
+          "sha256": "e2f3ca02d8382ca097bee9da8aafe5109ea7acc3da4d2e11f35a0042ca1ca448",
+          "stale": false
+        },
+        {
+          "id": "M04-S1-SERVICE-FOCUSED",
+          "kind": "test",
+          "path": "project-control/modules/M04/evidence/20261105T060846Z-s1-service-integration/focused-results.json",
+          "sha256": "7f0f482975fa886e8b8b3c05a8f241b342be84cc60aeab71dfe5797127dc91d1",
+          "stale": false
+        },
+        {
+          "id": "M04-S1-SERVICE-RECHECK-TRANSITION",
+          "kind": "test",
+          "path": "project-control/modules/M04/evidence/20261105T060846Z-s1-service-integration/recheck-transition.json",
+          "sha256": "dcc7e6db08dc17db9b1d0761b0991edb6cb36b541207083bb406c3167fc66a40",
+          "stale": false
+        },
+        {
+          "id": "M04-S1-SERVICE-FIRST-FULL-STALE",
+          "kind": "test",
+          "path": "project-control/modules/M04/evidence/20261105T060736Z/results.json",
+          "sha256": "1239b9a5ca007ec967b13bf2fc25f684b0eba9009357052996713c4b07064138",
+          "stale": true
+        },
+        {
+          "id": "M04-S1-SERVICE-FINAL-FULL",
+          "kind": "test",
+          "path": "project-control/modules/M04/evidence/20261105T061409Z/results.json",
+          "sha256": "a89b5ebbb1c51655cb791c70302ef786b83182cfaabf890a38cf01e3ba9a9dd8",
+          "stale": false
+        },
+        {
+          "id": "M04-S1-SERVICE-SELF-REVIEW",
+          "kind": "audit",
+          "path": "project-control/modules/M04/evidence/20261105T060846Z-s1-service-integration/S1_SERVICE_CHECK_REPORT.md",
+          "sha256": "884b07e698825e824a2a3c1d958f8d9938db477cddc5440f78d0a6aca17f13af",
+          "stale": false
+        },
+        {
+          "id": "M04-S1-SERVICE-FINAL-DOCS",
+          "kind": "test",
+          "path": "project-control/modules/M04/evidence/20261105T060846Z-s1-service-integration/final-documentation-results.json",
+          "sha256": "3fdbc7b28f3946f7a2e72faaaead3aedafe914f9b05965fd99619528492d9617",
+          "stale": false
+        },
+        {
+          "id": "M04-S1-SERVICE-FINAL-MANIFEST",
+          "kind": "implementation",
+          "path": "project-control/modules/M04/evidence/20261105T060846Z-s1-service-integration/final-source-manifest.json",
+          "sha256": "3c2fbcea6747fc87195bde58485735ae2e88028df42ac62e61a7f42801348b7a",
+          "stale": false
+        },
+        {
+          "id": "M04-S2-DIAGRAM-FOCUSED",
+          "kind": "test",
+          "path": "project-control/modules/M04/evidence/20261105T065542Z-s2-and-diagrams/focused-results.json",
+          "sha256": "bcfacc267478bd545f42a1b813100f954b901caffd01ca8d26b148be0c367197",
+          "stale": false
+        },
+        {
+          "id": "M04-S2-DIAGRAM-FINAL-FULL",
+          "kind": "test",
+          "path": "project-control/modules/M04/evidence/20261105T065546Z/results.json",
+          "sha256": "38ea7c7c0b856865f68d1151e54a7ec2321eb447ecd644faa45bc46eaaf50e85",
+          "stale": false
+        },
+        {
+          "id": "M04-S2-DIAGRAM-SELF-REVIEW",
+          "kind": "audit",
+          "path": "project-control/modules/M04/evidence/20261105T065542Z-s2-and-diagrams/S2_DIAGRAM_CHECK_REPORT.md",
+          "sha256": "b5a7f712addac05dfea70f26548b538c3259c07c22e6482681347d2084d59a01",
+          "stale": false
+        },
+        {
+          "id": "M04-S2-DIAGRAM-DOCS",
+          "kind": "test",
+          "path": "project-control/modules/M04/evidence/20261105T065542Z-s2-and-diagrams/final-documentation-results.json",
+          "sha256": "3fdbc7b28f3946f7a2e72faaaead3aedafe914f9b05965fd99619528492d9617",
+          "stale": false
+        },
+        {
+          "id": "M04-DIAGRAM-BROWSER",
+          "kind": "test",
+          "path": "project-control/modules/M04/evidence/20261105T-diagram-visual-check/results.json",
+          "sha256": "40a83e17ceaff6c69d7915c72fc1d0dedc1cde05ad3166a1db590e692a6c72ce",
+          "stale": false
+        },
+        {
+          "id": "M04-DIAGRAM-LIVE-BROWSER",
+          "kind": "test",
+          "path": "project-control/modules/M04/evidence/20261105T065542Z-s2-and-diagrams/live-browser-results.json",
+          "sha256": "0bcb28b54580afc97877f5da2224e4baf90519973c8b2a2c9c449e80fae348f9",
+          "stale": false
+        },
+        {
+          "id": "M04-S2-COORDINATOR-FOCUSED",
+          "kind": "test",
+          "path": "project-control/modules/M04/evidence/20261105T074527Z-s2-coordinator/focused-results.json",
+          "sha256": "fed2784c86c130c19c34d62ef6003244b3762e73dce877210faa61e2a3f03c11",
+          "stale": false
+        },
+        {
+          "id": "M04-S2-COORDINATOR-FINAL-FULL",
+          "kind": "test",
+          "path": "project-control/modules/M04/evidence/20261105T074528Z/results.json",
+          "sha256": "ec21409527ccf146d9697e059b49cfd0614976ff1e0955b697306962fc7b57f1",
+          "stale": false
+        },
+        {
+          "id": "M04-S2-COORDINATOR-SELF-REVIEW",
+          "kind": "audit",
+          "path": "project-control/modules/M04/evidence/20261105T074527Z-s2-coordinator/S2_C1_CHECK_REPORT.md",
+          "sha256": "9ee5a4e2e0dc9dda175e36733372f57dfc8113faa206746e6465c900e0990499",
+          "stale": false
+        },
+        {
+          "id": "M04-S2-COORDINATOR-FINAL-DOCS",
+          "kind": "test",
+          "path": "project-control/modules/M04/evidence/20261105T074527Z-s2-coordinator/final-documentation-results.json",
+          "sha256": "8151ba8e0e8d7e432f31f8ef9afe479d348841340635be6b68eefd55f4a0b59d",
+          "stale": false
+        },
+        {
+          "id": "M04-S2-C1-DIAGRAM-BROWSER",
+          "kind": "test",
+          "path": "project-control/modules/M04/evidence/20261105T074527Z-s2-coordinator/browser/results.json",
+          "sha256": "40a83e17ceaff6c69d7915c72fc1d0dedc1cde05ad3166a1db590e692a6c72ce",
+          "stale": false
+        },
+        {
+          "id": "M04-S2-SLOT-INTERIM",
+          "kind": "test",
+          "path": "project-control/modules/M04/evidence/20261105T094143Z-sdk-slot-bridge/interim-results.json",
+          "sha256": "dd8fac9a98b3db695cfb909151431dfd506bf89def9f528e0e1db3204fed20b0",
+          "stale": false
+        },
+        {
+          "id": "M04-S2-SLOT-RECHECK",
+          "kind": "test",
+          "path": "project-control/modules/M04/evidence/20261105T094143Z-sdk-slot-bridge/recheck-results.json",
+          "sha256": "6486055f7055f5358c2b7aa89585bbfec61b2f4fff3510d1e278113f60b7de01",
+          "stale": false
+        },
+        {
+          "id": "M04-S2-SLOT-FINAL-FULL",
+          "kind": "test",
+          "path": "project-control/modules/M04/evidence/20261105T094430Z/results.json",
+          "sha256": "317a0c81eb8297f5e6d78baa39a5911ccf7b47044dcd2fdc27fcf852b52b25da",
+          "stale": false
+        },
+        {
+          "id": "M04-S2-SLOT-SELF-REVIEW",
+          "kind": "audit",
+          "path": "project-control/modules/M04/evidence/20261105T094143Z-sdk-slot-bridge/SLOT_BRIDGE_CHECK_REPORT.md",
+          "sha256": "17ce1e44e875e811b4bf1e19b296e8b96ead948e07a562d448b675a7b2d466f4",
+          "stale": false
+        },
+        {
+          "id": "M04-S2-SLOT-FINAL-DOCS",
+          "kind": "test",
+          "path": "project-control/modules/M04/evidence/20261105T094143Z-sdk-slot-bridge/final-documentation-results.json",
+          "sha256": "319eddae2d092863b5730516ba90eb18b31c1688ab37c1b952bf110759849118",
+          "stale": false
+        },
+        {
+          "id": "M04-S2-SLOT-DIAGRAM-BROWSER",
+          "kind": "test",
+          "path": "project-control/modules/M04/evidence/20261105T094143Z-sdk-slot-bridge/browser/results.json",
+          "sha256": "40a83e17ceaff6c69d7915c72fc1d0dedc1cde05ad3166a1db590e692a6c72ce",
+          "stale": false
+        },
+        {
+          "id": "M04-S3-APPLICABILITY-FOCUSED",
+          "kind": "test",
+          "path": "project-control/modules/M04/evidence/20261106T011110Z-s3-applicability/focused-results.json",
+          "sha256": "26e0876e35dca326be16850c0d39e790e28156cdfdf8e9410272cc23ed3a6aff",
+          "stale": false
+        },
+        {
+          "id": "M04-S3-A1-FINAL-FULL",
+          "kind": "test",
+          "path": "project-control/modules/M04/evidence/20261106T011031Z/results.json",
+          "sha256": "72cd750a785d60b13fd16da2871ea6d9c4ead0a1911500ec71c5f46c7a46e9ea",
+          "stale": false
+        },
+        {
+          "id": "M04-S3-A1-SELF-REVIEW",
+          "kind": "audit",
+          "path": "project-control/modules/M04/evidence/20261106T011110Z-s3-applicability/S3_A1_CHECK_REPORT.md",
+          "sha256": "172166d2029202221c7951d95ed956c0f7dee0dbaab47a079d2260c26dcac89e",
+          "stale": false
+        },
+        {
+          "id": "M04-S3-A1-FINAL-DOCS",
+          "kind": "test",
+          "path": "project-control/modules/M04/evidence/20261106T011110Z-s3-applicability/final-documentation-results.json",
+          "sha256": "319eddae2d092863b5730516ba90eb18b31c1688ab37c1b952bf110759849118",
+          "stale": false
+        },
+        {
+          "id": "M04-S3-A1-DIAGRAM-BROWSER",
+          "kind": "test",
+          "path": "project-control/modules/M04/evidence/20261106T011110Z-s3-applicability/browser/results.json",
+          "sha256": "40a83e17ceaff6c69d7915c72fc1d0dedc1cde05ad3166a1db590e692a6c72ce",
+          "stale": false
+        },
+        {
+          "id": "M04-S3-S4-INTERIM",
+          "kind": "test",
+          "path": "project-control/modules/M04/evidence/20261106T013250Z-s3-sdk-and-s4-gold/interim-results.json",
+          "sha256": "b5ff0d694b4c1458f055cacf809f0810ae9667eeef7a80633932ea237ba3884d",
+          "stale": false
+        },
+        {
+          "id": "M04-S3-S4-RECHECK-TRANSITION",
+          "kind": "test",
+          "path": "project-control/modules/M04/evidence/20261106T013250Z-s3-sdk-and-s4-gold/recheck-transition.json",
+          "sha256": "0c638989fed7b50070c8c23959fbfa0df22db0ea756687a73ec52109b6cfcf9d",
+          "stale": false
+        },
+        {
+          "id": "M04-S3-S4-FIRST-FULL-STALE",
+          "kind": "test",
+          "path": "project-control/modules/M04/evidence/20261106T013153Z/results.json",
+          "sha256": "5fef00b7e2f9b239f77af383197a35869661041255906d4f0801e5ae96b95bce",
+          "stale": true
+        },
+        {
+          "id": "M04-S3-S4-FINAL-FULL",
+          "kind": "test",
+          "path": "project-control/modules/M04/evidence/20261106T014049Z/results.json",
+          "sha256": "f8e06c4a6d5959876d36e9f56442bc1ce9fdf298b6ecb24e8e5d91c45289833b",
+          "stale": false
+        },
+        {
+          "id": "M04-S3-S4-SELF-REVIEW",
+          "kind": "audit",
+          "path": "project-control/modules/M04/evidence/20261106T013250Z-s3-sdk-and-s4-gold/S3_S4_CHECK_REPORT.md",
+          "sha256": "0bb0ef14ba80ed0561630fe840cd3dd56d4cc2fe64cac8f52e04c87c86c3d72b",
+          "stale": false
+        },
+        {
+          "id": "M04-S3-S4-FINAL-DOCS",
+          "kind": "test",
+          "path": "project-control/modules/M04/evidence/20261106T013250Z-s3-sdk-and-s4-gold/final-documentation-results.json",
+          "sha256": "319eddae2d092863b5730516ba90eb18b31c1688ab37c1b952bf110759849118",
+          "stale": false
+        },
+        {
+          "id": "M04-S3-S4-DIAGRAM-BROWSER",
+          "kind": "test",
+          "path": "project-control/modules/M04/evidence/20261106T013250Z-s3-sdk-and-s4-gold/browser/results.json",
+          "sha256": "40a83e17ceaff6c69d7915c72fc1d0dedc1cde05ad3166a1db590e692a6c72ce",
+          "stale": false
+        },
+        {
+          "id": "M04-S4-SESSION-INTERIM",
+          "kind": "test",
+          "path": "project-control/modules/M04/evidence/20261106T021637Z-s4-session-merge/interim-results.json",
+          "sha256": "9a7a50b1bec93255edba35e0875b8d1d6d26ca7146098abb852752b295b3adfe",
+          "stale": false
+        },
+        {
+          "id": "M04-S4-SESSION-FIRST-FULL-FAIL",
+          "kind": "test",
+          "path": "project-control/modules/M04/evidence/20261106T022033Z/results.json",
+          "sha256": "83347a8d3dc1d53dab8fac09b2a5f1eb443b308f0fed61c7e25b72b7337c094d",
+          "stale": false
+        },
+        {
+          "id": "M04-S4-SESSION-RECHECK",
+          "kind": "test",
+          "path": "project-control/modules/M04/evidence/20261106T021637Z-s4-session-merge/regression-recheck.json",
+          "sha256": "119cfeed3ed0809ef91db13304c405fcbf79aafb880f46be3d89f591db15c5a4",
+          "stale": false
+        },
+        {
+          "id": "M04-S4-SESSION-FINAL-FULL",
+          "kind": "test",
+          "path": "project-control/modules/M04/evidence/20261106T023151Z/results.json",
+          "sha256": "78c08d6128d0c28ae5ff3d9222d0e0e7c8528cc281c5231332f19a7cc492d39f",
+          "stale": false
+        },
+        {
+          "id": "M04-S4-SESSION-SELF-REVIEW",
+          "kind": "audit",
+          "path": "project-control/modules/M04/evidence/20261106T021637Z-s4-session-merge/S4_SESSION_CHECK_REPORT.md",
+          "sha256": "86293534e86f6354b3930b65e6279fb9cd8b6786198a45781dc3e74d5bde3d60",
+          "stale": false
+        },
+        {
+          "id": "M04-S4-SESSION-FINAL-DOCS",
+          "kind": "test",
+          "path": "project-control/modules/M04/evidence/20261106T021637Z-s4-session-merge/final-documentation-results.json",
+          "sha256": "319eddae2d092863b5730516ba90eb18b31c1688ab37c1b952bf110759849118",
+          "stale": false
+        },
+        {
+          "id": "M04-S4-SESSION-REAL-PREREQS",
+          "kind": "implementation",
+          "path": "project-control/modules/M04/evidence/20261106T021637Z-s4-session-merge/REAL_ACCEPTANCE_PREREQUISITES.md",
+          "sha256": "df00f556b22571747e305b36ebd65f7f92bb295fa4be1033392356deeb4eaa7f",
+          "stale": false
+        },
+        {
+          "id": "M04-S4-SESSION-BROWSER",
+          "kind": "test",
+          "path": "project-control/modules/M04/evidence/20261106T021637Z-s4-session-merge/browser-results.json",
+          "sha256": "35c35dc3296562c4694702f40c246c4af8c396948aa0ddfd2e13179a92b05128",
+          "stale": false
+        },
+        {
+          "id": "M04-S4-SESSION-DIAGRAM-BROWSER",
+          "kind": "test",
+          "path": "project-control/modules/M04/evidence/20261106T021637Z-s4-session-merge/dashboard-browser/results.json",
+          "sha256": "40a83e17ceaff6c69d7915c72fc1d0dedc1cde05ad3166a1db590e692a6c72ce",
+          "stale": false
+        },
+        {
+          "id": "M04-S4-SDK-ASSET-INTERIM",
+          "kind": "test",
+          "path": "project-control/modules/M04/evidence/20261106T025841Z-sdk-existing-assets/interim-results.json",
+          "sha256": "00623b3fa2c46d001d0b03dd03e67b86cdf3afe00ec9dffe8ccad3fd93705794",
+          "stale": false
+        },
+        {
+          "id": "M04-S4-SDK-ASSET-FOCUSED-UI",
+          "kind": "test",
+          "path": "project-control/modules/M04/evidence/20261106T025841Z-sdk-existing-assets/focused-and-ui-results.json",
+          "sha256": "3d20828856a7034f5edb9eeb6bd2b96971235d1dede189e2417a443a03ac20f1",
+          "stale": false
+        },
+        {
+          "id": "M04-S4-SDK-ASSET-UI",
+          "kind": "test",
+          "path": "project-control/modules/M04/evidence/20261106T025841Z-sdk-existing-assets/sdk-ui-results.json",
+          "sha256": "c1d1bc91809eba7e40c1a037a35321543a8a26b485a8d51a3a20174d7d3a6d1a",
+          "stale": false
+        },
+        {
+          "id": "M04-SDK-EXISTING-ASSET-FULL",
+          "kind": "test",
+          "path": "project-control/modules/M04/evidence/20261106T025759Z/results.json",
+          "sha256": "9e38fb5145f78e751e1307d2c3291977d83c74493d401a6794e2a807716e599b",
+          "stale": false
+        },
+        {
+          "id": "M04-SDK-EXISTING-ASSET-REVIEW",
+          "kind": "audit",
+          "path": "project-control/modules/M04/evidence/20261106T025841Z-sdk-existing-assets/SDK_ASSET_CHECK_REPORT.md",
+          "sha256": "3203769ef82d1c4ee79c9aa74038f92b59df8d2a26c36eb63efcc627bb5ab590",
+          "stale": false
+        },
+        {
+          "id": "M04-SDK-EXISTING-ASSET-DOCS",
+          "kind": "test",
+          "path": "project-control/modules/M04/evidence/20261106T025841Z-sdk-existing-assets/final-documentation-results.json",
+          "sha256": "319eddae2d092863b5730516ba90eb18b31c1688ab37c1b952bf110759849118",
+          "stale": false
+        },
+        {
+          "id": "M04-SDK-EXISTING-ASSET-DIAGRAM",
+          "kind": "test",
+          "path": "project-control/modules/M04/evidence/20261106T025841Z-sdk-existing-assets/dashboard-browser/results.json",
+          "sha256": "40a83e17ceaff6c69d7915c72fc1d0dedc1cde05ad3166a1db590e692a6c72ce",
+          "stale": false
+        },
+        {
+          "id": "M04-NEW-QUERY-INTERIM",
+          "kind": "test",
+          "path": "project-control/modules/M04/evidence/20261106T033004Z-new-query-coordinator/interim-results.json",
+          "sha256": "ceb33cd3dbf639854c5b2c5422c7453d3af70c3cdff9a3b93c99cd31009c2823",
+          "stale": false
+        },
+        {
+          "id": "M04-NEW-QUERY-FINAL-FULL",
+          "kind": "test",
+          "path": "project-control/modules/M04/evidence/20261106T032913Z/results.json",
+          "sha256": "09ce57f9805aeca213ce440e93fb6073b530070ed65eabb9452f5098e53b981b",
+          "stale": false
+        },
+        {
+          "id": "M04-NEW-QUERY-REVIEW",
+          "kind": "audit",
+          "path": "project-control/modules/M04/evidence/20261106T033004Z-new-query-coordinator/QUERY_BATCH_CHECK_REPORT.md",
+          "sha256": "7ac5af4a6160eca6f046706934c21bd807ab93e2b4dc3605b436746f9816ea48",
+          "stale": false
+        },
+        {
+          "id": "M04-NEW-QUERY-FINAL-DOCS",
+          "kind": "test",
+          "path": "project-control/modules/M04/evidence/20261106T033004Z-new-query-coordinator/final-documentation-results.json",
+          "sha256": "319eddae2d092863b5730516ba90eb18b31c1688ab37c1b952bf110759849118",
+          "stale": false
+        },
+        {
+          "id": "M04-NEW-QUERY-DIAGRAM-BROWSER",
+          "kind": "test",
+          "path": "project-control/modules/M04/evidence/20261106T033004Z-new-query-coordinator/dashboard-browser/results.json",
+          "sha256": "40a83e17ceaff6c69d7915c72fc1d0dedc1cde05ad3166a1db590e692a6c72ce",
+          "stale": false
+        },
+        {
+          "id": "M04-SDK-BATCH-INTERIM",
+          "kind": "test",
+          "path": "project-control/modules/M04/evidence/20261106T054411Z-sdk-new-query-batch/interim-results.json",
+          "sha256": "85766df8a9a59652231f24b9ffe5d013a4f89fc8e4ceb26dd5b8cc208faa5b0f",
+          "stale": false
+        },
+        {
+          "id": "M04-SDK-BATCH-FIRST-FULL-FAIL",
+          "kind": "test",
+          "path": "project-control/modules/M04/evidence/20261106T054332Z/results.json",
+          "sha256": "c5cccaac182e851c9e4e3d1eb75d2d4b7a50c8aa93e7c45ad578496cea0f538d",
+          "stale": false
+        },
+        {
+          "id": "M04-SDK-BATCH-RECHECK",
+          "kind": "test",
+          "path": "project-control/modules/M04/evidence/20261106T054411Z-sdk-new-query-batch/regression-recheck.json",
+          "sha256": "93b8757e5028df8273d9527d9b520ba45eaa211c5072d215f9e09bf89aa66f1c",
+          "stale": false
+        },
+        {
+          "id": "M04-SDK-BATCH-SECOND-FULL-FAIL",
+          "kind": "test",
+          "path": "project-control/modules/M04/evidence/20261106T055952Z/results.json",
+          "sha256": "a0dc92080bdcad66e39eb734c868c05664f9e03bc36c9314e900759cc5362356",
+          "stale": false
+        },
+        {
+          "id": "M04-SDK-BATCH-EXISTING-MERGE-RECHECK",
+          "kind": "test",
+          "path": "project-control/modules/M04/evidence/20261106T054411Z-sdk-new-query-batch/existing-merge-recheck.json",
+          "sha256": "6195d965ac2d51c308bb448cd6e89f1da19725e42966b4cfd3b174968c63bc14",
+          "stale": false
+        },
+        {
+          "id": "M04-SDK-BATCH-SINGLEFLIGHT-RECHECK",
+          "kind": "test",
+          "path": "project-control/modules/M04/evidence/20261106T054411Z-sdk-new-query-batch/tool-singleflight-recheck.json",
+          "sha256": "78ba4f90af50c5855b0635d9a6da6a7a186d92a7abc08a457586dafe7d17e32d",
+          "stale": false
+        },
+        {
+          "id": "M04-SDK-BATCH-THIRD-SOURCE-STALE",
+          "kind": "test",
+          "path": "project-control/modules/M04/evidence/20261106T061536Z/results.json",
+          "sha256": "04bbdafd9968fc2527362e44982bf86dd1fde3b9bebca26d7492adff9e724fa5",
+          "stale": true
+        },
+        {
+          "id": "M04-SDK-BATCH-THIRD-TRANSITION",
+          "kind": "test",
+          "path": "project-control/modules/M04/evidence/20261106T054411Z-sdk-new-query-batch/third-check-source-transition.json",
+          "sha256": "2c8753f69f18e0d8dcf6fed3534baf230ef6cfa5239cc9d1c666615aaa9620fd",
+          "stale": false
+        },
+        {
+          "id": "M04-SDK-NEW-BATCH-FINAL-FULL",
+          "kind": "test",
+          "path": "project-control/modules/M04/evidence/20261106T062902Z/results.json",
+          "sha256": "bab3126be2eda28634f7ca00adc90520bc606cbf3caf5c821a405de6698b02e8",
+          "stale": false
+        },
+        {
+          "id": "M04-SDK-NEW-BATCH-REVIEW",
+          "kind": "audit",
+          "path": "project-control/modules/M04/evidence/20261106T054411Z-sdk-new-query-batch/SDK_BATCH_CHECK_REPORT.md",
+          "sha256": "82ae29d77ef31171ec55ea656aa488e811976cfed0e6b6f18d54ad2075b7e818",
+          "stale": false
+        },
+        {
+          "id": "M04-SDK-NEW-BATCH-UI",
+          "kind": "test",
+          "path": "project-control/modules/M04/evidence/20261106T054411Z-sdk-new-query-batch/batch-ui-results.json",
+          "sha256": "265f93dbe37bacecfc70f840c5c2c05cb3e8922ff3414a18ff70b84ab145f252",
+          "stale": false
+        },
+        {
+          "id": "M04-SDK-NEW-BATCH-UI-RECHECK",
+          "kind": "test",
+          "path": "project-control/modules/M04/evidence/20261106T054411Z-sdk-new-query-batch/final-ui-command-results.json",
+          "sha256": "20f429a6a50912dec487c972156a39306d5af29b61e5402ec9d7014fe04b578b",
+          "stale": false
+        },
+        {
+          "id": "M04-SDK-NEW-BATCH-DOCS",
+          "kind": "test",
+          "path": "project-control/modules/M04/evidence/20261106T054411Z-sdk-new-query-batch/final-documentation-results.json",
+          "sha256": "319eddae2d092863b5730516ba90eb18b31c1688ab37c1b952bf110759849118",
+          "stale": false
+        },
+        {
+          "id": "M04-LOCAL-AC-COVERAGE-REVIEW",
+          "kind": "implementation",
+          "path": "project-control/modules/M04/evidence/20261106T054411Z-sdk-new-query-batch/M04_ACCEPTANCE_STATUS.md",
+          "sha256": "a20872532f6f0644afb3d7c4fedeed84bbf9264bbfc5448bd15502f5cf38fb46",
+          "stale": false
+        },
+        {
+          "id": "M04-SDK-NEW-BATCH-DIAGRAM-BROWSER",
+          "kind": "test",
+          "path": "project-control/modules/M04/evidence/20261106T054411Z-sdk-new-query-batch/dashboard-browser/results.json",
+          "sha256": "40a83e17ceaff6c69d7915c72fc1d0dedc1cde05ad3166a1db590e692a6c72ce",
+          "stale": false
+        },
+        {
+          "id": "M04-D085-USER-RETEST-GUIDE",
+          "kind": "review",
+          "path": "project-control/modules/M04/evidence/20261106T054411Z-sdk-new-query-batch/USER_REAL_WEB_RETEST_GUIDE.md",
+          "sha256": "f110047e92e1040c048c8b753fa35e31cace20392b9ae5c630316da01a64bd1e",
+          "stale": false
+        },
+        {
+          "id": "M04-QF-DESIGN",
+          "kind": "review",
+          "path": "project-control/modules/M04/QUESTION_FIRST_ATTACHMENTS_PLAN.md",
+          "sha256": "7a4ff2293620f1aacb1f17d7027f7435596b46c44828731d593cc254096a4c86",
+          "stale": true,
+          "stale_reason": "2026-11-10 the plan file was updated with implementation status; current content is registered as M04-QF-DESIGN-20261110"
+        },
+        {
+          "id": "M04-QF-USER-FEEDBACK",
+          "kind": "review",
+          "path": "project-control/modules/M04/evidence/20261106T072716Z-question-first-design/USER_FEEDBACK_SCOPE.md",
+          "sha256": "b5e4cc0660db52754b2670e1458e1febc088a08435fcd8a3374466813e211e48",
+          "stale": false
+        },
+        {
+          "id": "M04-QF-ARCHITECTURE-PLAN",
+          "kind": "review",
+          "path": "project-control/ARCHITECTURE_V2.md",
+          "sha256": "d7105bfe237b58bcc4f112a951c136ed46e1b697b30348e1d0bc34e52c56bb56",
+          "stale": false
+        },
+        {
+          "id": "M04-QF-DOC-VALIDATION",
+          "kind": "review",
+          "path": "project-control/modules/M04/evidence/20261106T072716Z-question-first-design/results.json",
+          "sha256": "fe4b1759913ecb152fb58a5190308a8c520adbc17177e1827eee4ae55152c7e0",
+          "stale": false
+        },
+        {
+          "id": "M04-D087-GITHUB-PUSH",
+          "kind": "review",
+          "path": "project-control/modules/M04/evidence/20261106T072716Z-question-first-design/github-push-receipt.json",
+          "sha256": "45db2b0f3ce51740f90badf458af0956bd26f5d875b7b1079ec898f956d8558e",
+          "stale": false
+        },
+        {
+          "id": "M04-PORTFOLIO-UI-CHECK",
+          "kind": "review",
+          "path": "project-control/modules/M04/evidence/20261106T-portfolio-readme/results.json",
+          "sha256": "6db4a5369589ea9cb16f9d9da30c0db2a49614cadd5b6365fe9d5b2e1be7f595",
+          "stale": false
+        },
+        {
+          "id": "M04-PORTFOLIO-SELF-REVIEW",
+          "kind": "review",
+          "path": "project-control/modules/M04/evidence/20261106T-portfolio-readme/review.json",
+          "sha256": "bc3b1314f0cc3123d07b1b68215d3ff2e82147a0b0c0685bda56ae7aaa817951",
+          "stale": false
+        },
+        {
+          "id": "M04-STATIC-DEMO-OFFLINE-CHECK",
+          "kind": "review",
+          "path": "project-control/modules/M04/evidence/20261106T-static-demo-first/results.json",
+          "sha256": "084d94a4f60134cc052d69a470f18e92daede5ca270df210d7bc08020a90679a",
+          "stale": false
+        },
+        {
+          "id": "M04-STATIC-DEMO-PUBLIC-CHECK",
+          "kind": "review",
+          "path": "project-control/modules/M04/evidence/20261106T-static-demo-first/public-check/results.json",
+          "sha256": "e75a477b77628a705a7ea0f7ac2d43832411751ad12ac2d883a084c7ed468da1",
+          "stale": false
+        },
+        {
+          "id": "M04-STATIC-DEMO-RELEASE",
+          "kind": "review",
+          "path": "project-control/modules/M04/evidence/20261106T-static-demo-first/release-receipt.json",
+          "sha256": "4c6007d73bd5d5c23d61dbee1f315b7453ba589a51b5cc1b558f79b5fd38a2da",
+          "stale": false
+        },
+        {
+          "id": "M04-HANDOFF-SOURCE-REVIEW-20261110",
+          "kind": "review",
+          "path": "project-control/modules/M04/evidence/20261110-handoff-source-review/results.json",
+          "sha256": "093192443814210f4a4085c98a16d938f258ef0d23ef46d219d49481ad3a46a5",
+          "stale": false
+        },
+        {
+          "id": "M04-QF-DESIGN-20261110",
+          "kind": "implementation",
+          "path": "project-control/modules/M04/QUESTION_FIRST_ATTACHMENTS_PLAN.md",
+          "sha256": "fb7d06a1f3f746b9a48a0acaebe7a3f8d0373507bfbde58a6e4172162b774984",
+          "stale": false,
+          "note": "2026-11-10 D086 design plan updated with QF-UI/QF-ROUTE implementation status; QF-KNOWLEDGE/QF-ATTACH still planned"
+        },
+        {
+          "id": "M04-QF-UI-ROUTE-FULL-A",
+          "kind": "test",
+          "path": "project-control/modules/M04/evidence/20261110T072201Z/results.json",
+          "sha256": "3817f1899750a55bf305d61117411d55887489a285f7fd0f6d4217de7964d8d9",
+          "stale": false,
+          "note": "Run A on current source: browser 45/45 passed; backend 1031 passed/1 failed (batch-confirm rows race); frontend/types/build/pip passed"
+        },
+        {
+          "id": "M04-QF-UI-ROUTE-FULL-B",
+          "kind": "test",
+          "path": "project-control/modules/M04/evidence/20261110T073824Z/results.json",
+          "sha256": "949e0f95ea6d90b711843e4267cc4f8905d816323261bf5ef5894efccb23bf51",
+          "stale": false,
+          "note": "Run B on the same fingerprint: backend 1032/1032 passed; browser 44/45 (Playwright route.fulfill already-handled race); frontend/types/build/pip passed"
+        },
+        {
+          "id": "M04-QF-UI-ROUTE-SOURCES",
+          "kind": "review",
+          "path": "project-control/modules/M04/evidence/20261110T073824Z/sources.json",
+          "sha256": "6c2933140ba6b0b86d7bf8ab8b4a515e7c96717cfecc81f8dad855d535f4458d",
+          "stale": false,
+          "note": "Identical source manifest/fingerprint used by both current-source runs"
+        },
+        {
+          "id": "M04-BUDGET-EXT-20261112",
+          "kind": "test",
+          "path": "project-control/modules/M04/evidence/20261112T-budget-extension/results.json",
+          "sha256": "b38d30b1021a01b568fad5f4e31387a68f6e5756ad80a0e763080841091f27eb",
+          "stale": false,
+          "note": "Budget extension targeted checks: 17 backend budget tests, 27 frontend tests, types/build/pip passed; full regression and real model test not run"
+        },
+        {
+          "id": "M04-BUDGET-EXT-SOURCES",
+          "kind": "review",
+          "path": "project-control/modules/M04/evidence/20261112T-budget-extension/sources.json",
+          "sha256": "8e766713aac73e6449cce7bccc5dec029d45f0cc9dbeb9106ef6749f9190700f",
+          "stale": false,
+          "note": "Source manifest for the budget-extension targeted checks"
+        },
+        {
+          "id": "M04-MODEL-403-20261112",
+          "kind": "review",
+          "path": "project-control/modules/M04/evidence/20261112T-model-403/diagnostics.json",
+          "sha256": "6b1b788bb1348266def58c94c29bf3efe497211ca1be209c3dba348cdf33e9ee",
+          "stale": false,
+          "note": "Safe read-only record of the user-initiated model test returning upstream 403 MODEL_ACCESS_DENIED; no key or remote body stored"
+        },
+        {
+          "id": "M04-DEEPSEEK-OFFICIAL-20261116",
+          "kind": "demo",
+          "path": "project-control/modules/M04/evidence/20261116T-deepseek-official-success/status.json",
+          "sha256": "6442d1c7c6bcd15a65f19d40493c442bd0a95207be0d91fae1bbc424179482d6",
+          "stale": false,
+          "note": "DeepSeek official model connection verified and enabled; status snapshot only, no key/remote body"
+        },
+        {
+          "id": "M04-GITHUB-SYNC-20261129",
+          "kind": "review",
+          "path": "project-control/modules/M04/evidence/20261129-github-sync/review.json",
+          "sha256": "6fa53d7c21415ab6675f276be664d86ea48e8df528e9a53a6d2ae31ba7b24d0b",
+          "stale": false,
+          "note": "Source fingerprint matches 20261116 five passing checks; 43 fresh isolated checks passed; no real calls, browser rerun, deployment or module acceptance."
         }
       ],
       "audit": {
@@ -10030,24 +11525,169 @@
       "selected_option": "publish-sanitized-general-architecture-and-handoff",
       "rationale": "仅本次脱敏通用架构/PRD/规划Skill/进度交接同步现有主项目；不公开机密PDF/原图/组织业务细节或私有定位，不含额外收费/数据授权/安装/部署或模块验收。",
       "recorded_at": "2026-11-05T05:39:04.962135+00:00"
+    },
+    {
+      "id": "D-PROJECT-PROGRESS-DIAGRAM-082",
+      "kind": "change",
+      "module_id": "M04",
+      "cycle_id": "M04-C02-SDK",
+      "source": "user",
+      "user_statement": "好的，推进下一步。现在你可以画一个新架构图，和项目进度图，项目每做完一个step你就把该step弄绿，多个step合成的一个模块完成，你就在架构图上把模块弄上荧光，这两个图可以以html或者脚本的形式存在项目文件里，或者github主页上，用以实时记录项目进度。要清晰美观，且方便更新！",
+      "selected_option": "requested_diagrams",
+      "rationale": "新增可更新的项目工程双图；本轮在本项目保存HTML/脚本，用户没有验收M04或批准新增费用/数据/部署/自动推送。",
+      "recorded_at": "2026-11-05T06:55:45.122291+00:00"
+    },
+    {
+      "id": "D-PROJECT-CONTINUOUS-083",
+      "kind": "scope",
+      "module_id": "M04",
+      "cycle_id": "M04-C02-SDK",
+      "source": "user",
+      "user_statement": "推进下一步，如果中间不需要我手动推进就一直推进",
+      "selected_option": "continue_approved_scope_until_gate",
+      "rationale": "在已批准低风险范围连续实现检查，不每step要求手动继续；不批准新增费用/模型/数据/依赖/host权限/部署/Git或自动模块验收。",
+      "recorded_at": "2026-11-06T01:32:51.108239+00:00"
+    },
+    {
+      "id": "D-PROJECT-M04-CONTINUOUS-084",
+      "kind": "scope",
+      "module_id": "M04",
+      "cycle_id": "M04-C02-SDK",
+      "source": "user",
+      "user_statement": "推进下一步，如果不需要停下等我实际确认，就把M04推进完",
+      "selected_option": "advance_until_actual_permission_or_acceptance_gate",
+      "rationale": "继续M04已批准scope到实际确认门禁，不自动获得新增费用/生产数据/权限/依赖/宿主工具/部署/Git或用户验收；不能把局部复用实现伪称完整M04。",
+      "recorded_at": "2026-11-06T02:21:35.233435+00:00"
+    },
+    {
+      "id": "D-M04-REAL-WEB-RETEST-085",
+      "kind": "scope",
+      "module_id": "M04",
+      "cycle_id": "M04-C02-SDK",
+      "source": "user",
+      "user_statement": "是，你给我链接和步骤",
+      "selected_option": "A",
+      "rationale": "进入用户手动真实Web复测准备，提供入口与安全步骤；不自动启动默认服务、调用模型、增加费用或数据权限、读取host认证/默认账本、reset D053、安装、部署、commit/push或用户交付验收。",
+      "recorded_at": "2026-11-06T07:00:55.678607+00:00"
+    },
+    {
+      "id": "D-M04-QUESTION-FIRST-UX-086",
+      "kind": "change",
+      "module_id": "M04",
+      "cycle_id": "M04-C02-SDK",
+      "source": "user",
+      "user_statement": "不要让用户上来就自己选什么所谓的口径；来源与附件是根据流程和确认口径后自己选择；本地结构文件存成临时表统一SQL；把这点更新在规划文档和PRD文档里。",
+      "selected_option": "question_first_agent_source_selection_and_task_attachments",
+      "rationale": "仅需求和规划修订；不等于RAG/临时表/分析实现、真实调用或模块验收，不新增模型费用、数据/宿主工具权限、安装、默认服务重启、部署或commit/push；D053不reset。",
+      "supersedes": "D-MVP-FAST-034",
+      "supersedes_scope": "仅覆盖R-U29默认右栏手选来源及预选口径交互；不撤销已验收底座、聊天上传、安全与多源关系门禁。",
+      "recorded_at": "2026-11-06T07:27:47.344681+00:00"
+    },
+    {
+      "id": "D-M04-D086-DOCS-GITHUB-087",
+      "kind": "permission",
+      "module_id": "M04",
+      "cycle_id": "M04-C02-SDK",
+      "source": "user",
+      "user_statement": "可以，把这个改动更新进github，然后给我新窗口的第一句prompt",
+      "selected_option": "publish_D086_design_documents_only_and_handoff_prompt",
+      "rationale": "仅同步此次D086通用人类可读规划/PRD/提示词，不顺带上传此前未提交代码、运行证据、截图、公司资料或完整本机状态；不授权后续push、部署、费用和数据权限。",
+      "recorded_at": "2026-11-06T07:32:55.902088+00:00"
+    },
+    {
+      "id": "D-PORTFOLIO-README-DEMO-088",
+      "kind": "scope",
+      "module_id": "M04",
+      "cycle_id": "M04-C02-SDK",
+      "source": "user",
+      "user_statement": "参考archify改写项目README：产品背景、架构、demo样式和荧光开发进度图，先改readme，再给面试官可打开demo的方案。",
+      "selected_option": "rewrite_portfolio_readme_and_propose_demo_hosting",
+      "rationale": "仅本机README/原创通用展示素材/脱敏进度HTML与发布方案，非部署或commit/push授权；不复制参考项目素材，不使用公司截图信息，不新增模型/数据/依赖/宿主权限或费用。静态合成Demo尚未实现/托管，真实产品部署not_run。",
+      "recorded_at": "2026-11-06T10:13:33.811861+00:00"
+    },
+    {
+      "id": "D-PORTFOLIO-STATIC-DEMO-PUBLISH-089",
+      "kind": "permission",
+      "module_id": "M04",
+      "cycle_id": "M04-C02-SDK",
+      "source": "user",
+      "user_statement": "选第一个方案吧，完成后直接推送至仓库，抓紧，我的项目链接已经发送出去了",
+      "selected_option": "independent_synthetic_guided_demo_static_pages_and_repository_publish",
+      "rationale": "批准独立免凭证合成引导Demo、脱敏进度静态发布及本次仓库推送；使用既有公开仓库GitHub Pages，不公开私有资料、不部署真实后端/调用模型/增加费用或安装、不改变D053或生产身份。只发布展示产物，真实QF改造与M04验收仍pending。",
+      "recorded_at": "2026-11-06T10:24:27.811939+00:00"
+    },
+    {
+      "id": "D-M04-QF-NEXT-090",
+      "kind": "scope",
+      "module_id": "M04",
+      "cycle_id": "M04-C02-SDK",
+      "source": "user",
+      "user_statement": "用户选择 A 重启并真实复测（推荐）",
+      "selected_option": "A",
+      "rationale": "用户选择由本人手动重启本机服务并真实复测首问/咨询路径；不自动重启默认服务、不自动调用收费模型、不新增数据权限、不reset D053、不安装/部署/commit/push，也不由本机合成检查代替用户交付验收。",
+      "recorded_at": "2026-11-10T08:07:54.205245+00:00"
+    },
+    {
+      "id": "D-M04-BUDGET-EXTEND-091",
+      "kind": "permission",
+      "module_id": "M04",
+      "cycle_id": "M04-C02-SDK",
+      "source": "user",
+      "user_statement": "A 扩到 80 次 / $20（推荐）",
+      "selected_option": "A",
+      "rationale": "D053估算账本已到60/60（$15），模型测试按钮被预算门禁隐藏，真实复测无法进行。用户明确批准把同一campaign上限扩到80次/$20；现有60条预留保留，不reset、不退款；只用于模型测试与已授权复测，不自动调用。",
+      "recorded_at": "2026-11-12T07:42:37.132983+00:00"
+    },
+    {
+      "id": "D-M04-KEY-VERIFY-092",
+      "kind": "method",
+      "module_id": "M04",
+      "cycle_id": "M04-C02-SDK",
+      "source": "user",
+      "user_statement": "先确认 Key 权限（推荐）",
+      "selected_option": "verify_key_before_retry",
+      "rationale": "真实模型测试返回上游403（MODEL_ACCESS_DENIED），无诊断正文。当前无法区分Key失效/无权限与coding-plan/Bearer路径不匹配。用户选择先向签发方/网关管理员确认Key有效性和模型权限；确认前不再测试、不重试、不切换路径或账号，避免继续消耗估算预留。",
+      "recorded_at": "2026-11-12T08:01:08.701022+00:00"
+    },
+    {
+      "id": "D-M04-DEEPSEEK-OFFICIAL-093",
+      "kind": "scope",
+      "module_id": "M04",
+      "cycle_id": "M04-C02-SDK",
+      "source": "user",
+      "user_statement": "A 只测模型连接（推荐）",
+      "selected_option": "A",
+      "rationale": "用户选择用个人DeepSeek官方API账户验证模型连接，不把官方Anthropic端点加入SDK allowlist，也不改变首问路由。仅发送固定非敏感测试文本；模型测试成功不代表首问/业务路径可用（个人API仍走legacy，无预选口径会422）。预算沿用D053账本，不reset。",
+      "recorded_at": "2026-11-16T07:25:46.994272+00:00"
+    },
+    {
+      "id": "D-M04-NEXT-094",
+      "kind": "permission",
+      "module_id": "M04",
+      "cycle_id": "M04-C02-SDK",
+      "source": "user",
+      "user_statement": "A 加官方 Anthropic 端点跑首问（推荐）",
+      "selected_option": "A",
+      "rationale": "用户批准把 DeepSeek 官方 Anthropic 兼容 base https://api.deepseek.com/anthropic 加入 SDK allowlist，并允许用个人官方 Key + 合成/非敏感数据跑一次首问/咨询。该批准仅限此精确端点与模型 deepseek-flash，不扩展到任意公网地址；不自动重试、不扩数据权限、不reset D053。",
+      "recorded_at": "2026-11-16T08:04:21.697794+00:00"
     }
   ],
   "pending_decision": null,
   "next_action": {
-    "kind": "do",
-    "description": "新窗口按D080通用ARCHITECTURE_V2实施M04-S1 RequestIntent/ContextEnvelope/TaskPlan最小兼容合同与合成金标准，核owner/来源/语义/模型版本、明确同意和预算/依赖/结果行隔离。D081只限定此次脱敏文档GitHub同步，机密源及私有定位不公开；新费用/数据/模型/依赖/权限/后续Git动作另核。V2实现/真实Claude/默认latest加载/生产/MVP not_run，M04未验收。",
+    "kind": "manual_validation",
+    "description": "D-M04-NEXT-094 A exact DeepSeek官方Anthropic SDK白名单已实现、拒绝边界与SDK专项已通过；由用户手动重启本项目、切换自定义Anthropic Messages端点 https://api.deepseek.com/anthropic/v1/messages、模型deepseek-flash、配置专用Key，显式模型测试并启用后跑一次已授权合成首问/咨询，记录实际回执与失败码；不自动重试/实调用/扩权。预算最后记录65/80，模型测试加单次SDK任务预计74/80，不reset。完整浏览器/真实模型/生产与M04整体验收仍待补验。",
     "read_refs": [
-      "project-control/HANDOFF_DETAILS.md",
-      "project-control/ARCHITECTURE_V2.md",
+      "services/api/src/data_workspace/sdk_agent_runner.py",
+      "services/api/src/data_workspace/sdk_web_service.py",
+      "services/api/src/data_workspace/agent_hybrid.py",
       "project-control/modules/M04/plan.md",
-      "project-control/prd/M04-B.md",
-      "skills/project-pdca/references/governed-agent-design.md",
-      "skills/project-pdca/references/claude-sdk-routing.md"
+      "project-control/modules/M04/evidence/20261116T-deepseek-official-success/status.json",
+      "DEVELOPMENT.md"
     ],
     "commands": [
-      "python skills/project-pdca/scripts/progress.py validate --root .",
-      "python skills/project-pdca/scripts/progress.py show --root .",
-      "services/api/.venv/Scripts/python.exe project-control/prd/validate.py --root ."
+      "services/api/.venv/Scripts/python.exe -m pytest services/api/tests/test_sdk_web_agent.py -q",
+      "services/api/.venv/Scripts/python.exe scripts/check.py --module M04",
+      "services/api/.venv/Scripts/python.exe scripts/project_dashboard.py"
     ]
   },
   "release_gates": [
@@ -11050,10 +12690,86 @@
       ],
       "reason": "Explicit generalized architecture planning, deterministic semantic grounding, suitability routing, bounded task/context contracts and knowledge/memory/asset separation.",
       "handling": "No source schema/runtime changes, accepted modules preserved, plan newly tracked with real testsnot_run. Reuse approved stack/SDK; deps/fees/production/data authorization separate. Confidential archive outside public repo; new derivative docs held local pending publication scope confirmation."
+    },
+    {
+      "id": "CI-M04-SDK-QUERY-BATCH-UI",
+      "decision_id": "D-PROJECT-M04-CONTINUOUS-084",
+      "modules": [
+        "M01",
+        "M02",
+        "M03",
+        "M04",
+        "M04-A"
+      ],
+      "affected_modules": [
+        "M01",
+        "M02",
+        "M03",
+        "M04",
+        "M04-A"
+      ],
+      "reason": "M04 bounded batch tool adds compatible public read/confirmation schemas and a separate confirmation/report panel in accepted conversation workspace. Optional MCP/DuckDB imports restored lazy to preserve disabled-engine base startup.",
+      "handling": "Preserve accepted module IDs/status/scope and existing themes/history/pipeline. Generate OpenAPI/types, run complete backend/frontend/type/build/pip and actual disposable React/SDK/MCP UI checks. No production/default runtime reload/modelfees/Git mutation. Module audit and real user delivery not automatically passed."
+    },
+    {
+      "id": "CI-M04-QUESTION-FIRST-086",
+      "decision_id": "D-M04-QUESTION-FIRST-UX-086",
+      "modules": [
+        "M01",
+        "M02",
+        "M03",
+        "M04",
+        "M05",
+        "M09"
+      ],
+      "affected_modules": [
+        "M01",
+        "M02",
+        "M03",
+        "M04",
+        "M05",
+        "M09"
+      ],
+      "reason": "用户真实使用反馈否定默认预选口径/来源，要求自然语言任务分流、Agent选源、聊天任务附件、统一临时表与知识端口规划。",
+      "handling": "本轮仅文档与需求变更，保留已验收模块和旧通过证据；M04回DO/not_verified，新增切片pending。后续移除UI须同时解除服务端预选依赖并补受影响测试；无新增费用/数据/安装/宿主权限/默认服务/部署/Git授权。"
+    },
+    {
+      "id": "CI-PORTFOLIO-README-088",
+      "decision_id": "D-PORTFOLIO-README-DEMO-088",
+      "modules": [
+        "M01",
+        "M04"
+      ],
+      "affected_modules": [
+        "M01",
+        "M04"
+      ],
+      "reason": "将更新日志式README改为投递用产品首页；展示目标架构、已有合成界面与证据绑定开发进度，澄清在线Demo方案。",
+      "handling": "仅文档、离线展示脚本与通用图片，不改产品源码/依赖/运行配置。README图是快照、HTML不联网，未部署/推送；新QF与生产门禁未通过，旧模块验收保留。"
+    },
+    {
+      "id": "CI-M04-HANDOFF-SOURCE-DRIFT-20261110",
+      "modules": [
+        "M04"
+      ],
+      "affected_modules": [
+        "M04"
+      ],
+      "reason": "Handoff hashes found six current backend files different from frozen20261106 full regression, no new corresponding test proof in validatedprogress. Origin/intent not determined; preserve working files.",
+      "handling": "M04 needs_recheck/do/not_verified; affected passed tests downgraded stale, historical evidence and prior success preserved. Next inspect current changes then run appropriate contract/schema/SDK/full checks before claiming current pass. No accepted closed modules changed by this read-only review."
     }
   ],
   "blockers": [],
   "working_state": [
+    "2026-11-29 用户要求核对并同步最新项目至既有GitHub仓库：远端revision208、本机revision265，HEAD与origin/main无提交分叉，存在未提交源码/测试/文档/证据；源fingerprint与20261116检查一致（1035backend/27frontend/types/build/pip过），本轮43项SDK/预算/dashboard沙箱外复核通过，初次沙箱失败/挂起后中断。排除凭据/本地runtime/临时合成数据库，不删数据、不调用模型/数仓、不部署、不改变模块验收；本检查点后正常commit/push并核远端SHA，实际结果看Git refs。",
+    "2026-11-29 续接事实修复：D094 exact https://api.deepseek.com/anthropic 已在SDK runner批准tuple实现，web service复用同tuple，正向/恶意路径拒绝边界已有测试且本轮通过；原next_action仍写待实现，现恢复为用户重启/切换Anthropic Messages/显式模型测试与单次合成首问或咨询补验。未自动实调用，预算最后记录65/80不reset；M04仍DO/not_verified。",
+    "2026-11-16 用户批准D-M04-NEXT-094 A：新增精确SDK allowlist base https://api.deepseek.com/anthropic，用个人DeepSeek官方Key+合成数据跑一次首问/咨询；不扩展任意公网地址、不自动重试、不扩数据权限、D053不reset。当前模型连接已启用deepseek-flash，预算65/80；开始实现allowlist与测试。",
+    "2026-11-16 DeepSeek官方模型连接测试成功：厂商DeepSeek官方、OpenAI兼容https://api.deepseek.com/chat/completions、模型deepseek-flash、Bearer；generation_verified=true、catalog_enabled=true；预算65/80、估算$16.25、剩余约$3.75。个人API模型首问仍走legacy，无预选口径会422；模型连接成功不等于业务路径可用。未改SDK allowlist、未跑首问、未自动调用/费用/commit/push。",
+    "2026-11-16 用户选择D-M04-DEEPSEEK-OFFICIAL-093 A：仅用个人DeepSeek官方账户验证模型连接，OpenAI兼容https://api.deepseek.com/chat/completions、模型deepseek-flash、Bearer Key；不加入SDK allowlist、不改首问路由。官方文档确认当前模型名deepseek-flash（V4.1-Flash-1017），旧名已映射；401/402/429等错误码已记录。首问仍走legacy会422；预算63/80不reset，无自动调用/重试/代码修改。",
+    "2026-11-12 真实模型测试失败：request d36988d0-dfee-4972-ae7d-1516fcd751f4，MODEL_ACCESS_DENIED，网关HTTP403，diagnostics正文null、无SQL；当前AI Plan预设=coding-plan/v1/messages+Bearer+deepseek-v4.1-flash；预算63/80、估算$15.75、剩余约$4.25。用户选择先确认Key权限；确认前不再测试/重试/切路径/换账号。不得把403当路径已证实或Key已失效；等待签发方/网关管理员确认。",
+    "2026-11-12 用户选择D-M04-BUDGET-EXTEND-091 A：D053估算上限60/$15扩到80/$20，保留现有60条预留、不reset。model_budget事务迁移v1->v2；model_routes预算耗尽next_action明确要求用户决定；UI用实际max/target并在耗尽时显示明确状态。预算专项17、前端27、types/build/pip通过；完整回归与真实模型复测not_run，等待用户重启并显式同意；无自动调用/费用/权限/commit/push。",
+    "2026-11-10 用户选择D-M04-QF-NEXT-090 A：本人手动重启本机服务并真实复测首问/咨询；未自动重启/调用模型/收费/扩权/安装/部署/commit/push，D053不reset。复测需记录实际task ID与回执/失败码，不自动重试收费调用；M04仍DO/not_verified。",
+    "2026-11-10 D086 QF-UI/QF-ROUTE当前源两轮完整检查（同fingerprint 5109319fb34cb8f6c43611f0ea93e4309e18e26935608ffb84155c378312b98f）：A轮backend 1031 passed/1 failed（batch-confirm rows竞态）+browser 45/45；B轮backend 1032/1032+browser 44/45（Playwright route.fulfill already-handled竞态）；frontend 27/27、types/build/pip两轮均通过。无单次六项全绿，两个失败均为测试基础设施间歇/竞态，根因未证实；QF专项与首问浏览器走查在各自干净套件中通过。实现：删除默认口径下拉/右栏选源，首问仅问题+模型+外发同意；服务端无预选冻结owner授权发现scope并自家store重解析绑定；CONSULTED咨询终态+finish_consultation发现回执；Skill1.0.11。真实模型未运行（fake gateway/合成MCP），QF-KNOWLEDGE/QF-ATTACH未实现，audit/delivery未运行；未重启默认服务、未读宿主认证、未新增费用/安装/权限、未commit/push，D053不reset。",
     "2026-11-03用户要求新窗口：已整理最终HANDOFF_DETAILS/STATUS/NEW_WINDOW_PROMPT；revision172仅交接和session更新，未重跑测试。S02 9项专项及602/17/44证据不变，真实AIPlan/Claude/生产/MVP仍not_run。",
     "2026-11-03 S02最终：9项SDK离线专项与602后端/17前端/44浏览器/types/build/pip全部通过；S02指纹55ac27ed0c3db2caafd80ad7c3f07cdfe2ac93b36c35345c80704f098998f732，全回归指纹c4ec9676aa3f038e97e114345a26c6a6ca59d0c6f7337593227ef13988cbb370。宿主上下文/结果行隔离、路由失效、异常脱敏、usage与Windows Job上限均实测；真实AIPlan/Claude/生产仍not_run，M04未整体验收。",
     "2026-11-03 S02离线fixture通过：SDK0.2.177/CLI2.1.317，6项专项，8模型步/7工具/2元数据，真实合成150行聚合11325，自动QA与回执发布；结果行未回传模型，宿主全局CLAUDE.md已隔离。Windows Job峰值8/上限10、内存约531MiB/2GiB；源码指纹17689c9a015122eac9a3ce8e8c310559a82bf6d7cd98fa0810830390684feee5。失败历史保留，真实网关仍not_run。",
@@ -11110,11 +12826,63 @@
     "2026-11-05 D080用户要求受限共同IP资料独立private归档和脱敏通用架构/Skill调整。独立private归档24页PDF（20原图+4编辑页）已渲染/检查/上传并核private可见性和远端commit，不含在公共workspace/源模型调用。新ARCHITECTURE_V2/R-U32/AC06与3相关Skillfiles对应安装副本同步，只含通用职责/合同，未推公共仓库；不主张脱敏取得IP许可。源代码/默认服务/预算/收费/安装/安全边界不变，V2合同实现/集成not_run，M04未验收。",
     "2026-11-05 D080归档/通用规划自审完成：受限24页PDF/20原图在独立private仓库，水印/像素一致、远端private/文件与commit一致、无Pages，定位和源细节未写公共项目。ARCHITECTURE_V2/R-U32/AC06与3相关Skill/copy仅行业无关重新表达，PRD13/65/26+5tests/SkillvalidatorUTF8复跑/diff/同步通过。新写作脱敏检查通过（旧历史backup不作新素材），新文件未公共commit/push、HEAD不变/staged为空，脱敏非IP公开许可。产品源匹配669/23/45原基线，不重跑或伪称新V2能力；合同/集成not_run，无模型/收费/数据/Key/安装/生产变更。",
     "2026-11-05 D081用户明确批准本次脱敏架构/PRD/规划Skill/交接进度同步GitHub；已编写新窗口M04-S1续接指令，保密原始资料/PDF/内部信息与私有定位不纳入public。当前V2仅规划，旧669/23/45运行证据不作新增能力，未实模型/费用/依赖/数据/生产变更；本轮推送前复核隐私与文档一致，实际SHA另记录。",
-    "2026-11-05 D081通用架构/PRD/规划Skill/交接已非forcepush既有GitHubmain ae86167ef1416c19bca1dc3d7d09b49d3ddf63ad，lsremoteSHA一致，LangGraphbaseline92d0b03未变。原受限PDF/原图/私有定位未public提交，源运行代码未改、仍匹配669/23/45指纹；PRD13/65、26进度/5PRDtests和脱敏规则复核通过。revision208收尾receipt另提交，最新SHA以实际refs为准；用户要求新窗口，NEW_WINDOW_PROMPT/HANDOFF_DETAILS/STATUS已写明M04-S1合同合成测试及权限/费用/保密门禁。V2仅规划，M04DO/not_verified，真实/生产/MVPnot_run。"
+    "2026-11-05 D081通用架构/PRD/规划Skill/交接已非forcepush既有GitHubmain ae86167ef1416c19bca1dc3d7d09b49d3ddf63ad，lsremoteSHA一致，LangGraphbaseline92d0b03未变。原受限PDF/原图/私有定位未public提交，源运行代码未改、仍匹配669/23/45指纹；PRD13/65、26进度/5PRDtests和脱敏规则复核通过。revision208收尾receipt另提交，最新SHA以实际refs为准；用户要求新窗口，NEW_WINDOW_PROMPT/HANDOFF_DETAILS/STATUS已写明M04-S1合同合成测试及权限/费用/保密门禁。V2仅规划，M04DO/not_verified，真实/生产/MVPnot_run。",
+    "2026-11-05 M04-S1合同实现检查点：84合成专项passed，严格布尔/冻结有界合同、owner/版本/同意/字段/依赖/预算/无行投影与旧请求桥；两次失败及修复记录保留。完整非浏览器回归运行中；未接入默认API/SDK执行，无模型/费用/安装/权限/commit/push，D053不reset。",
+    "2026-11-05 M04-S1最终本机CHECK：84合成专项+12边界probe、753backend/23frontend/types/build/pip/source-stability通过，fingerprint 46bd1044130feb5332de708d52bbd38c16e1128cb6a926fae45e39769bbe3802；26进度/5PRD/13模块65需求/Skill副本一致性及diff通过。self_review仅离线S1，默认SDK/Web接口未改，无browser/defaultlatest/真实Claude/生产/MVP验证。两次专项失败与发现路径/CRLF错误修复记录保留。只新增通用合同/合成测试、plan/PRD/证据/交接，未读私有材料/默认ledger、未收费/安装/扩权/重启/commit/push，D053不reset。",
+    "2026-11-05 S1交接最终diff-check：NEW_WINDOW_PROMPT追加CRLF已规范LF，所有变更diff通过；源码46bd1044与753/23完整证据仍一致。最终revision211仅交接完整性收尾，未重跑browser/调用模型/修改ledger/commit/push。",
+    "2026-11-05 S1服务集成实现检查点：17服务/元数据专项+84合同共101passed；初始14fixture事件循环失败修复、98中间通过保留。可信服务记录组装owner/版本/同意/字段最小引用；澄清失效旧bundle/plan/confirmation，失败先于预算预留，原SDK/QA/MCP/费用上限保持。完整非browser回归进行中，无真实模型/默认服务加载/ledger/安装/扩权/commit/push。",
+    "2026-11-05 S1自审补充澄清复核后/写入前同意再核、澄清前旧plan发布拒绝；102专项passed，最终再加旧回执probe待完整覆盖。首全回归770后端/23前端/type/build/pip通过但source-stability因上述补丁失败，已标stale保留，不能当当前证据。当前源冻结完整重跑，无费用/权限/模型/默认运行/ledger/安装/commit/push。",
+    "2026-11-05 S1服务集成最终CHECK：772后端（19服务+84合同）/23前端/types/build/pip/source-stability通过，fingerprint 22ed0d6b8a55432f3320512120585f7c8652a789707784e1e2efd752a06c0a2b；真实本机SDK CLI/假网关/合成MCP保留检查。预预算/配置/确认澄清来源重核、撤权写入前再验、旧plan/confirmation/回执防复活通过；self_review仅S1局部，M04DO/not_verified未验收。首770源变化stale和14fixture失败/98/101/102过程保留；原CRLF窄diff/空格tab/临时CRLF-aware diff复核通过。新投影仅后台检查，无真实模型/默认数据账本/安装/扩权/重启/部署/commit/push，D053不reset；下一步S2确定性时间目录槽位，完整V2/defaultlatest/真实Claude/生产/MVP仍not_run。",
+    "2026-11-05 S2离线+工程双图实现检查点：35时间/目录+7图表合同/loopback测试共42passed，source-stability通过；图表浏览器7项通过（本机独立HTML/主题/移动/步骤/模块，不是业务45browser）。S2显式reference/timezone/calendar/受信cutoff、UTC半开/DST/歧义、目录scope/version/evidence已离线实现，SDK集成not_run。D082用户授权图表；layout映射step→items/tests/source，绿需证据、模块荧光需用户验收audit，旧pending/生产/V2不改绿。AGENTS增加每checkpoint生成，项目内HTML/启动器实时只读更新，不读默认数据/ledger/保密材料，不收费/安装/扩权/重启/commit/push。",
+    "2026-11-05 S2离线/工程双图最终CHECK：814backend/23frontend/types/build/pip/source-stability全部通过，fingerprint 06eda066e39fa6ac93168a90ee0c9ae3bd4bdf48e3c022ddcdb37c6310977512；35 S2时间/目录+7图表合同在后端中，7独立图表browser和5实际live页检查通过。四本机验收模块荧光、S1两步+S2离线两步绿色；原pending/父M04未验收不改绿。D082/AGENTS持久化每checkpoint生成与loopback只读实时更新，安全导出不含raw历史/owner/秘密/公司原图PDF/私有定位。S2-C真实时间/目录证据与S1治理集成下一步；完整V2/defaultlatest/真实Claude/业务browser本轮/生产/MVP仍not_run。只运行临时图表预览且已关闭，默认API/ledger不读不改，无新模型/费用/依赖/权限/部署/commit/push，D053不reset。",
+    "2026-11-05 S2-C1实现检查点：任务绑定可信时间证据/当前批准metric+grain目录、结构解析回执、确认/发布前S1版本/计划再核、缺条件/越权/非UTC适配拒绝和同提案幂等；62专项（27服务+35离线）passed，原始22fixture别名冲突失败保留并仅修fixture版本更新。新SDK槽位工具桥/可恢复澄清仍未实现，S2-C完整not_run；工程图分C1/C桥避免把部分成功造假全绿。未调用模型/读默认数据账本/安装/扩权/重启/部署/commit/push，D053不reset。",
+    "2026-11-05 S2-C1最终CHECK：841backend/23frontend/types/build/pip/source-stability通过，fingerprint 5e8bd811184954707c5017788c4acd909724c7a6cfcc4d4e13eac99e3dd2875d，含27任务绑定服务合成+35离线和原SDK/假网关/MCP。受信时间/当前目录/context解析回执、确认发布plan比对、无权限/非UTC/未审核枚举拒绝与幂等通过；新SDK槽位工具桥/runner澄清未实现，整体S2-C仍not_run，图只新增C1绿色检查点，父M04不验收。首22fixture别名冲突仅修pack版本fixture保留；进度26/PRD5/13模块65及diff通过，最终草稿UTF8解码失败未改主progress，修编码复跑。无默认数据账本/保密资料/模型/费用/安装/权限/默认加载/部署/commit/push，D053不reset。",
+    "2026-11-05 S2-C1双图最终检查：7独立图表browser通过（非业务45browser），5检查步骤绿色/4已验收本机模块荧光，S2-C SDK桥pending/父M04active明确保留。revision219只图表/交接完整性收尾，产品指纹与841/23证据不变；未模型/费用/默认API或账本/安装/权限/部署/commit/push。",
+    "2026-11-05 SDK槽位桥实现检查点：workspace_slots_v1单飞/16KiB/最多20请求、Web-only固定治理tool/Skill1.0.7已编写；SDK真实澄清回答路径passed、首次时间槽位因toolSchema defs嵌套失败，修top-level引用后time筛选四项passed。完整SDK/Web专项正在运行；回复完备性/错task/大小/模式3纯合同passed。运行权限已变sandbox，临时pytest/原生预算句柄被拒后申请仅合成回归升级，没有放松产品gate。工具仍走S1/currentS2目录/日历/同意/执行确认/QA/receipt，无真实模型/默认数据账本/安装/权限扩大/服务重启/部署/commit/push，整个M04未验收。",
+    "2026-11-05 槽位桥较广SDK/Web专项68pass/1fail（旧fixture精确Skill1.0.6断言，更新明确1.0.7，非放松安全）；源已冻结跑完整回归。额外真实CLI无日历合成检查1passed（7.87秒），已知metric只问缺时间证据/不造authority/未执行可取消/预算仍8单位。沙箱外仅经审批本机合成进程，不调用收费模型/默认服务或账本；S2-C待最终全回归，M04不验收，图先不全绿。",
+    "2026-11-05 S2-C槽位桥最终CHECK：854backend（13新槽位桥tests）/23frontend/types/build/pip/source-stability通过，fingerprint 0727407cdbd9f4a8c6c95f19ded11ee92f9fb598ba33fefb03a9c182697468e9。实际SDK CLI/假网关/合成MCP澄清→回答重提→用户确认→全输入执行/QA/PASS/回执发布、UTC时间、取消验证；额外无calendar1passed7.87秒不在854中，已知metric不重复问、未造authority/执行/加预算。Skill1.0.7与Web-only MCP1.0.2/tool exposure白名单，无宿主扩权，包16KiB/task20请求/固定binding/原共享预算。首timeSchema defs失败修root引用、68/1旧Skill版本断言修明确1.0.7保留失败；沙箱WinError5经工具审批只合成测试。S2-C有限本机检查已完成但M04DO/not_verified未验收；真实calendar/cutoff/enum管理/非UTC适配/realClaude/defaultlatest/new projection解引用/生产MVP仍not_run。无保密源/默认数据ledger/hostKey读取、真实模型费用/安装/权限扩大/默认重启/部署/commit/push，D053不reset。",
+    "2026-11-05 S2-C双图最终7项独立浏览器检查与截图视觉复核通过，6/11检查step绿、4已验收本机模块荧光，M04仍active未验收。revision223仅图表交接收尾，源码0727407c与854/23证据不变；无默认服务/真实模型/费用/部署/commit/push。",
+    "2026-11-06 S3-A1实现检查点：55合成合同+实际SDK error wrapper专项passed，68中间SDK专项passed；CapabilityManifest/适用性拒绝原因/L1L2优先/受限L3/未实现L4、opaque backend route token/current context/版本失效与bounded60回执，失败矩阵权限stop/UNKNOWN查receipt/QA保留/仅证明read未提交允许最多1probe retry（仅合同无执行）已实现。SDK _safe增加固定recovery无自动retry/重提/成功。实际SDK能力select gate/Skill目录加载待做，图分S3-A1与S3-A，不提前整个S3绿。当前完整回归在跑，源冻结；无真实模型/数据账本/秘密/安装/默认服务/部署/commit/push，D053不reset。",
+    "2026-11-06 S3-A1最终CHECK：909backend（55能力/失败合同及实际SDK_safe附加）/23frontend/types/build/pip/source-stability全部通过，fingerprint e62d7d310ee064e8dc8a21a1bac5c701df13330e36dee606b3041a81404e3eaf。opaque context/version-bound目录、前层优先/未实现L4拒绝、错误recovery不自动retry/resubmit/publish/QA保留/UNKNOWN查receipt通过；完整SDK CLI/假网关/真实合成MCP旧链路回归保持。非法bool探针预期serializer warning未屏蔽，strict拒绝；26进度/5PRD/13模块65需求/Skillcopy及diff通过。S3 SDK能力select与route执行gate/Skill目录尚未集成，图只有A1合同检查绿，父M04仍DO/not_verified未验收。未读默认来源ledger/机密材料/hostKey，未费用/模型/训练/安装/权限/默认服务/部署/commit/push，D053不reset。",
+    "2026-11-06 S3-A1双图7项独立浏览器检查passed，7/12检查step绿、4已验收本机模块荧光；SDK S3-A/Skill S3-B仍pending，M04仍未验收。revision226仅交接图表证据收尾，e62d7d31与909/23源稳定结果不变；无默认服务/真实模型/费用/部署/commit/push。",
+    "2026-11-06 D083用户要求无人工阻断时连续推进，继承原安全/费用/验收门禁。本轮合并S3-A真实SDK能力list/select/route gate与S3-B批准Skill description→固定正文加载，Skill1.0.8/Web tool1.0.3，当前L1/L2/拒绝实际SDKCLI假网关合成MCP链通过；继续S4-B1 model-free offline合并/ACL/coverage/zero值金标准30pass，无资产服务/任务scheduler/真实模型/发布。当前102混合专项passed后增加last-debited工具边界测试，源冻结完整回归在跑。首次fixture换行比对失败已改精确字节断言；不安装/读默认数据ledger或secret/默认重启/扩权/部署/commit/push，D053不reset。",
+    "2026-11-06 连续S3/S4自审补充Decimal精度边界：sum/difference隔离64digit，比例明确28digit，新增宿主prec=3/允许32有效位数不丢精度测试，31合并goldpassed。首全957后端/23前端/types/build/pip通过但source-change因此stale保留，不作当前证据；现在冻结完整重跑。无真实模型/费用/安装/数据/权限/默认服务/部署/commit/push，D053不reset。",
+    "2026-11-06 按D083连续完成S3-A/B+S4-B1：最终958backend（18新增SDK能力Skill+31mergegold）/23frontend/types/build/pip/source-stability通过，fingerprint 729a9d7728fe96e1ee063abd1d6415e48f200568f8b488c3df3df3281f886d3d。真实SDKCLI假网关/合成MCP L1/L2能力description/select→固定批准Skill正文→当前route gate/parent补充回执→确认/QA发布与拒绝通过；Skill1.0.8/tool1.0.3，仅选用新目录流程强制，legacy原治理路径兼容不虚称全任务企业迁移。S4离线sum/ratio/compare2–4资产、ACL/unit/grain/coverage/hash/zeroWARN与隔离64digit精度31goldpass，但S4真正任务/资产服务/SDK多结果发布仍not_run。首957因精度补丁sourcechanged/stale保留，未删断言。26progress/5PRD/13模块65需求及Skillcopy/diff通过；无默认数据ledger/保密信息hostKey/真实收费/安装/权限/默认服务/部署/commit/push，D053不reset，M04未验收。",
+    "2026-11-06 合并S3/S4双图7项独立浏览器检查passed，10/13 checkedstep绿、4已验收本机模块荧光，S4-A与真实task/publicationB仍pending，parentM04未验收。revision230只图表交接收尾，源码729a9d77与958/23证据不变。D083后继继续批准scope不需每step人工推动，不扩大模型费/依赖/data/hosttools/默认服务/部署/Git或user验收。",
+    "2026-11-06 S4已有结果复用实现：已发布SDK任务经服务端owner/conversation/完整metricfilters/source/schema/time/原QA回执注册工件、3/4节点TaskPlan/确认前livemetadata/变化取消重核、result hash/QA发布；新增业务比较面板/API仅任务IDs与操作、先核验另显式确认，不再SQL或模型。48后端专项+2前端类型/静态测试passed；6实际临时React/FastAPI/MCP合成UI检查passed，默认服务不操作。错误strictJSON数组/Unicode路径生成/fixtureReactnamespace/随机Origin转发分别修合同边界或fixture，不放松origin/权限。完整回归当前源冻结中。D084继承不逐step等继续但真实许可与userdelivery仍绑定，SDK自主多工件工具桥/真实模型/defaultlatest/企业authorities/生产MVP仍not_run，无费用/安装/默认数据ledger/保密读取/扩权/部署/commit/push，D053不reset。",
+    "2026-11-06 S4复用首完整回归974后端pass/1旧上传预检UPLOAD_FAILED、25前端/type/build/pip/source稳定通过，总退出1不可作通过证据。原上传代码未变，根因未证实；18上传专项同源码复跑pass18.72秒，未松文件安全断言/timeout。当前冻结完整重跑，失败原样保留；S4功能48专项+真实UI6检查与25前端通过但未冒充整个M04。无新增模型/费用/依赖/权限/默认服务/部署/commit/push，D053不reset。",
+    "2026-11-06 对首完整检查状态精确修正：同源码974pass/1uploadfail证据不是source变动stale，保留为有效失败历史（stale=false）；待同源码最终回归证明，不抹去失败或宣称已定位根因。图表待完整结果，不自动M04close。",
+    "2026-11-06 S4人工已有结果复用最终CHECK975backend（17new service+31gold）/25frontend/type/build/pip/source-stability通过，fingerprint e46d0a54825d540259a4c72483d093e996ea6689314ac113d4a4683ac6c18c1d，6实际React/临时API/MCP UI checks+截图再验证。原upload首974pass/1fail同源码历史有效保留，18专项与最终全通过但根因未证实，不改timeout/安全断言。服务端注册成功SDK当前owner/conversation/完整metricfilters/source/schema/UTCperiod/回执资产→serial≤4节点TaskPlan→用户确认→live元数据/取消撤权再核→安全mergeQA+resultHash发布，UI中文入口/表/限制/回执；不再model/SQL或加账本预留。不是SDK自主多task/merge桥，m04-s4-tasks/merge整体与wholeV2仍not_run，M04DO/not_verified未user delivery。真实provider/最新Web/default加载/实际确认/预算来源门禁需人批准，未保密源/默认数据ledger/hostkey/新费用安装扩权/默认重启部署commitpush，D053不reset。",
+    "2026-11-06 S4复用双图7项独立browser通过，12/15检查stepgreen/4原已验收本机模块荧光，SDK自主S4-A/B及真实验收LIVE保持pending，M04active未自验收。revision235只图表/交接完整性，产品e46d0a54/975/25证据不变，无模型费用/默认服务/生产/commit/push。",
+    "2026-11-06 SDK自主已有工件桥实现检查点：Web-only workspace_assets_v1（16KiB/20requests/2-3refs）、Skill1.0.9/MCP1.0.4模型list/propose current会话语义source工件，不发rows；parent原MergeTaskService验证serial≤4DAG/完整metric/unit/time/ACL/QA→另用户确认→publication，runner只接回执，parent复读权威rows/UI。实际SDKCLI+fakegateway+真实合成MCP confirm/cancel/revoke5专项passed31.69秒，初config.get误补丁step0失败已修并保留；3frontend/type/schema检查pass，当前加强错协议/无QA/unknownIDs/已有SQLplan不可切merge测试并冻结完整回归。仍未新queryDAG/预算协调/真实模型/defaultlatest/企业authorities/productionMVP，无默认ledger/data/secret读取/依赖费用/host权限/默认服务/部署commitpush，M04不验收。",
+    "2026-11-06 SDK自主已有工件桥40项较广SDK测试passed81.26秒，7实际React/SDKCLI/临时API/fakeMessages/合成MCP UI检查passed，模型选refs→parentwaiting→用户merge确认→权威result/QA回执正确、无新SQL/rows模型泄露、mobile无overflow。UIfixture修phase/result等待与浏览器shutdown在途route回收，原断言保留；默认服务器未操作，临时自有servers已停止。完整源冻结回归仍在跑，新query多任务DAG仍not_run，M04不验收。",
+    "2026-11-06 M04残余已有工件SDK桥最终CHECK983backend（8newassetbridge）/26frontend/types/build/pip/source-stabilitypassed，fingerprint 014facad6544069a4a9208cff975a2b6cda4b92475672fd81b3ce32fc0fb7ff9；7actualReactSDKCLI/fakeMessages/temporaryAPI/realMCPUIchecks passed，图step按layout实际核，不虚百分比。Skill1.0.9/MCP1.0.4/currentS1sem/source/owner/conversation授权refs，只模型选已有2-3工件operation→parent≤4serialDAG→用户mergeconfirm→QAreceipt→parent权威rows，未新SQL/rows回模型。初config.getstep0失败修解析、40中间SDKtests/7UIproof及UIfixturepolling/cleanup修复保留。全S4NEWqueryDAG/budget/enterprise/realmodel/defaultlatest/生产MVP仍not_run，M04未userdelivery，不拿部分桥关闭模块；无保密原图PDF私有定位/defaultsourceledger/hostKey读取/newfeesinstallhosttool/defaultrestart部署commitpush，D053不reset。",
+    "2026-11-06 SDK已有工件桥双图7独立browserchecks passed，13/16检查stepgreen、4原已验收本机模块荧光；新dataqueryDAG/S4全B与LIVEpending、父M04active。revision239仅图/交接收尾，产品014facad/983/26proof不变，无默认模型/费用/数据/部署/Git变化。",
+    "2026-11-06 newquery协调核心实现检查点：当前S1/sem/source/批准UTCcalendarcutoff与canonical指标→2-3独立query+merge≤4node，明确batch confirm再执行真实MCP各query/QA/merge，30专项passed69.86秒，补ownedclose取消pendingprobe后源冻结完整回归。必须可信caller提供实际remainingtools/metadata/wall快照，不从IPC计数猜SDKbudget；活跃model loop拒绝并等待后继SDK适配，核心没有新模型费/预留，也未连接工具/UI。丢submit回执先保留UUID+UNKNOWN，QA同质ExceptionGroup安全code失败保留，撤权停止第二query，源码改/预算不足/重复query拒绝。初19passplanerror/27passQAgroupfail修实现断言保留。整个S4-A模型预算桥/默认运行/realClaude/productionMVP未完成，不冒称完整M04；无保密源/默认数据ledger/hostauth/费用依赖/权限/服务重启部署Git。",
+    "2026-11-06 newquery协调core最终CHECK1014backend（31newcore）/26frontend/types/build/pip/source-stabilitypass，fingerprint 1aed7b0cb5df80b861e741d5a0f572e02c673287966ce9af60d72570229401ad。原SDK/CLI/fakegateway/MCP S1-S4链保持回归；newcore只可信serverbudget快照/当前S1/批准UTCcalendar与canonicalmetric，2–3newquery+merge≤4节点，另明确batchconfirm再actualMCP→逐项QA→mergepublication，UNKNOWN保预先UUID/不重提、QA同质GroupFAILED、撤权停止第二child、服务close取消自有task通过。活跃SDKmodel拒绝无budgetpause adapter并行，实际SDKcounter/toolIPC/UI仍未接线，wholeS4/M04不关闭。首19passplanerror/27passQAGroup分类修固定error/保守mixedunknown未松断言，30专项passed69.86秒后补ownedclose在31full中。26progress/5PRD/13模块65需求与diff通过；无默认sourceledger/保密源/hostKey/费用安装权限/默认服务部署Git，D053不reset。",
+    "2026-11-06 newquerycore双图7项独立browserchecks passed，14/17检查stepgreen/4已验收本机模块荧光；SDKnewquerybudgetpause/toolUI S4-A与完整S4-B/LIVEpending、parentM04active。revision242仅图与交接收尾，产品1aed7b0c/1014/26证据不变，无默认服务/modelfees/data/install/部署Git。",
+    "2026-11-06 完整SDK新query预算桥实现检查点：固定propose_query_batch工具handler从实际SdkBudget counter/deadline/SkillHash/S1scope构造workspace_batch_v1（模型仅slots无法给budget或授权），工具pause同一invocation等userconfirm，parent允许仅已核专属pauseadapter→原S4core currentowner/metric/calendar/time/DAG/budget→两实际MCP新query/QA→merge/publication，tools/metadata回执计数回SDK预算；额外model/reservation0，Skill1.0.10/tool1.0.5。6actualCLI/fakegateway/ownedMCPconfirm/cancel/revoke/missingcalendartests passed35.43秒，新panel/type/生成schema1testpass；后补错deadline/scope/lostreceipt/合并输入顺序暴露保护、全回归源冻结运行。未真实收费/hosttools/新data/defaultsourceledger/秘密读取/默认服务部署Git，M04仍未验收，图待最终proof。",
+    "2026-11-06 SDK多query首总回归1020backendpass/2fail（disabledengine baseimport+旧Excel上传缺fileid）、27frontend/type/build/pip/source稳定通过，exit1保留失败。修新query模块MCP/DuckDB到真实执行入口lazyimports保持未配引擎基础API启动兼容，无安装/删断言；旧upload根因未证实不改安全/timeout。18完整connector+Excel受影响同模块复跑passed16.99秒，过滤单独disabled测试因旧modulefixtureBODY依赖失败记录但baseimport本身通过。当前源冻结重跑完整；8actualSDKReactUI+6初SDK桥检查通过，不等于总proofgreen。无真实model/默认data账本/安装权限/服务/部署Git。",
+    "2026-11-06 SDKbatch第二总回归1021backendpass/1旧existingmergeconfirm MERGE_TASK_EXPIRED、27frontend/type/build/pip/source稳定pass，总exit1有效失败保留。已修lazyoptionalimports兼容通过；此旧mergeconfirm根因未证实，不放松过期取消授权/确认deadline。existingassetSDK8专项同product复跑passed35.94秒，加入固定不含secret的parent/worker/merge/binding诊断assert后正在全回归。当前newbatchSDK/UI功能已测试，但最终绿色待整体proof；真实model/default运行/模块验收仍not_run，不自动新增费用/依赖/数据权限/服务部署Git。",
+    "2026-11-06 SDK多tool_use自审补强：原单条tool假设不保证SDK不并行，所有治理MCP handler共用backend单飞锁，预算仅获得锁后扣，batchpause持锁到parent回预算/QA；Skillhook锁占用拒绝reload。新增并发预算probe1passed，不提升权限/费用/预算/timeout。第三总回归当前manifest因此sourcechanged，不可作最终锁proof，需冻结重跑；已有旧merge过期失败root未证实保留，8SDKasset专项pass。默认服务/data/ledger/安装hosttools/真实模型/部署Git未改，M04不提前验收。",
+    "2026-11-06 第三总回归1022backend/27frontend/type/build/pip全部passed，旧mergeconfirm过期场景恢复但root未证实；tool单飞保护补丁在运行时sourcechanged，exit1/stale有效保留，不能当最新完整proof。当前含并发lockprobe代码已冻结跑最后稳定check，无删除失败/松权限或调超时。所有M04真实费用/defaultlatest/userdelivery/production门禁仍not_run；待finalproof才green软件step。",
+    "2026-11-06 最终SDK新querybatch预算/工具/确认UI CHECK1023backend（9newbridge inclsingleflight）/27frontend/type/build/pip/source-stabilitypassed，fingerprint ca17f462058028b545c86ae6d018931035b6c2c0fd39793aec465b80959d953a；8actualReactSDKCLI/fakeMessages/temporaryAPI/ownedMCPUI再测pass，stage确认HTTP完成后严格SUCCEEDED+权威表/无singleconfirm，producttimeouts不改。首optionalimports/oldExcelfail、次oldmergeexpiry、第三sourcechanged记录保留；lazyimport实修、单飞防并行预算、旧间歇root未证实但当前全pass，不虚长期可靠性。Skill1.0.10/WebMCP1.0.5、actualcounter/原deadline/S1scope→toolpause/parent≤4canonicalUTCplan→明确userbatchconfirm→childMCP/各QA→mergepublication/counter回SDK，extraSDKcall/reserve0且row不回model。有限S1-S4软件进入M04CHECK/not_verified；模块audit/userdelivery/realClaude/defaultlatest/enterprise/RAG/nonUTC/productionMVP仍not_run，不自close。D085需实际用户决定手动新版/专用modelKey/现D053budget/source授权准备真实复测；D083/084继续scope不替代真实许可，未安装/newfees/data/hosttools/默认服务/部署/Git。",
+    "2026-11-06 SDKnewbatch最终双图7独立browserchecks passed，16/17本机检查stepgreen、LIVE实际model体验pending、4原已验收本机模块荧光，父M04CHECK/active无userdelivery不荧光。revision249只图/交接收尾，productca17f462/1023/27sourceproof不变；D085等待真实用户手动复测准备选择，未自动默认服务/模型费/账本/部署Git。",
+    "2026-11-06 D085-A手动真实复测指南已保存；仅文档/状态更新，未启动默认服务、读取账本/Key或真实调用，产品回归未重跑；M04 CHECK/not_verified未验收。",
+    "2026-11-06 D086记录用户真实失败/UX否定；仅更新规划PRD与索引，新QF四切片pending，未修改产品源/执行真实模型/读默认日志账本/安装/重启/部署/Git。M04回DO/not_verified；旧CHECK与not_run/失败历史不覆盖。",
+    "2026-11-06 D086文档审查：13 PRD/68需求覆盖通过，5项PRD校验器测试通过，四项新步骤pending/M04未验收门禁检查通过；冻结产品源码hash核对不变（详见QF evidence）。未重跑产品回归或真实调用；D081旧架构hash保留stale，新架构规划单独review。",
+    "2026-11-06 D087批准仅D086设计文档GitHub同步与新窗口提示词；默认Git因ownership拒绝，使用每命令safe.directory精确本项目例外，不修改全局配置。main远端bb748df与HEAD一致。同步待执行；此前S1-S4源/测试/完整本机状态不在此次发布范围。",
+    "2026-11-06 D087完成：16个人类可读D086通用设计/PRD/新窗口提示词提交8975d19，push main成功且ls-remote与HEAD完整SHA一致；只提交D086增量，原S1-S4源/测试/完整本机进度/机器索引/双图仍未同步。stageddiffcheck/敏感模式扫描通过；后续Git未授权。本机revision254/下一QF实现待新窗口，以本机状态为准。",
+    "2026-11-06 D088本机README重写为产品背景/架构/预览/进度/体验入口；原创SVG与PNG、已目检自有合成联调截图、脱敏无网进度HTML由export_portfolio生成。11离线浏览器检查通过（初次宽泛M04文本选择器误匹配已修，失败记录保留），无HTTP请求/脚本错误；架构/hero/荧光图视觉自审通过。Demo托管方案已写，在线业务Demo与部署not_run，未安装/真实model/默认服务重启/commitpush，D053不reset。M04/QF状态不改变；新窗口先QF-UI/ROUTE而非部署。",
+    "2026-11-06 D089独立合成引导Demo已实现：自然语言场景/口径确认/自主来源投影/6000ID预置附件全量本地计算/非SQL咨询/未接分析/权限与预算拒绝/主题/内存会话；18离线浏览器检查passed，无HTTP请求/脚本错误，home/result图已目检。真实QF/RAG/SQL/上传仍未实施，脚本示例明确标识；gh只读证实仓库public/admin/has_pagesfalse，Pages发布待执行。授权只当前静态发布，无真实模型费/服务/数据/安装或生产部署。",
+    "2026-11-06 D089静态发布完成：README/独立demo/脱敏portfolio18文件main fd8bc84，gh-pages a9d0936；确认公开无登录7checkpassed后首页正式链接main5b55c26推送，ls-remote与本地SHA一致，Pages built来源gh-pages/。18离线场景+11portfolio+7publicchecks，零模型/API/文件读取/新费用。初次CRLFdiffcheck失败及PagesPOST409记录保留，LF修复/GETbuilt+publicverify证实成功。真实源/本机完整progress未push，四QF pending与M04未验收不变；发布快照rev256，后续Git/部署不自动授权。",
+    "2026-11-10交接：核173冻结产品文件发现6后端hash漂移，受影响35tests保留旧passed evidence并标stale；M04needs_recheck/do/not_verified，四QF仍pending。progress/HANDOFF_DETAILS/STATUS/NEW_WINDOW_PROMPT已更新，不修改产品代码/不跑产品测试/不读账本或私有材料/不联网重验线上/不commitpush。线上Demo历史发布rev256不实时同步，本轮仅本机图按门禁刷新。"
   ],
   "session": {
     "recommend_new_chat": true,
-    "reason": "用户要求新窗口交接；本轮通用架构规划已检查与限定同步，下一窗口转M04-S1合同实施，不自动创建聊天。"
+    "reason": "用户明确要求交接；需要在新窗口先复核未入账源码漂移，再D086真实用户路径。",
+    "continuation_prompt": "在 D:\\Users\\luqianwu\\Desktop\\智能问数 使用 $project-pdca 继续，不重建项目。先执行 skills/project-pdca/scripts/progress.py validate/show --root .，以本机经校验进度为准，读取 progress.json、HANDOFF.md、HANDOFF_DETAILS.md、STATUS.md、PRODUCT_UX_PRINCIPLES.md、ROADMAP.md、ARCHITECTURE_V2.md、M04 plan/PRD、QUESTION_FIRST_ATTACHMENTS_PLAN.md、DEVELOPMENT.md 和 governed-agent-design.md/claude-sdk-routing.md。当前 revision258，M04 needs_recheck / DO / not_verified：本轮交接发现6个后端文件与20261106冻结源码不同，受影响检查已stale，先读取 project-control/modules/M04/evidence/20261110-handoff-source-review/results.json、核对现有改动并补验，不覆盖工作树或直接沿用旧1023/27/8通过结论。随后推进D086真实QF-UI/QF-ROUTE：删除默认口径下拉和右栏选源，解除服务端预选metric/source依赖，业务直接提问，Agent按取数/咨询/分析/归因意图及L1–L4适用性在授权范围探索、澄清后自主选源；右栏只展示真实来源/任务附件/产物，咨询允许非SQL合法终态。后续适配授权知识接口与结构文件/大批ID附件统一临时表合同，四QF步骤仍pending。D089合成Demo已在GitHub Pages发布，main5b55c26/gh-pagesa9d0936；仅预置静态展示，不是真实模型/SQL/上传或QF实现，线上最后验证为11月6日、本轮未重验。保持D070 SDK＋Skills＋治理Harness、已验收底座和全部历史证据；用户报告SDK_PUBLICATION_MISSING根因未证实，不自动收费重试。只读通用脱敏文件，不读公司原图/PDF/私有定位或宿主认证；不自动新增模型费用、数据权限、依赖/宿主工具权限、默认服务重启、部署或后续commit/push，D053账本不reset。每checkpoint更新本机双图，证据/hash一致才绿，实际用户验收与audit才模块荧光；不要用远端旧progress覆盖本机。",
+    "new_chat_reason": "正在实现DeepSeek官方Anthropic端点SDK allowlist；完成后需用户重启/配置/跑一次首问。"
   },
   "tooling_delivery": {
     "skill_name": "project-pdca",

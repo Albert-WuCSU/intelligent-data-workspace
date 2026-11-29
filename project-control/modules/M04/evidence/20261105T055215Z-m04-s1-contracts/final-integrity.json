@@ -1,0 +1,12 @@
+{
+  "command": [
+    "git",
+    "-c",
+    "safe.directory=D:/Users/luqianwu/Desktop/\u667a\u80fd\u95ee\u6570",
+    "diff",
+    "--check"
+  ],
+  "exit_code": 0,
+  "status": "passed",
+  "note": "Final NEW_WINDOW_PROMPT CRLF append corrected to LF; all modified tracked files pass diff-check. Product code fingerprint unchanged; no Git mutations."
+}

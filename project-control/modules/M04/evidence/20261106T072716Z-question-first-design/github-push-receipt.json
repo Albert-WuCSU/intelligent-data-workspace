@@ -1,0 +1,15 @@
+{
+  "status": "passed",
+  "commit": "8975d19babef77b8736efebca5168430603bd055",
+  "remote_ref": "refs/heads/main",
+  "remote_sha": "8975d19babef77b8736efebca5168430603bd055",
+  "scope": "D086 authored human-readable design/PRDs/new-window prompt only; 16 Markdown files",
+  "excluded": "earlier S1-S4 product code, tests, runtime evidence, full local progress/requirements indexes/dashboard, screenshots and confidential sources",
+  "checks": [
+    "staged diff --check exit0",
+    "staged exact scope and credential-pattern checks passed",
+    "git push origin main exit0",
+    "ls-remote matches HEAD"
+  ],
+  "subsequent_commit_push_authorized": false
+}

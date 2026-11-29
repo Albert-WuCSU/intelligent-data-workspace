@@ -170,11 +170,11 @@ test('estimated model test uses real product route and preserves same receipt wi
  await page.route('**/api/v1/model-service/**',async route=>{const u=new URL(route.request().url());const response=await route.fetch({url:fixture.api_url+u.pathname+u.search});await route.fulfill({response});});
  await page.goto('http://127.0.0.1:5173/');await expect(page.getByLabel('业务问题')).toBeEnabled();
  await page.getByRole('button',{name:'模型服务',exact:true}).click();await expect(page.getByLabel('设置页面')).toBeVisible();await page.getByText('协议、能力与会话限制',{exact:true}).click();const panel=page.getByLabel('模型服务实际状态');
- await expect(panel).toContainText('目标 $15');const button=panel.getByRole('button',{name:'测试模型连接（估算 $0.25）',exact:true});
+ await expect(panel).toContainText('目标 $20');const button=panel.getByRole('button',{name:'测试模型连接（估算 $0.25）',exact:true});
  await expect(button).toBeDisabled();await panel.getByLabel('接受估算费用进行最小模型测试').check();await button.click();
  const receipt=panel.getByLabel('模型测试回执');await expect(receipt).toContainText('最小模型生成已成功，不代表已取数');await expect(receipt).toContainText('isolated fixture OK');
  await expect(panel).toContainText('估算预留 $0.25');await expect(page.getByLabel('切换模型')).toHaveCount(0);
- await panel.getByRole('button',{name:'读取同一测试请求'}).click();await expect(panel).toContainText('已预留 1/60 次');
+ await panel.getByRole('button',{name:'读取同一测试请求'}).click();await expect(panel).toContainText('已预留 1/80 次');
  await expect(panel.getByLabel('专用模型 API Key')).toHaveAttribute('type','password');await expect(panel.getByLabel('专用模型 API Key')).toHaveValue('');await page.getByRole('button',{name:'白色主题'}).click();
  await page.screenshot({path:`${EVIDENCE}/estimated-model-test-light.png`,fullPage:true});
 });
@@ -189,7 +189,7 @@ test('explicit Claude preset shows bearer Haiku and safe 401 refusal without pro
  await panel.getByLabel('接受估算费用进行最小模型测试').check();await panel.getByRole('button',{name:'测试模型连接（估算 $0.25）',exact:true}).click();
  await expect(panel.getByLabel('模型测试回执')).toContainText('MODEL_ACCESS_DENIED（网关HTTP 401）');
  await expect(panel).not.toContainText('fixture-only raw auth body');await expect(panel).toContainText('未验证');
- await panel.getByRole('button',{name:'读取同一测试请求'}).click();await expect(panel).toContainText('已预留 1/60 次');
+ await panel.getByRole('button',{name:'读取同一测试请求'}).click();await expect(panel).toContainText('已预留 1/80 次');
  await expect(page.getByLabel('切换模型')).toHaveCount(0);await page.getByRole('button',{name:'白色主题'}).click();
  await page.screenshot({path:`${EVIDENCE}/claude-preset-denied-light.png`,fullPage:true});
 });
@@ -204,7 +204,7 @@ test('invalid model response shows safe categories without exposing partial outp
  const diagnostic=panel.getByLabel('模型响应安全诊断');await expect(diagnostic).toContainText('incomplete_output');await expect(diagnostic).toContainText('max_tokens');
  await expect(diagnostic).toContainText('128');await expect(panel).not.toContainText('fixture partial output is not verified');
  await expect(panel).toContainText('MODEL_RESPONSE_INVALID');await expect(page.getByLabel('切换模型')).toHaveCount(0);
- await panel.getByRole('button',{name:'读取同一测试请求'}).click();await expect(panel).toContainText('已预留 1/60 次');
+ await panel.getByRole('button',{name:'读取同一测试请求'}).click();await expect(panel).toContainText('已预留 1/80 次');
  await page.getByRole('button',{name:'白色主题'}).click();const rid=await panel.getByLabel('模型测试回执').locator('code').textContent();
  const read=await page.request.get(fixture.api_url+'/api/v1/model-service/tests/'+rid+'/diagnostics');
  expect(read.ok()).toBeTruthy();const readBody=await read.json();expect(readBody.diagnostics.reason).toBe('incomplete_output');expect(readBody.generation).toBeUndefined();
@@ -222,7 +222,7 @@ test('observed gateway alias preserves both model identities and never exposes r
  await expect(receipt).toContainText('deepseek-v4.1-flash');await expect(receipt).toContainText('deepseek-v4-1-flash-261017');
  await expect(receipt).toContainText('observed_gateway_alias');await expect(receipt.locator('pre')).toHaveText('OK');
  await expect(panel).not.toContainText('fixture hidden reasoning');await expect(panel).not.toContainText('fixture signature');
- await panel.getByRole('button',{name:'读取同一测试请求'}).click();await expect(panel).toContainText('已预留 1/60 次');
+ await panel.getByRole('button',{name:'读取同一测试请求'}).click();await expect(panel).toContainText('已预留 1/80 次');
  await expect(page.getByLabel('切换模型')).toHaveCount(0);await page.getByRole('button',{name:'白色主题'}).click();
  await page.screenshot({path:`${EVIDENCE}/observed-model-alias-light.png`,fullPage:true});
 });
@@ -391,21 +391,29 @@ test('semantic JSON import remains draft, typed ratio aliases edit correctly and
  expect((await (await page.request.get(fixture.api_url+`/api/v1/semantics/versions/${version.id}`)).json()).id).toBe(version.id);
 });
 
-test('LangGraph workbench uses approved metric, human confirms full150rowMCP query and refresh never repeats',async({page})=>{
+test('Question-first workbench: agent binds the metric itself, human confirms full150rowMCP query and refresh never repeats',async({page})=>{
  const r=await page.request.post(fixture.api_url+'/fixture-only/agent-ready',{headers:{'X-Workspace-Request':'1'},data:{}});expect(r.ok()).toBeTruthy();const ready=await r.json();
- for(const pattern of ['**/api/v1/agent/**','**/api/v1/model-service/**','**/api/v1/semantics**','**/api/v1/source-profiles**'])await page.route(pattern,async route=>{const u=new URL(route.request().url());const response=await route.fetch({url:fixture.api_url+u.pathname+u.search});await route.fulfill({response});});
+ for(const pattern of ['**/api/v1/agent/**','**/api/v1/model-service/**','**/api/v1/semantics**','**/api/v1/source-profiles**'])await page.route(pattern,async route=>{const u=new URL(route.request().url());
+  if(u.pathname==='/api/v1/agent/tasks'&&route.request().method()==='POST'){const posted=route.request().postDataJSON();expect(posted.semantic_version_id).toBeUndefined();expect(posted.selected_source_refs).toBeUndefined();}
+  const response=await route.fetch({url:fixture.api_url+u.pathname+u.search});await route.fulfill({response});});
  await page.goto('http://127.0.0.1:5173/');await expect(page.getByLabel('业务问题')).toBeEnabled();
- await page.getByRole('button',{name:'新建会话',exact:false}).click();await expect(page.getByLabel('选择问数语义版本')).toBeVisible();
- await page.getByLabel('业务问题').fill('尚未选定口径的问题');await page.getByRole('button',{name:'发送问题',exact:true}).click();await expect(page.getByText('请先选择已发布、启用的问数口径；可在知识库维护定义。未调用模型或执行SQL。',{exact:true})).toBeVisible();expect((await (await page.request.get(fixture.api_url+'/api/v1/agent/tasks')).json()).tasks).toHaveLength(0);
-await page.getByLabel('选择问数语义版本').selectOption(ready.semantic_version_id);await chooseModel(page,ready.model_ref);
- await page.getByLabel(`包含来源 ${ready.source_name}`).check();await page.getByLabel('同意问数模型外发和估算').check();await page.getByLabel('业务问题').fill('请计算总金额，全部数据');await page.getByRole('button',{name:'发送问题',exact:true}).click();
- const card=page.getByLabel('受控问数任务');await expect(card).toContainText('等待确认执行');await expect(card).toContainText('全表，无时间筛选');await expect(card.getByRole('button',{name:'确认执行查询'})).toBeDisabled();
- let tasks=(await (await page.request.get(fixture.api_url+'/api/v1/agent/tasks')).json()).tasks;expect(tasks).toHaveLength(1);expect(tasks[0].sql_executed).toBe(false);
- const before=(await (await page.request.get(fixture.api_url+'/api/v1/model-service/status')).json()).budget.reserved_requests;expect(before).toBe(1);
- await page.reload();await expect(page.getByText('API 已连接',{exact:true})).toBeVisible();await page.locator('.history-select').filter({hasText:'请计算总金额'}).click();await expect(card).toContainText('等待确认执行');
+ await page.getByRole('button',{name:'新建会话',exact:false}).click();
+ await expect(page.getByLabel('选择问数语义版本')).toHaveCount(0);
+ await expect(page.locator('input[aria-label^="包含来源"]')).toHaveCount(0);
+ await page.getByLabel('业务问题').fill('尚未同意外发的问题');await page.getByRole('button',{name:'发送问题',exact:true}).click();await expect(page.getByText('请选择启用模型，并明确同意发送问题和必要字段；未调用模型。',{exact:true})).toBeVisible();expect((await (await page.request.get(fixture.api_url+'/api/v1/agent/tasks')).json()).tasks).toHaveLength(0);
+ await chooseModel(page,ready.model_ref);
+ await page.getByLabel('同意问数模型外发和估算').check();await page.getByLabel('业务问题').fill('请计算总金额，全部数据');await page.getByRole('button',{name:'发送问题',exact:true}).click();
+ const card=page.getByLabel('受控问数任务');await expect(card).toContainText('等待确认执行',{timeout:30000});await expect(card).toContainText('全表，无时间筛选');await expect(card.getByRole('button',{name:'确认执行查询'})).toBeDisabled();
+ let tasks=(await (await page.request.get(fixture.api_url+'/api/v1/agent/tasks')).json()).tasks;expect(tasks).toHaveLength(1);expect(tasks[0].sql_executed).toBe(false);expect(tasks[0].semantic_version_id).toBe(ready.semantic_version_id);
+ // The governed SDK engine reserves 8 estimated units (2 USD) per task, unlike
+ // the legacy engine's single unit; no additional reservation on confirm/reread.
+ const before=(await (await page.request.get(fixture.api_url+'/api/v1/model-service/status')).json()).budget.reserved_requests;expect(before).toBe(8);
+ await page.reload();await expect(page.getByText('API 已连接',{exact:true})).toBeVisible();await page.locator('.history-select').filter({hasText:'请计算总金额'}).click();await expect(card).toContainText('等待确认执行',{timeout:15000});
  await card.getByLabel('确认本次口径与查询执行').check();await card.getByRole('button',{name:'确认执行查询',exact:true}).click();await expect(card).toContainText('查询完成',{timeout:20000});await expect(card.getByRole('table',{name:'受控查询完整聚合结果'})).toContainText('11325');await expect(card).toContainText('输入 150 行 · 匹配 150 行');await expect(page.getByRole('region',{name:'执行进度'})).toContainText('SQL已执行');await expect(page.getByRole('complementary',{name:'会话摘要'})).toContainText('已收到实际执行成功回执');
- tasks=(await (await page.request.get(fixture.api_url+'/api/v1/agent/tasks')).json()).tasks;const t=tasks[0];expect(t.result.rows).toEqual([[11325]]);const execution=t.execution_receipt.task.id;
- const repeated=await page.request.post(fixture.api_url+`/api/v1/agent/tasks/${t.id}/confirm`,{headers:{'X-Workspace-Request':'1'},data:{plan_hash:t.plan_hash,execution_generation:t.execution_generation,confirm_execute:true}});expect((await repeated.json()).execution_receipt.task.id).toBe(execution);
+ tasks=(await (await page.request.get(fixture.api_url+'/api/v1/agent/tasks')).json()).tasks;const t=tasks[0];expect(t.result.rows).toEqual([[11325]]);const publication=t.execution_receipt.publication_id;expect(publication).toBeTruthy();
+ // A repeated confirmation reads the same terminal task and its publication
+ // receipt; the SDK receipt shape is {publication_id, query/quality receipts}.
+ const repeated=await page.request.post(fixture.api_url+`/api/v1/agent/tasks/${t.id}/confirm`,{headers:{'X-Workspace-Request':'1'},data:{plan_hash:t.plan_hash,execution_generation:t.execution_generation,confirm_execute:true}});expect((await repeated.json()).execution_receipt.publication_id).toBe(publication);
  expect((await (await page.request.get(fixture.api_url+'/api/v1/model-service/status')).json()).budget.reserved_requests).toBe(before);
  expect(await page.evaluate(()=>JSON.stringify({...localStorage,...sessionStorage}))).not.toContain('11325');expect(await page.evaluate(()=>JSON.stringify({...localStorage,...sessionStorage}))).not.toContain('fake-fixture-agent-key');
  await page.getByRole('button',{name:'白色主题'}).click();await page.screenshot({path:`${EVIDENCE}/agent-whole-input-result-light.png`,fullPage:true});await page.setViewportSize({width:390,height:844});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);await card.scrollIntoViewIfNeeded();await page.screenshot({path:`${EVIDENCE}/agent-result-mobile.png`,fullPage:true});
@@ -413,8 +421,14 @@ await page.getByLabel('选择问数语义版本').selectOption(ready.semantic_ve
 
 test('Agent incomplete model output gives safe read-only diagnostic without SQL or extra retry',async({page})=>{
  const r=await page.request.post(fixture.api_url+'/fixture-only/agent-ready',{headers:{'X-Workspace-Request':'1'},data:{mode:'incomplete'}});expect(r.ok()).toBeTruthy();const ready=await r.json();
- for(const pattern of ['**/api/v1/agent/**','**/api/v1/model-service/**','**/api/v1/semantics**','**/api/v1/source-profiles**'])await page.route(pattern,async route=>{const u=new URL(route.request().url());const response=await route.fetch({url:fixture.api_url+u.pathname+u.search});await route.fulfill({response});});
- await page.goto('http://127.0.0.1:5173/');await page.getByRole('button',{name:'新建会话',exact:false}).click();await page.getByLabel('选择问数语义版本').selectOption(ready.semantic_version_id);await chooseModel(page,ready.model_ref);await page.getByLabel(`包含来源 ${ready.source_name}`).check();await page.getByLabel('同意问数模型外发和估算').check();await page.getByLabel('业务问题').fill('请统计总金额');
+ for(const pattern of ['**/api/v1/agent/**','**/api/v1/model-service/**','**/api/v1/semantics**','**/api/v1/source-profiles**'])await page.route(pattern,async route=>{const u=new URL(route.request().url());
+  if(u.pathname==='/api/v1/agent/tasks'&&route.request().method()==='POST'){
+   // Legacy-engine compat walk: the question-first UI no longer offers
+   // preselection, so this injected request keeps the old contract testable.
+   const body=route.request().postDataJSON();body.semantic_version_id=ready.semantic_version_id;body.selected_source_refs=[ready.source_id];
+   const response=await route.fetch({url:fixture.api_url+u.pathname+u.search,postData:JSON.stringify(body)});return route.fulfill({response});}
+  const response=await route.fetch({url:fixture.api_url+u.pathname+u.search});await route.fulfill({response});});
+ await page.goto('http://127.0.0.1:5173/');await page.getByRole('button',{name:'新建会话',exact:false}).click();await chooseModel(page,ready.model_ref);await page.getByLabel('同意问数模型外发和估算').check();await page.getByLabel('业务问题').fill('请统计总金额');
  const before=(await (await page.request.get(fixture.api_url+'/api/v1/model-service/status')).json()).budget.reserved_requests;
  await page.getByRole('button',{name:'发送问题',exact:true}).click();const card=page.getByLabel('受控问数任务');await expect(card).toContainText('MODEL_RESPONSE_INVALID');await expect(card.getByLabel('问数模型安全诊断')).toContainText('incomplete_output');await expect(card).not.toContainText('fake-fixture-agent-key');await expect(card.getByRole('button',{name:'确认执行查询'})).toHaveCount(0);
  const tasks=(await (await page.request.get(fixture.api_url+'/api/v1/agent/tasks')).json()).tasks;const current=tasks.find(t=>t.model_ref===ready.model_ref&&t.phase==='FAILED');expect(current.sql_executed).toBe(false);expect(current.execution_receipt).toBeNull();expect(current.result).toBeNull();

@@ -1,0 +1,10 @@
+{
+  "kind": "staged_publication_self_review",
+  "date": "2026-11-29",
+  "staged_files": 958,
+  "staged_blob_bytes": 85639259,
+  "largest_blob_bytes": 663621,
+  "high_confidence_secret_pattern_matches": 0,
+  "staged_vs_reviewed_file_mismatches": 0,
+  "scope": "Exact staged Git blob scan; no secrets/runtime data/symlink entries. Pattern scan is not exhaustive DLP. No force push or deployment."
+}

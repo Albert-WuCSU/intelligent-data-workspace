@@ -26,9 +26,9 @@ Agent生成逻辑SQL，后端将临时表引用解析到隔离只读查询命名
 ## 5. 实施顺序与模块分工
 | 切片 | 负责范围 | 状态与验收 |
 | --- | --- | --- |
-| QF-UI | M04兼容M01：移除口径下拉与右栏选源，保留聊天附件、模型、主题/历史/真实pipeline，右栏投影实际来源 | planned；不以文档标绿 |
-| QF-ROUTE | M04：无预选metric/source也可做授权发现，服务端建立ContextEnvelope；区分发现/咨询与查询发布终态 | planned；保留旧治理拒绝和隔离 |
-| QF-KNOWLEDGE | M04/M03-B：知识端口、引用/版本合同与未接状态 | planned；真实RAG not_run |
+| QF-UI | M04兼容M01：移除口径下拉与右栏选源，保留聊天附件、模型、主题/历史/真实pipeline，右栏投影实际来源 | 2026-11-10本机实现+合成/浏览器检查（见M04 plan同日节）；真实模型体验未验收 |
+| QF-ROUTE | M04：无预选metric/source也可做授权发现，服务端建立ContextEnvelope；区分发现/咨询与查询发布终态 | 2026-11-10本机实现（授权scope冻结/绑定重解析/CONSULTED终态/finish_consultation）；旧治理拒绝和隔离保留；真实模型未运行 |
+| QF-KNOWLEDGE | M04/M03-B：知识端口、引用/版本合同与未接状态 | planned；真实RAG not_run；端口名KnowledgeQuery/KnowledgeEvidence/KnowledgeLookupReceipt/KnowledgeProvider已冻结，实现时不得改名绕过审核 |
 | QF-ATTACH | M04协调M02导入、M05生命周期：任务附件用途、统一临时表合同、完整集合过滤 | planned；完整文件SQL统一化 not_run |
 | 后续真实验证 | 用户已授权模型/非敏感来源/预算内独立复测；新格式依赖/跨源策略另核 | not_run；用户delivery不可自动通过 |
 

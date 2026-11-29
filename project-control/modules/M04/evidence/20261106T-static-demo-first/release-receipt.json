@@ -1,0 +1,30 @@
+{
+  "status": "passed",
+  "main_commit": "5b55c26be472b177da956050c766afae4e4f5bc3",
+  "gh_pages_commit": "a9d09368fae0ffd5866c34061212d98e36f918f5",
+  "remote_refs_match": true,
+  "demo_url": "https://albert-wucsu.github.io/intelligent-data-workspace/demo/",
+  "progress_url": "https://albert-wucsu.github.io/intelligent-data-workspace/portfolio/progress.html",
+  "pages_status": "built",
+  "source": {
+    "branch": "gh-pages",
+    "path": "/"
+  },
+  "readme_at_pushed_sha": "both verified public links present",
+  "public_browser_checks": 7,
+  "offline_demo_checks": 18,
+  "offline_portfolio_checks": 11,
+  "browser_evidence": "project-control/modules/M04/evidence/20261106T-static-demo-first/public-check/results.json",
+  "static_scope": "only demo and sanitized portfolio; no app backend/runtime/user uploads",
+  "not_run": [
+    "real model/SQL/warehouse",
+    "real QF-UI/QF-ROUTE/RAG/temporary-table implementation",
+    "production/MVP module acceptance"
+  ],
+  "publish_history": [
+    "initial CRLF diffcheck failed; text normalized then passed",
+    "POST Pages returned409 already enabled after gh-pages push; GET confirms built source gh-pages /, actual public browser checks passed"
+  ],
+  "scope_complete": true,
+  "further_git_or_deployment_permission": false
+}

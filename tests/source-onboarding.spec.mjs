@@ -81,9 +81,10 @@ test('multiple conversation attachments and right multiple sources remain separa
   const saved=await page.request.post(fixture.api_url+'/api/v1/source-profiles/save',{headers:{'X-Workspace-Request':'1'},data:{test_id:(await response.json()).test_id}});expect(saved.status()).toBe(200);sourceIds.push((await saved.json()).id);
  }
  await openChat(page);const panel=page.getByRole('complementary',{name:'会话摘要'});
- await panel.getByRole('checkbox',{name:'包含来源 remote-one',exact:true}).check();await panel.getByRole('checkbox',{name:'包含来源 remote-two',exact:true}).check();
- await expect(panel.getByRole('checkbox',{name:'包含来源 remote-one',exact:true})).toBeChecked();await expect(panel.getByRole('checkbox',{name:'包含来源 remote-two',exact:true})).toBeChecked();
+ // D086: the per-conversation source checkboxes are gone; sources are chosen by
+ // the Agent inside the authorized scope, so only the boundary text remains.
+ await expect(panel.getByRole('checkbox',{name:'包含来源 remote-one',exact:true})).toHaveCount(0);
  await addFile(page,'orders.csv',Buffer.from('id,amount\n1,10\n'));await addFile(page,'items.csv',Buffer.from('id,label\n1,fixture\n'));
  await expect(panel).toContainText('orders.csv');await expect(panel).toContainText('items.csv');await expect(panel).toContainText('跨源JOIN尚待受控实现');
- await page.getByRole('button',{name:'新建会话'}).click();await expect(panel.getByRole('checkbox',{name:'包含来源 remote-one',exact:true})).not.toBeChecked();await expect(panel).not.toContainText('orders.csv');
+ await page.getByRole('button',{name:'新建会话'}).click();await expect(panel).not.toContainText('orders.csv');
 });

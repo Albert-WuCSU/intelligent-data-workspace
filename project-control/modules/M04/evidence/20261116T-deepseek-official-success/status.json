@@ -1,0 +1,25 @@
+{
+  "observed_at": "2026-11-16T08:02:20.741136+00:00",
+  "safe_status": {
+    "state": "ready_for_test",
+    "protocol": "openai_chat_completions",
+    "authentication": "bearer",
+    "endpoint": "https://api.deepseek.com/chat/completions",
+    "model_id": "deepseek-flash",
+    "generation_verified": true,
+    "catalog_enabled": true,
+    "budget": {
+      "mode": "estimated_soft_budget",
+      "estimated_reserved_usd": "16.25",
+      "estimated_remaining_usd": "3.75",
+      "target_usd": "20",
+      "planning_ceiling_usd": "20",
+      "per_request_estimate_usd": "0.25",
+      "reserved_requests": 65,
+      "max_requests": 80,
+      "hard_cost_guarantee": false
+    },
+    "next_action": "可点击最小模型测试；每次估算预留0.25美元，费用不是硬保证，不执行SQL。"
+  },
+  "note": "User-performed DeepSeek official model connection test succeeded and the model is enabled. No key or remote body stored."
+}

@@ -48,3 +48,8 @@ test-results/
 /confidential/
 /private-design/
 *restricted-design-compendium*.pdf
+
+# Disposable synthetic evidence runtime trees (keep authored tests and receipts)
+/project-control/modules/*/evidence/**/synthetic/
+/project-control/modules/*/evidence/**/synthetic-*/
+/project-control/modules/*/evidence/**/xlsx-fixture.xlsx

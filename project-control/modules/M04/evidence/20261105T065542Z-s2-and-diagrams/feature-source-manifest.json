@@ -1,0 +1,10 @@
+{
+  "services/api/src/data_workspace/semantic_resolution.py": "619c5f4b8413b5be142b3a0951bde4bd4f892214d7326f6a7849b0cb6f99c515",
+  "services/api/tests/test_semantic_resolution.py": "595cd30d5b03acc08fd15b20b83430227eca2bf99178f0c914d49fd6d309f7b4",
+  "scripts/project_dashboard.py": "64f2a16814e434cfb815d6c2995f8fe9071cc7c3826733fcd47fc5c60d44355c",
+  "scripts/check_project_dashboard.mjs": "59f364799ad7e5efe88d16388349c652be1cf66ed25e7e12cc2a3b97475b899a",
+  "services/api/tests/test_project_dashboard.py": "2c62a12c54b0d239cf8c6f58b34f0a6802f50d56b381878b8ea1fe261304d7a5",
+  "project-control/dashboard/template.html": "60ac0c167fd29aac3a2e746334f4dd9e7dc7611b0a9464e76ca8801f5cd9c8f6",
+  "project-control/dashboard/layout.json": "379506e37c7a52be4cd4d37ec9db74c94f20b72cd50f4adc1018f6bba77fb1ee",
+  "view-project-progress.cmd": "1091f1270f909b94c0f50b326b228c9969bb4887ed1e520d54ba44b4b6438a23"
+}

@@ -1,0 +1,13 @@
+{
+  "focused_101": "passed (34.47s)",
+  "focused_102": "passed (30.00s)",
+  "initial_full": "project-control/modules/M04/evidence/20261105T060736Z/results.json",
+  "initial_full_exit": 1,
+  "initial_full_backend": 770,
+  "initial_full_frontend": 23,
+  "initial_full_status": "stale_source_changed",
+  "reason": "During self-review added consent revalidation immediately before clarification file write and stale-plan receipt publication guard. Prior full test assertions passed but source-stability failed; no old full fingerprint reused.",
+  "current_full": "running with frozen source",
+  "no_real_calls": true,
+  "no_default_service_or_ledger_access": true
+}

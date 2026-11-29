@@ -1,0 +1,39 @@
+{
+  "time_contract": {
+    "command": [
+      "services/api/.venv/Scripts/python.exe",
+      "-m",
+      "pytest",
+      "services/api/tests/test_semantic_resolution.py",
+      "services/api/tests/test_project_dashboard.py",
+      "-q",
+      "--tb=short"
+    ],
+    "exit_code": 1,
+    "passed": 17,
+    "failed": 12,
+    "cause": "S1 generic Ref forbids slash required by IANA zones. Added dedicated constrained ZoneName; S1 Ref untouched; no calendar/timezone defaults introduced."
+  },
+  "browser": {
+    "exit_code": 1,
+    "cause": "Installed Chrome not at per-user expected location. Used verified existing Program Files Chrome via explicit executablePath; no installation or skipped check."
+  },
+  "intermediate_checks": [
+    {
+      "exit_code": 0,
+      "passed": 29
+    },
+    {
+      "exit_code": 0,
+      "passed": 35
+    },
+    {
+      "exit_code": 0,
+      "passed": 41
+    },
+    {
+      "exit_code": 0,
+      "passed": 42
+    }
+  ]
+}

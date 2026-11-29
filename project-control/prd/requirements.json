@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_on": "2026-11-05",
+  "updated_on": "2026-11-06",
   "coverage_basis": "当前聊天、人类决策ledger、PRODUCT_UX_PRINCIPLES、现存产品方案和交接；不能声称恢复了项目外不可访问聊天。",
   "requirements": [
     {
@@ -1127,7 +1127,7 @@
     {
       "id": "R-U29",
       "title": "右侧多来源与真实多表JOIN",
-      "requirement": "来源候选范围放右侧可多选，取消输入单来源。实际JOIN须表关系/键/粒度/权限/预算和结果校验；同库多表与跨源融合区分，UI多选不等于已执行JOIN。",
+      "requirement": "多来源能力保留，但默认右栏不再勾选来源；由Agent在授权集合内选择并只读展示实际来源，必要歧义才确认。JOIN仍验证关系键/粒度/权限/预算；自动选源不等于跨源JOIN已实现。",
       "modules": [
         "M01",
         "M02",
@@ -1139,12 +1139,15 @@
       "approval_boundary": "只记录明确位置/多来源/JOIN要求及网关窄外发，凭证不得继承，具体真实关联和跨源执行仍需实现验收。",
       "source_refs": [
         "project-control/prd/USER_REQUESTS.md",
-        "project-control/PRODUCT_UX_PRINCIPLES.md"
+        "project-control/PRODUCT_UX_PRINCIPLES.md",
+        "project-control/modules/M04/QUESTION_FIRST_ATTACHMENTS_PLAN.md"
       ],
       "decision_ids": [
-        "D-MVP-FAST-034"
+        "D-MVP-FAST-034",
+        "D-M04-QUESTION-FIRST-UX-086"
       ],
-      "current_evidence_boundary": "聊天临时附件/多来源实施中，真实模型生成与JOINnot_run，不把界面当执行证据。"
+      "current_evidence_boundary": "聊天临时附件/多来源实施中，真实模型生成与JOINnot_run，不把界面当执行证据。",
+      "previous_requirement_before_D086": "来源候选范围放右侧可多选，取消输入单来源。实际JOIN须表关系/键/粒度/权限/预算和结果校验；同库多表与跨源融合区分，UI多选不等于已执行JOIN。"
     },
     {
       "id": "R-U30",
@@ -1247,6 +1250,68 @@
         "D-ARCHITECTURE-GENERALIZATION-080"
       ],
       "current_evidence_boundary": "V2是已指示的规划修订，合同/实现测试未运行；669/23/45是现有运行基线，不作V2能力证据。"
+    },
+    {
+      "id": "R-U33",
+      "title": "自然语言优先与Agent自主选源及任务分流",
+      "requirement": "删除默认口径选择和右栏来源勾选；无需预知指标/表名，Agent按任务意图及L1–L4适用性探索、确认后自主选源；右栏仅真实证据摘要，咨询不强制执行SQL，未实现分析/归因不伪造完成。",
+      "modules": [
+        "M01",
+        "M04"
+      ],
+      "source": "D-M04-QUESTION-FIRST-UX-086",
+      "origin": "user_decision",
+      "approval_boundary": "仅需求和规划修订；不等于RAG/临时表/分析实现、真实调用或模块验收，不新增模型费用、数据/宿主工具权限、安装、默认服务重启、部署或commit/push；D053不reset。",
+      "source_refs": [
+        "project-control/modules/M04/QUESTION_FIRST_ATTACHMENTS_PLAN.md",
+        "project-control/PRODUCT_UX_PRINCIPLES.md"
+      ],
+      "decision_ids": [
+        "D-M04-QUESTION-FIRST-UX-086"
+      ],
+      "current_evidence_boundary": "design_only；当前UI偏差与SDK_PUBLICATION_MISSING为用户报告，未复核运行日志；新验收与实现not_run，旧合成通过不代表本需求完成。"
+    },
+    {
+      "id": "R-U34",
+      "title": "聊天任务附件与结构化上传统一临时表",
+      "requirement": "聊天添加大批ID等任务材料；所有产品入口的受支持Excel/CSV/列式文件注册隔离临时关系后统一受治理SQL，完整输入不以100行预览替代；任务用途/owner/版本/质量/过期及关联基数检查，不外发原件或ID行。",
+      "modules": [
+        "M01",
+        "M02",
+        "M04",
+        "M05"
+      ],
+      "source": "D-M04-QUESTION-FIRST-UX-086",
+      "origin": "user_decision",
+      "approval_boundary": "仅需求和规划修订；不等于RAG/临时表/分析实现、真实调用或模块验收，不新增模型费用、数据/宿主工具权限、安装、默认服务重启、部署或commit/push；D053不reset。",
+      "source_refs": [
+        "project-control/modules/M04/QUESTION_FIRST_ATTACHMENTS_PLAN.md",
+        "project-control/PRODUCT_UX_PRINCIPLES.md"
+      ],
+      "decision_ids": [
+        "D-M04-QUESTION-FIRST-UX-086"
+      ],
+      "current_evidence_boundary": "design_only；当前UI偏差与SDK_PUBLICATION_MISSING为用户报告，未复核运行日志；新验收与实现not_run，旧合成通过不代表本需求完成。"
+    },
+    {
+      "id": "R-U35",
+      "title": "未接RAG时的知识证据兼容端口",
+      "requirement": "为后续知识检索规划可插拔provider、授权过滤和版本审核引用合同；知识可辅助口径澄清，不能提高权限或覆盖批准口径；未接/无匹配/歧义/冲突明确表达，不伪称真实RAG。",
+      "modules": [
+        "M03",
+        "M04"
+      ],
+      "source": "D-M04-QUESTION-FIRST-UX-086",
+      "origin": "user_decision",
+      "approval_boundary": "仅需求和规划修订；不等于RAG/临时表/分析实现、真实调用或模块验收，不新增模型费用、数据/宿主工具权限、安装、默认服务重启、部署或commit/push；D053不reset。",
+      "source_refs": [
+        "project-control/modules/M04/QUESTION_FIRST_ATTACHMENTS_PLAN.md",
+        "project-control/PRODUCT_UX_PRINCIPLES.md"
+      ],
+      "decision_ids": [
+        "D-M04-QUESTION-FIRST-UX-086"
+      ],
+      "current_evidence_boundary": "design_only；当前UI偏差与SDK_PUBLICATION_MISSING为用户报告，未复核运行日志；新验收与实现not_run，旧合成通过不代表本需求完成。"
     }
   ],
   "sources": {

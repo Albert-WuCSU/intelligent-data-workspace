@@ -1,0 +1,15 @@
+{
+  "status": "passed",
+  "checks": [
+    "actualSDKmodelproposal",
+    "actualReactAPIandMCP",
+    "explicitWholePlanConfirmation",
+    "noSingleQueryBypass",
+    "visibleCanonicalPeriodScopes",
+    "authoritativeTwoQueryQAMergePublication",
+    "noMobileOverflow",
+    "noJSerrors"
+  ],
+  "scope": "owned disposable fixture, no actual provider/defaultruntime",
+  "errors": []
+}

@@ -1,0 +1,42 @@
+{
+  "status": "full_running",
+  "code_fingerprint": "014facad6544069a4a9208cff975a2b6cda4b92475672fd81b3ce32fc0fb7ff9",
+  "first_sdk_failure": {
+    "exit_code": 1,
+    "passed": 0,
+    "failed": 1,
+    "duration_seconds": 69.85,
+    "cause": "Config parsing patch malformed value.get positional arguments; runner stopped before gateway call. Safe diagnostic confirmed step0. Fixed parser, no user/OS/permission gate weakened."
+  },
+  "second_diagnostic": {
+    "exit_code": 1,
+    "failed": 1,
+    "duration_seconds": 67.48,
+    "safe_gateway_steps": 0
+  },
+  "rerun": {
+    "command": [
+      "services/api/.venv/Scripts/python.exe",
+      "-m",
+      "pytest",
+      "services/api/tests/test_sdk_asset_bridge.py",
+      "-q",
+      "--tb=short",
+      "-x"
+    ],
+    "exit_code": 0,
+    "passed": 5,
+    "duration_seconds": 31.69
+  },
+  "frontend": {
+    "exit_code": 0,
+    "tests": 3,
+    "types": "passed",
+    "schema_generation": "actual Pydantic/openapi-typescript relative path"
+  },
+  "current_broad_sdk": "running",
+  "actual_model": "not_run",
+  "default_services": "not_run",
+  "new_query_dag": "not_run",
+  "new_permissions": false
+}

@@ -1,0 +1,90 @@
+{
+  "created_at": "2026-11-06T06:28:45.577081+00:00",
+  "code_fingerprint": "9b5ed85692fc9677beb5948dce0fd5ec0c7de72e0cb6690454c3dd6f212b8b79",
+  "checks": [
+    {
+      "id": "backend",
+      "command": [
+        "D:\\Users\\luqianwu\\Desktop\\智能问数\\services\\api\\.venv\\Scripts\\python.exe",
+        "-m",
+        "pytest",
+        "services/api/tests",
+        "-q"
+      ],
+      "cwd": ".",
+      "exit_code": 0,
+      "status": "passed",
+      "environment": "local",
+      "integration": "unit",
+      "code_fingerprint": "9b5ed85692fc9677beb5948dce0fd5ec0c7de72e0cb6690454c3dd6f212b8b79",
+      "log": "project-control/modules/M04/evidence/20261106T061536Z/backend.txt"
+    },
+    {
+      "id": "dependency-check",
+      "command": [
+        "D:\\Users\\luqianwu\\Desktop\\智能问数\\services\\api\\.venv\\Scripts\\python.exe",
+        "-m",
+        "pip",
+        "check"
+      ],
+      "cwd": ".",
+      "exit_code": 0,
+      "status": "passed",
+      "environment": "local",
+      "integration": "unit",
+      "code_fingerprint": "9b5ed85692fc9677beb5948dce0fd5ec0c7de72e0cb6690454c3dd6f212b8b79",
+      "log": "project-control/modules/M04/evidence/20261106T061536Z/dependency-check.txt"
+    },
+    {
+      "id": "types",
+      "command": [
+        "C:\\Program Files\\nodejs\\node.EXE",
+        "D:\\Users\\luqianwu\\Desktop\\智能问数\\apps\\web\\node_modules\\typescript\\bin\\tsc",
+        "--noEmit"
+      ],
+      "cwd": "apps\\web",
+      "exit_code": 0,
+      "status": "passed",
+      "environment": "local",
+      "integration": "unit",
+      "code_fingerprint": "9b5ed85692fc9677beb5948dce0fd5ec0c7de72e0cb6690454c3dd6f212b8b79",
+      "log": "project-control/modules/M04/evidence/20261106T061536Z/types.txt"
+    },
+    {
+      "id": "build",
+      "command": [
+        "C:\\Program Files\\nodejs\\node.EXE",
+        "D:\\Users\\luqianwu\\Desktop\\智能问数\\apps\\web\\node_modules\\vite\\bin\\vite.js",
+        "build"
+      ],
+      "cwd": "apps\\web",
+      "exit_code": 0,
+      "status": "passed",
+      "environment": "local",
+      "integration": "unit",
+      "code_fingerprint": "9b5ed85692fc9677beb5948dce0fd5ec0c7de72e0cb6690454c3dd6f212b8b79",
+      "log": "project-control/modules/M04/evidence/20261106T061536Z/build.txt"
+    },
+    {
+      "id": "frontend",
+      "command": [
+        "C:\\Program Files\\nodejs\\node.EXE",
+        "D:\\Users\\luqianwu\\Desktop\\智能问数\\apps\\web\\node_modules\\vitest\\vitest.mjs",
+        "run"
+      ],
+      "cwd": "apps\\web",
+      "exit_code": 0,
+      "status": "passed",
+      "environment": "local",
+      "integration": "unit",
+      "code_fingerprint": "9b5ed85692fc9677beb5948dce0fd5ec0c7de72e0cb6690454c3dd6f212b8b79",
+      "log": "project-control/modules/M04/evidence/20261106T061536Z/frontend.txt"
+    },
+    {
+      "id": "source-stability",
+      "exit_code": 1,
+      "status": "failed",
+      "message": "Sources changed during verification. Repeat checks."
+    }
+  ]
+}

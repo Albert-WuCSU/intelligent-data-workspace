@@ -1,0 +1,42 @@
+{
+  "status": "full_running",
+  "code_fingerprint": "1aed7b0cb5df80b861e741d5a0f572e02c673287966ce9af60d72570229401ad",
+  "focused": {
+    "command": [
+      "services/api/.venv/Scripts/python.exe",
+      "-m",
+      "pytest",
+      "services/api/tests/test_query_batch.py",
+      "-q",
+      "--tb=short"
+    ],
+    "exit_code": 0,
+    "tests": 30,
+    "duration_seconds": 69.86,
+    "scope": "actual MCP two new query/QA/merge coordinator; disabled parent model and trusted synthetic budget snapshot, not SDK model IPC adapter"
+  },
+  "initial_failures": [
+    {
+      "exit_code": 1,
+      "passed": 19,
+      "failed": 1,
+      "cause": "Mutated strict TaskPlan raised raw validation error rather than fixed BATCH_PLAN_CHANGED; corrected safe exception conversion, no weakened validation"
+    },
+    {
+      "exit_code": 1,
+      "passed": 27,
+      "failed": 1,
+      "cause": "AnyIO taskgroup wrapped QA PublicError as ExceptionGroup; bounded homogeneous fixed-code group now classified QA failure, mixed transport groups stay UNKNOWN"
+    }
+  ],
+  "new_final_probe": "service close cancels owned pending batch, included in upcoming full suite",
+  "not_run": [
+    "real_model",
+    "default_runtime",
+    "SDK_model_budget_snapshot_and_batch_tool_bridge",
+    "production",
+    "mvp"
+  ],
+  "no_dependency_install": true,
+  "no_additional_campaign_reservations": true
+}

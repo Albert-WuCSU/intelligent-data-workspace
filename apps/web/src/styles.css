@@ -160,3 +160,5 @@
 
 .agent-conversation-first .agent-answer {padding:0;border:0;background:transparent;border-radius:0;line-height:1.85;}
 .agent-conversation-first .agent-inline-evidence .result-header {font-size:11px;color:var(--muted);}
+
+.merge-task-panel{padding:16px;border:1px solid var(--line);border-radius:12px;margin:16px 0}.merge-controls{display:flex;gap:12px;flex-wrap:wrap;align-items:end}.merge-controls label{display:flex;flex-direction:column;gap:6px;max-width:100%}.merge-controls select{max-width:100%;font:inherit;color:inherit;background:transparent;padding:8px;border:1px solid currentColor;border-radius:6px}.merge-task-panel button{margin:8px 8px 8px 0}.merge-task-panel small{display:inline-block}

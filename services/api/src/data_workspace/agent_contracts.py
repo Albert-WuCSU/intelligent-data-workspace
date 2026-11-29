@@ -23,11 +23,15 @@ class AgentRequest(Contract):
     request_id: str = Field(pattern=r'^[a-f0-9-]{36}$')
     question: str = Field(min_length=1,max_length=1600)
     model_ref: str = Field(min_length=1,max_length=100)
-    semantic_version_id: str = Field(pattern=r'^[a-f0-9-]{36}$')
-    selected_source_refs: list[str] = Field(min_length=1,max_length=8)
+    # D086 question-first: both preselection fields are optional, but a
+    # preselected semantic still requires its source scope (legacy contract).
+    semantic_version_id: str | None = Field(default=None,pattern=r'^[a-f0-9-]{36}$')
+    selected_source_refs: list[str] = Field(default_factory=list,max_length=8)
     @model_validator(mode='after')
     def distinct_sources(self):
         if len(set(self.selected_source_refs))!=len(self.selected_source_refs):raise ValueError('duplicate sources')
+        if (self.semantic_version_id is None)!=(not self.selected_source_refs):
+            raise ValueError('semantic_version_id and selected_source_refs must be provided together')
         return self
     accept_model_egress: Literal[True]
     @model_validator(mode='before')
@@ -70,9 +74,11 @@ class AgentTask(Contract):
     id: str
     request_id: str
     execution_generation: str
-    phase: Literal['PLANNING','NEEDS_CLARIFICATION','AWAITING_CONFIRMATION','VALIDATING','EXECUTING','CHECKING','SUCCEEDED','FAILED','UNKNOWN','EXPIRED','CANCELLED']
+    phase: Literal['PLANNING','NEEDS_CLARIFICATION','AWAITING_CONFIRMATION','VALIDATING','EXECUTING','CHECKING','SUCCEEDED','CONSULTED','FAILED','UNKNOWN','EXPIRED','CANCELLED']
     model_ref: str
-    semantic_version_id: str
+    semantic_version_id: str | None = None
+    # D086 task routing: model-classified intent, observable only, never authorization.
+    intent: Literal['data_query','consulting','analysis','attribution'] | None = None
     engine: Literal['langgraph_governed_single_table_v1','claude_agent_sdk_skills_v1'] = 'langgraph_governed_single_table_v1'
     events: list[str] = Field(default_factory=list)
     query_path: Literal['L1','L2','L3'] | None = None
@@ -88,6 +94,12 @@ class AgentTask(Contract):
     model_diagnostics: ModelResponseDiagnostics | None = None
     result: AggregateResult | None = None
     execution_receipt: dict | None = None
+    batch_task_id: str | None = None
+    batch_result: dict | None = None
+    merge_task_id: str | None = None
+    merged_result: dict | None = None
+    # D086 consulting terminal: discovery receipt with owner/version evidence; no QueryReceipt.
+    consultation: dict | None = None
     sql_executed: bool = False
     storage: Literal['backend_session_memory'] = 'backend_session_memory'
     cost_mode: Literal['estimated_not_actual'] = 'estimated_not_actual'

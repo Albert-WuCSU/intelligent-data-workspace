@@ -96,6 +96,7 @@ def status(request: Request,auth: AuthContext=Depends(identity)):
     budget=provider.budget.summary() if provider.budget is not None and hasattr(provider.budget,'summary') else None
     if budget is not None and budget.reserved_requests>=budget.max_requests:
         value['test_available']=False;value['stream_available']=False
+        value['next_action']=f'估算预算已用尽（{budget.reserved_requests}/{budget.max_requests} 次，估算 ${budget.estimated_reserved_usd}）；需你明确决定是否扩展，不会自动继续。'
     return ModelReadiness(**value,execution_generation=request.app.state.model_tests.generation,budget=budget)
 
 @router.post('/test',response_model=ModelTestReceipt)

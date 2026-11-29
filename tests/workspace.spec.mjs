@@ -119,7 +119,7 @@ test('reference-style context panel shows only real state and model entry remain
  await online(page);
  const panel=page.getByRole('complementary',{name:'会话摘要'});
  await expect(panel).toBeVisible();await expect(panel).toContainText('等待提问');await expect(page.getByLabel('切换模型')).toBeDisabled();
- await expect(page.getByLabel('选择问数数据源')).toHaveCount(0);await expect(panel.getByRole('region',{name:'多来源上下文'})).toBeVisible();
+ await expect(page.getByLabel('选择问数数据源')).toHaveCount(0);await expect(page.getByLabel('选择问数语义版本')).toHaveCount(0);await expect(panel.getByRole('region',{name:'实际来源与附件'})).toBeVisible();await expect(panel.locator('input[type=checkbox][aria-label^="包含来源"]')).toHaveCount(0);
  await page.getByRole('button',{name:'模型服务',exact:true}).click();
  await expect(page.getByLabel('设置页面')).toBeVisible();await expect(panel).toHaveCount(0);await expect(page.getByLabel('设置页面')).toContainText('业务问数仍未接入');await page.getByRole('button',{name:'返回工作台',exact:true}).click();await expect(panel).toBeVisible();await expect(panel.locator('input[type=password]')).toHaveCount(0);
  await page.getByLabel('业务问题').fill('请统计订单数量');await page.getByRole('button',{name:'发送问题'}).click();

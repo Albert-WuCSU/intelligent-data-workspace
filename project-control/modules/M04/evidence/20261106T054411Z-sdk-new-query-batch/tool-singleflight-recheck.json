@@ -1,0 +1,18 @@
+{
+  "reason": "Self-review SDK may send multiple tool_use blocks concurrently. Added backend single-flight lock to every governed handler, Skill pre-tool hook refuses parallel load while lock held. Shared SDK counters therefore cannot race batch trusted snapshot.",
+  "command": [
+    "services/api/.venv/Scripts/python.exe",
+    "-m",
+    "pytest",
+    "services/api/tests/test_sdk_batch_bridge.py",
+    "-q",
+    "--tb=short",
+    "-k",
+    "multiple"
+  ],
+  "exit_code": 0,
+  "passed": 1,
+  "old_full": "running previous-source snapshot; final source-stability will be stale",
+  "root_cause_existing_merge": "not_confirmed, safety expiry/cancel gates preserved",
+  "new_model_fees": 0
+}

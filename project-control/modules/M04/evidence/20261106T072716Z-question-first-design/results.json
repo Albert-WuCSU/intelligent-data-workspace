@@ -1,0 +1,38 @@
+{
+  "kind": "documentation_and_state_review",
+  "status": "passed",
+  "audited_revision": 251,
+  "prd_command": [
+    "services/api/.venv/Scripts/python.exe",
+    "-X",
+    "utf8",
+    "project-control/prd/validate.py",
+    "--root",
+    "."
+  ],
+  "prd_exit_code": 0,
+  "module_prds": 13,
+  "requirements": 68,
+  "prd_guardrail_tests": {
+    "command": [
+      "services/api/.venv/Scripts/python.exe",
+      "project-control/prd/test_validate.py"
+    ],
+    "exit_code": 0,
+    "tests": 5
+  },
+  "scope_checks": [
+    "D086 recorded; R-U33/34/35 traced",
+    "R-U29 previous wording preserved and current default superseded",
+    "four new implementation/diagram steps pending",
+    "M04 do/not_verified/not accepted; prior tests preserved"
+  ],
+  "frozen_product_sources": {
+    "checked_files": 173,
+    "status": "unchanged",
+    "manifest_ref": "project-control/modules/M04/evidence/20261106T062902Z/sources.json"
+  },
+  "product_test_rerun": "not_run (documentation-only change)",
+  "real_model_or_runtime_diagnosis": "not_run; screenshot feedback only",
+  "automatic_fees_install_deploy_git_mutation": false
+}

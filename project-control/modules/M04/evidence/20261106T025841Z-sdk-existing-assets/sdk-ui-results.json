@@ -1,0 +1,14 @@
+{
+  "status": "passed",
+  "checks": [
+    "realSDK-model-selected-refs",
+    "realReact-and-API",
+    "explicitMerge-confirm-only",
+    "no-newSQL",
+    "authoritativeQA-published-result",
+    "no-mobile-overflow",
+    "no-js-errors"
+  ],
+  "scope": "synthetic disposable servers, no real provider or default runtime",
+  "errors": []
+}

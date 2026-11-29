@@ -1,0 +1,16 @@
+{
+  "command": [
+    "services/api/.venv/Scripts/python.exe",
+    "project-control/modules/M04/evidence/20261106T054411Z-sdk-new-query-batch/batch-ui-probe.py"
+  ],
+  "exit_code": 0,
+  "checks": 8,
+  "scope": "actual React+SDKCLI/fakeMessages/temporaryAPI/ownedMCP, current final source",
+  "prior_retaken_failure": {
+    "exit_code": 1,
+    "reason": "UI probe waited30seconds for result table without awaiting asynchronous confirmation HTTP completion. Revised evidence-only probe to await actual /batches/id/confirm response within existing UI request60second budget, require HTTP200+SUCCEEDED then authoritative table; no product timeout or security change.",
+    "root_cause_old_intermittent": "not_confirmed; failure retained, does not certify production reliability"
+  },
+  "default_services_accessed": false,
+  "all_fixture_servers_closed": true
+}

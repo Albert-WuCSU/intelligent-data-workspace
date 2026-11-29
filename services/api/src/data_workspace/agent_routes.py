@@ -36,3 +36,44 @@ async def clarify(id:str,body:AgentClarify,request:Request,auth:AuthContext=Depe
 @router.post('/tasks/{id}/cancel',response_model=AgentTask)
 async def cancel(id:str,request:Request,auth:AuthContext=Depends(identity)):
     return await service(request,auth).cancel(auth,id)
+
+
+# Session merge uses existing authorized task IDs only; no model/SQL invocation.
+from .merge_tasks import MergeRequest,MergeConfirm,MergeTask
+
+def merge_service(request,auth):
+    agent=service(request,auth)
+    sdk=getattr(agent,'sdk',None)
+    if sdk is None:raise PublicError(409,'MERGE_UNAVAILABLE','当前引擎不支持已发布工件合并。')
+    return sdk.merges
+
+@router.post('/merges',response_model=MergeTask)
+async def propose_merge(body:MergeRequest,request:Request,auth:AuthContext=Depends(identity)):
+    return merge_service(request,auth).propose(auth,body)
+
+@router.get('/merges/{id}',response_model=MergeTask)
+async def read_merge(id:str,request:Request,auth:AuthContext=Depends(identity)):
+    return merge_service(request,auth).read(auth,id)
+
+@router.post('/merges/{id}/confirm',response_model=MergeTask)
+async def confirm_merge(id:str,body:MergeConfirm,request:Request,auth:AuthContext=Depends(identity)):
+    return await merge_service(request,auth).confirm(auth,id,body)
+
+@router.post('/merges/{id}/cancel',response_model=MergeTask)
+async def cancel_merge(id:str,request:Request,auth:AuthContext=Depends(identity)):
+    return merge_service(request,auth).cancel(auth,id)
+
+
+from .query_batch import BatchConfirm,BatchTask
+
+@router.get('/batches/{id}',response_model=BatchTask)
+async def read_batch(id:str,request:Request,auth:AuthContext=Depends(identity)):
+    return service(request,auth).sdk.query_batches.read(auth,id)
+
+@router.post('/batches/{id}/confirm',response_model=BatchTask)
+async def confirm_batch(id:str,body:BatchConfirm,request:Request,auth:AuthContext=Depends(identity)):
+    return await service(request,auth).sdk.query_batches.confirm(auth,id,body)
+
+@router.post('/batches/{id}/cancel',response_model=BatchTask)
+async def cancel_batch(id:str,request:Request,auth:AuthContext=Depends(identity)):
+    return service(request,auth).sdk.query_batches.cancel(auth,id)

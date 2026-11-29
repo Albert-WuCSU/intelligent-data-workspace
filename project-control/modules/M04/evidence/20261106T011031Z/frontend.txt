@@ -1,0 +1,13 @@
+
+ RUN  v3.2.7 D:/Users/luqianwu/Desktop/智能问数/apps/web
+
+ ✓ src/api.test.ts (4 tests) 11ms
+ ✓ src/workbench.test.ts (8 tests) 8ms
+ ✓ src/conversations.test.ts (8 tests) 41ms
+ ✓ src/agentProse.test.tsx (3 tests) 19ms
+
+ Test Files  4 passed (4)
+      Tests  23 passed (23)
+   Start at  09:18:44
+   Duration  1.25s (transform 276ms, setup 0ms, collect 546ms, tests 80ms, environment 1ms, prepare 1.37s)
+

@@ -1,0 +1,39 @@
+{
+  "date": "2026-11-29",
+  "scope": "GitHub source synchronization and factual handoff recovery; self_review, not module acceptance or deployment",
+  "remote_before": "5b55c26",
+  "remote_revision_before": 208,
+  "local_revision_before": 265,
+  "source_fingerprint": "094f04dfa7e72b254b0003087a1a0763f964f2592fedb73ba0d0d19499ab0763",
+  "matching_previous_checks": {
+    "path": "project-control/modules/M04/evidence/20261116T081108Z/results.json",
+    "backend_passed": 1035,
+    "frontend_passed": 27,
+    "types": "passed",
+    "build": "passed",
+    "dependency_check": "passed"
+  },
+  "current_targeted_check": {
+    "command": "services/api/.venv/Scripts/python.exe -m pytest services/api/tests/test_sdk_web_agent.py services/api/tests/test_model_budget.py services/api/tests/test_project_dashboard.py -q",
+    "exit_code": 0,
+    "passed": 43,
+    "log": "project-control/modules/M04/evidence/20261129-github-sync/targeted.txt",
+    "environment": "local Windows, outside sandbox; fake gateway/synthetic data only"
+  },
+  "initial_sandbox_check": "Observed failures and stalled; interrupted, no complete result. Rerun above passed; no test code or assertions changed.",
+  "publication_review": {
+    "candidate_files_before_checkpoint": 949,
+    "high_confidence_credential_matches": 0,
+    "forbidden_paths": 0,
+    "excluded": "Credentials, local tool settings, user runtime/budget/semantic stores, disposable synthetic evidence runtime trees and generated spreadsheet fixture",
+    "limitations": "Pattern scan and screenshot spot-check, not exhaustive DLP"
+  },
+  "not_run": [
+    "new full regression",
+    "browser rerun",
+    "actual model/warehouse requests",
+    "production validation",
+    "M04 audit/delivery acceptance"
+  ],
+  "next_action_recovered": "D094 exact SDK DeepSeek Anthropic base allowlist exists in runner; web service imports and uses the same tuple; rejection and eligibility tests pass. User restart/model test and one synthetic first-question or consultation remain pending."
+}

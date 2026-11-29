@@ -1,0 +1,149 @@
+{
+  "provenance": "independently_authored_industry_neutral_synthetic_contracts_no_rows",
+  "binding": {
+    "owner": "synthetic-owner",
+    "conversation_id": "00000000-0000-4000-8000-000000000001",
+    "task_id": "synthetic-task",
+    "execution_generation": "g1",
+    "model_ref": "synthetic-model",
+    "model_version": "v1",
+    "semantic_version": "00000000-0000-4000-8000-000000000002",
+    "semantic_revision": 1,
+    "semantic_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "authorization_version": "auth-v1",
+    "sources": [
+      {
+        "source_ref": "source-synthetic",
+        "source_version": 1,
+        "schema_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    ]
+  },
+  "intent": {
+    "task_id": "synthetic-task",
+    "request_id": "synthetic-request",
+    "request_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "task_type": "query",
+    "slots": [
+      {
+        "kind": "metric",
+        "candidate_ref": "metric-synthetic",
+        "evidence_ref": "evidence-synthetic"
+      }
+    ],
+    "provenance": "user_request"
+  },
+  "context": {
+    "purpose": "query_planning",
+    "accept_model_egress": true,
+    "consent_ref": "consent-synthetic",
+    "allowed_fields": [
+      {
+        "source_ref": "source-synthetic",
+        "field_ref": "field-synthetic"
+      }
+    ],
+    "references": [
+      {
+        "kind": "confirmed_scope",
+        "ref": "scope-synthetic",
+        "version": "v1"
+      }
+    ],
+    "token_budget": 2000
+  },
+  "plan": {
+    "budget": {
+      "max_nodes": 4,
+      "model_tokens": 4000,
+      "tool_calls": 20,
+      "model_turns": 16
+    },
+    "nodes": [
+      {
+        "id": "n1",
+        "operation": "query",
+        "output": {
+          "artifact_ref": "out1",
+          "grain": [
+            "grain-synthetic"
+          ],
+          "unit_ref": "unit-synthetic",
+          "coverage_ref": "coverage-synthetic",
+          "schema_ref": "schema-synthetic"
+        },
+        "source_refs": [
+          "source-synthetic"
+        ],
+        "required_fields": [
+          {
+            "source_ref": "source-synthetic",
+            "field_ref": "field-synthetic"
+          }
+        ],
+        "model_tokens": 1000,
+        "tool_calls": 2,
+        "model_turns": 2
+      }
+    ]
+  },
+  "grant": {
+    "purpose": "query_planning",
+    "consent_ref": "consent-synthetic",
+    "consent_active": true,
+    "allowed_fields": [
+      {
+        "source_ref": "source-synthetic",
+        "field_ref": "field-synthetic"
+      }
+    ],
+    "references": [
+      {
+        "kind": "confirmed_scope",
+        "ref": "scope-synthetic",
+        "version": "v1"
+      }
+    ],
+    "candidate_refs": [
+      "metric-synthetic"
+    ],
+    "evidence_refs": [
+      "evidence-synthetic"
+    ],
+    "budget": {
+      "max_nodes": 4,
+      "model_tokens": 4000,
+      "tool_calls": 20,
+      "model_turns": 16
+    },
+    "request_id": "synthetic-request",
+    "request_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "expected_projection": {
+    "schema_version": "m04-s1.1",
+    "purpose": "query_planning",
+    "task_type": "query",
+    "slots": [
+      {
+        "kind": "metric",
+        "candidate_ref": "metric-synthetic",
+        "evidence_ref": "evidence-synthetic"
+      }
+    ],
+    "unresolved_slots": [],
+    "limit": null,
+    "allowed_fields": [
+      {
+        "source_ref": "source-synthetic",
+        "field_ref": "field-synthetic"
+      }
+    ],
+    "references": [
+      {
+        "kind": "confirmed_scope",
+        "ref": "scope-synthetic",
+        "version": "v1"
+      }
+    ]
+  }
+}

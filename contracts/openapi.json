@@ -1207,6 +1207,319 @@
         }
       }
     },
+    "/api/v1/agent/merges": {
+      "post": {
+        "tags": [
+          "agent"
+        ],
+        "summary": "Propose Merge",
+        "operationId": "propose_merge_api_v1_agent_merges_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MergeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MergeTask"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/agent/merges/{id}": {
+      "get": {
+        "tags": [
+          "agent"
+        ],
+        "summary": "Read Merge",
+        "operationId": "read_merge_api_v1_agent_merges__id__get",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MergeTask"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/agent/merges/{id}/confirm": {
+      "post": {
+        "tags": [
+          "agent"
+        ],
+        "summary": "Confirm Merge",
+        "operationId": "confirm_merge_api_v1_agent_merges__id__confirm_post",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MergeConfirm"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MergeTask"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/agent/merges/{id}/cancel": {
+      "post": {
+        "tags": [
+          "agent"
+        ],
+        "summary": "Cancel Merge",
+        "operationId": "cancel_merge_api_v1_agent_merges__id__cancel_post",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MergeTask"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/agent/batches/{id}": {
+      "get": {
+        "tags": [
+          "agent"
+        ],
+        "summary": "Read Batch",
+        "operationId": "read_batch_api_v1_agent_batches__id__get",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BatchTask"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/agent/batches/{id}/confirm": {
+      "post": {
+        "tags": [
+          "agent"
+        ],
+        "summary": "Confirm Batch",
+        "operationId": "confirm_batch_api_v1_agent_batches__id__confirm_post",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BatchConfirm"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BatchTask"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/agent/batches/{id}/cancel": {
+      "post": {
+        "tags": [
+          "agent"
+        ],
+        "summary": "Cancel Batch",
+        "operationId": "cancel_batch_api_v1_agent_batches__id__cancel_post",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BatchTask"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/model-service/status": {
       "get": {
         "tags": [
@@ -2226,8 +2539,15 @@
             "title": "Model Ref"
           },
           "semantic_version_id": {
-            "type": "string",
-            "pattern": "^[a-f0-9-]{36}$",
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[a-f0-9-]{36}$"
+              },
+              {
+                "type": "null"
+              }
+            ],
             "title": "Semantic Version Id"
           },
           "selected_source_refs": {
@@ -2236,7 +2556,6 @@
             },
             "type": "array",
             "maxItems": 8,
-            "minItems": 1,
             "title": "Selected Source Refs"
           },
           "accept_model_egress": {
@@ -2251,8 +2570,6 @@
           "request_id",
           "question",
           "model_ref",
-          "semantic_version_id",
-          "selected_source_refs",
           "accept_model_egress"
         ],
         "title": "AgentRequest"
@@ -2286,6 +2603,7 @@
               "EXECUTING",
               "CHECKING",
               "SUCCEEDED",
+              "CONSULTED",
               "FAILED",
               "UNKNOWN",
               "EXPIRED",
@@ -2298,8 +2616,32 @@
             "title": "Model Ref"
           },
           "semantic_version_id": {
-            "type": "string",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
             "title": "Semantic Version Id"
+          },
+          "intent": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "data_query",
+                  "consulting",
+                  "analysis",
+                  "attribution"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Intent"
           },
           "engine": {
             "type": "string",
@@ -2457,6 +2799,64 @@
             ],
             "title": "Execution Receipt"
           },
+          "batch_task_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Batch Task Id"
+          },
+          "batch_result": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Batch Result"
+          },
+          "merge_task_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Merge Task Id"
+          },
+          "merged_result": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Merged Result"
+          },
+          "consultation": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Consultation"
+          },
           "sql_executed": {
             "type": "boolean",
             "title": "Sql Executed",
@@ -2493,8 +2893,7 @@
           "request_id",
           "execution_generation",
           "phase",
-          "model_ref",
-          "semantic_version_id"
+          "model_ref"
         ],
         "title": "AgentTask"
       },
@@ -2797,6 +3196,242 @@
           "mode"
         ],
         "title": "AuthContext"
+      },
+      "BatchConfirm": {
+        "properties": {
+          "plan_hash": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Plan Hash"
+          },
+          "generation": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_.:-]+$",
+            "title": "Generation"
+          },
+          "confirm_queries": {
+            "type": "boolean",
+            "const": true,
+            "title": "Confirm Queries"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "plan_hash",
+          "generation",
+          "confirm_queries"
+        ],
+        "title": "BatchConfirm"
+      },
+      "BatchTask": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_.:-]+$",
+            "title": "Id"
+          },
+          "parent_task_id": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_.:-]+$",
+            "title": "Parent Task Id"
+          },
+          "generation": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_.:-]+$",
+            "title": "Generation"
+          },
+          "phase": {
+            "type": "string",
+            "enum": [
+              "AWAITING_CONFIRMATION",
+              "EXECUTING",
+              "CHECKING",
+              "SUCCEEDED",
+              "FAILED",
+              "UNKNOWN",
+              "EXPIRED",
+              "CANCELLED"
+            ],
+            "title": "Phase"
+          },
+          "plan_hash": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Plan Hash"
+          },
+          "child_ids": {
+            "items": {
+              "type": "string",
+              "maxLength": 100,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9_.:-]+$"
+            },
+            "type": "array",
+            "title": "Child Ids"
+          },
+          "operation": {
+            "type": "string",
+            "enum": [
+              "sum_disjoint",
+              "difference",
+              "ratio",
+              "relative_change"
+            ],
+            "title": "Operation"
+          },
+          "merge_order": {
+            "items": {
+              "type": "string",
+              "maxLength": 100,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9_.:-]+$"
+            },
+            "type": "array",
+            "title": "Merge Order",
+            "default": []
+          },
+          "submitted_children": {
+            "items": {
+              "type": "string",
+              "maxLength": 100,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9_.:-]+$"
+            },
+            "type": "array",
+            "title": "Submitted Children",
+            "default": []
+          },
+          "quality": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "PASS",
+                  "WARN"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Quality"
+          },
+          "rows": {
+            "items": {
+              "prefixItems": [
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              ],
+              "type": "array",
+              "maxItems": 2,
+              "minItems": 2
+            },
+            "type": "array",
+            "title": "Rows",
+            "default": []
+          },
+          "unit": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Unit"
+          },
+          "limitations": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Limitations",
+            "default": []
+          },
+          "receipt": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Receipt"
+          },
+          "error_code": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 100,
+                "minLength": 1,
+                "pattern": "^[A-Za-z0-9_.:-]+$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error Code"
+          },
+          "storage": {
+            "type": "string",
+            "const": "backend_session_memory",
+            "title": "Storage",
+            "default": "backend_session_memory"
+          },
+          "model_calls_added": {
+            "type": "integer",
+            "const": 0,
+            "title": "Model Calls Added",
+            "default": 0
+          },
+          "query_scopes": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Query Scopes",
+            "default": []
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "parent_task_id",
+          "generation",
+          "phase",
+          "plan_hash",
+          "child_ids",
+          "operation"
+        ],
+        "title": "BatchTask"
       },
       "Body_import_config_api_v1_source_profiles_import_config_post": {
         "properties": {
@@ -3139,7 +3774,7 @@
           "target_usd": {
             "type": "string",
             "title": "Target Usd",
-            "default": "15"
+            "default": "20"
           },
           "planning_ceiling_usd": {
             "type": "string",
@@ -3158,7 +3793,7 @@
           "max_requests": {
             "type": "integer",
             "title": "Max Requests",
-            "default": 60
+            "default": 80
           },
           "hard_cost_guarantee": {
             "type": "boolean",
@@ -3322,6 +3957,265 @@
         },
         "type": "object",
         "title": "HTTPValidationError"
+      },
+      "MergeConfirm": {
+        "properties": {
+          "plan_hash": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Plan Hash"
+          },
+          "generation": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_.:-]+$",
+            "title": "Generation"
+          },
+          "confirm_merge": {
+            "type": "boolean",
+            "const": true,
+            "title": "Confirm Merge"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "plan_hash",
+          "generation",
+          "confirm_merge"
+        ],
+        "title": "MergeConfirm"
+      },
+      "MergeRequest": {
+        "properties": {
+          "request_id": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_.:-]+$",
+            "title": "Request Id"
+          },
+          "conversation_id": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_.:-]+$",
+            "title": "Conversation Id"
+          },
+          "task_ids": {
+            "items": {
+              "type": "string",
+              "maxLength": 100,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9_.:-]+$"
+            },
+            "type": "array",
+            "maxItems": 3,
+            "minItems": 2,
+            "title": "Task Ids"
+          },
+          "operation": {
+            "type": "string",
+            "enum": [
+              "sum_disjoint",
+              "difference",
+              "ratio",
+              "relative_change"
+            ],
+            "title": "Operation"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "request_id",
+          "conversation_id",
+          "task_ids",
+          "operation"
+        ],
+        "title": "MergeRequest"
+      },
+      "MergeTask": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_.:-]+$",
+            "title": "Id"
+          },
+          "request_id": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_.:-]+$",
+            "title": "Request Id"
+          },
+          "conversation_id": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_.:-]+$",
+            "title": "Conversation Id"
+          },
+          "generation": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_.:-]+$",
+            "title": "Generation"
+          },
+          "phase": {
+            "type": "string",
+            "enum": [
+              "AWAITING_CONFIRMATION",
+              "CHECKING",
+              "SUCCEEDED",
+              "EXPIRED",
+              "CANCELLED"
+            ],
+            "title": "Phase"
+          },
+          "operation": {
+            "type": "string",
+            "enum": [
+              "sum_disjoint",
+              "difference",
+              "ratio",
+              "relative_change"
+            ],
+            "title": "Operation"
+          },
+          "task_ids": {
+            "items": {
+              "type": "string",
+              "maxLength": 100,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9_.:-]+$"
+            },
+            "type": "array",
+            "title": "Task Ids"
+          },
+          "plan_hash": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Plan Hash"
+          },
+          "quality": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "PASS",
+                  "WARN"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Quality"
+          },
+          "rows": {
+            "items": {
+              "prefixItems": [
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              ],
+              "type": "array",
+              "maxItems": 2,
+              "minItems": 2
+            },
+            "type": "array",
+            "title": "Rows",
+            "default": []
+          },
+          "dimensions": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Dimensions",
+            "default": []
+          },
+          "unit": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Unit"
+          },
+          "limitations": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Limitations",
+            "default": []
+          },
+          "receipt": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Receipt"
+          },
+          "storage": {
+            "type": "string",
+            "const": "backend_session_memory",
+            "title": "Storage",
+            "default": "backend_session_memory"
+          },
+          "sql_executed": {
+            "type": "boolean",
+            "const": false,
+            "title": "Sql Executed",
+            "default": false
+          },
+          "model_called": {
+            "type": "boolean",
+            "const": false,
+            "title": "Model Called",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "request_id",
+          "conversation_id",
+          "generation",
+          "phase",
+          "operation",
+          "task_ids",
+          "plan_hash"
+        ],
+        "title": "MergeTask"
       },
       "MetricRef": {
         "properties": {

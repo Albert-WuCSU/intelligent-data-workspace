@@ -1,0 +1,46 @@
+{
+  "first_full": "project-control/modules/M04/evidence/20261106T054332Z/results.json",
+  "exit_code": 1,
+  "backend_passed": 1020,
+  "backend_failed": 2,
+  "frontend_passed": 27,
+  "failures": [
+    {
+      "id": "test_disabled_api_loads_without_optional_engine_packages",
+      "cause": "New public batch schemas imported query_batch module; eager aggregate_client MCP + LocalFileWarehouse DuckDB imports broke base disabled-engine startup. Fixed lazy import only inside actual propose/confirm, no optional deps installed or compatibility assertion changed."
+    },
+    {
+      "id": "test_xlsx_unsupported_semantics_have_actionable_error_hidden",
+      "cause": "Old upload did not returnfileid; root cause unconfirmed. No upload code/limits/timeout/security assertions modified."
+    }
+  ],
+  "intermediate": {
+    "exit_code": 1,
+    "passed": 17,
+    "failed": 1,
+    "note": "First lazy fix MCP only still imported local_file DuckDB; fixed both"
+  },
+  "filtered_command": {
+    "exit_code": 1,
+    "passed": 1,
+    "failed": 1,
+    "note": "-k disabled isolated old test BODY omitted execution_generation normally set by module client fixture; startup import probe itself passed, did not change existing test"
+  },
+  "affected_final": {
+    "command": [
+      "services/api/.venv/Scripts/python.exe",
+      "-m",
+      "pytest",
+      "services/api/tests/test_connector_api.py",
+      "services/api/tests/test_excel_import.py",
+      "-q",
+      "--tb=short"
+    ],
+    "exit_code": 0,
+    "passed": 18,
+    "duration_seconds": 16.99
+  },
+  "current_full": "running frozen updated source",
+  "real_model": "not_run",
+  "default_runtime": "not_run"
+}

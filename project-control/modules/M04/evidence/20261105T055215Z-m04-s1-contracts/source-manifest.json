@@ -1,0 +1,5 @@
+{
+  "services/api/src/data_workspace/agent_v2_contracts.py": "5ef3628278f6876d9b63e54f694782e507899afc9cabbdd4832033177449955e",
+  "services/api/tests/test_agent_v2_contracts.py": "09cfa1da7331caa0e0fc9c0a95e41332378b43757a8b6a321c4014be0801d6cf",
+  "services/api/tests/fixtures/m04_s1_gold.json": "898d54e7afe6595c47b1718b6e0499df3cd6a56dba7e00743392e42ead164386"
+}

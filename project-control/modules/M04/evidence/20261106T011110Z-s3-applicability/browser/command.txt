@@ -1,0 +1,2 @@
+{"exit_code": 0, "scope": "independent sanitized dashboard, not business E2E"}
+{"status":"passed","checks":7}

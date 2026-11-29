@@ -1,0 +1,101 @@
+{
+  "created_at": "2026-11-10T07:53:12.571011+00:00",
+  "code_fingerprint": "5109319fb34cb8f6c43611f0ea93e4309e18e26935608ffb84155c378312b98f",
+  "checks": [
+    {
+      "id": "backend",
+      "command": [
+        "D:\\Users\\luqianwu\\Desktop\\智能问数\\services\\api\\.venv\\Scripts\\python.exe",
+        "-m",
+        "pytest",
+        "services/api/tests",
+        "-q"
+      ],
+      "cwd": ".",
+      "exit_code": 0,
+      "status": "passed",
+      "environment": "local",
+      "integration": "unit",
+      "code_fingerprint": "5109319fb34cb8f6c43611f0ea93e4309e18e26935608ffb84155c378312b98f",
+      "log": "project-control/modules/M04/evidence/20261110T073824Z/backend.txt"
+    },
+    {
+      "id": "dependency-check",
+      "command": [
+        "D:\\Users\\luqianwu\\Desktop\\智能问数\\services\\api\\.venv\\Scripts\\python.exe",
+        "-m",
+        "pip",
+        "check"
+      ],
+      "cwd": ".",
+      "exit_code": 0,
+      "status": "passed",
+      "environment": "local",
+      "integration": "unit",
+      "code_fingerprint": "5109319fb34cb8f6c43611f0ea93e4309e18e26935608ffb84155c378312b98f",
+      "log": "project-control/modules/M04/evidence/20261110T073824Z/dependency-check.txt"
+    },
+    {
+      "id": "types",
+      "command": [
+        "C:\\Program Files\\nodejs\\node.EXE",
+        "D:\\Users\\luqianwu\\Desktop\\智能问数\\apps\\web\\node_modules\\typescript\\bin\\tsc",
+        "--noEmit"
+      ],
+      "cwd": "apps\\web",
+      "exit_code": 0,
+      "status": "passed",
+      "environment": "local",
+      "integration": "unit",
+      "code_fingerprint": "5109319fb34cb8f6c43611f0ea93e4309e18e26935608ffb84155c378312b98f",
+      "log": "project-control/modules/M04/evidence/20261110T073824Z/types.txt"
+    },
+    {
+      "id": "build",
+      "command": [
+        "C:\\Program Files\\nodejs\\node.EXE",
+        "D:\\Users\\luqianwu\\Desktop\\智能问数\\apps\\web\\node_modules\\vite\\bin\\vite.js",
+        "build"
+      ],
+      "cwd": "apps\\web",
+      "exit_code": 0,
+      "status": "passed",
+      "environment": "local",
+      "integration": "unit",
+      "code_fingerprint": "5109319fb34cb8f6c43611f0ea93e4309e18e26935608ffb84155c378312b98f",
+      "log": "project-control/modules/M04/evidence/20261110T073824Z/build.txt"
+    },
+    {
+      "id": "frontend",
+      "command": [
+        "C:\\Program Files\\nodejs\\node.EXE",
+        "D:\\Users\\luqianwu\\Desktop\\智能问数\\apps\\web\\node_modules\\vitest\\vitest.mjs",
+        "run"
+      ],
+      "cwd": "apps\\web",
+      "exit_code": 0,
+      "status": "passed",
+      "environment": "local",
+      "integration": "unit",
+      "code_fingerprint": "5109319fb34cb8f6c43611f0ea93e4309e18e26935608ffb84155c378312b98f",
+      "log": "project-control/modules/M04/evidence/20261110T073824Z/frontend.txt"
+    },
+    {
+      "id": "browser",
+      "command": [
+        "C:\\Program Files\\nodejs\\node.EXE",
+        "D:\\Users\\luqianwu\\Desktop\\智能问数\\apps\\web\\node_modules\\@playwright\\test\\cli.js",
+        "test",
+        "--config",
+        "playwright.config.mjs"
+      ],
+      "cwd": ".",
+      "exit_code": 1,
+      "status": "failed",
+      "environment": "local",
+      "integration": "real",
+      "code_fingerprint": "5109319fb34cb8f6c43611f0ea93e4309e18e26935608ffb84155c378312b98f",
+      "log": "project-control/modules/M04/evidence/20261110T073824Z/browser.txt"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "focused_regression": {
+    "command": [
+      "services/api/.venv/Scripts/python.exe",
+      "-m",
+      "pytest",
+      "services/api/tests/test_sdk_slot_bridge.py",
+      "services/api/tests/test_sdk_s2_coordinator.py",
+      "services/api/tests/test_sdk_agent.py",
+      "services/api/tests/test_sdk_web_agent.py",
+      "-q",
+      "--tb=short"
+    ],
+    "exit_code": 1,
+    "passed": 68,
+    "failed": 1,
+    "duration_seconds": 200.07,
+    "cause": "Exact existing SDK fixture assertion expected old Skill1.0.6; product Skill intentionally 1.0.7. Updated exact version assertion, preserved all isolation/QA/budget checks."
+  },
+  "missing_calendar": {
+    "command": [
+      "services/api/.venv/Scripts/python.exe",
+      "-m",
+      "pytest",
+      "project-control/modules/M04/evidence/20261105T094143Z-sdk-slot-bridge/test_missing_calendar.py",
+      "-q",
+      "--tb=short"
+    ],
+    "exit_code": 0,
+    "passed": 1,
+    "duration_seconds": 7.87,
+    "integration": "real isolated SDK CLI + local fake gateway + actual synthetic source; missing authority blocks execution, ordinary answer never creates policy"
+  },
+  "full_check": "running source frozen",
+  "no_real_calls": true,
+  "no_default_service_changes": true,
+  "no_dependency_install": true
+}

@@ -254,7 +254,7 @@ def test_cancel_waiting_confirmation_never_executes(tmp_path, gateway):
 def test_sdk_task_budget_is_reserved_before_any_model_call(tmp_path, gateway):
     app, source_id, published, model_ref = build_app(tmp_path, gateway.server_port)
     async def exhaust():
-        for _ in range(53):
+        for _ in range(73):
             await app.state.model_provider.budget.reserve(request_bytes=100, max_output_tokens=128)
     asyncio.run(exhaust())
     body = request_body(source_id, published, model_ref)
@@ -334,6 +334,34 @@ def test_web_catalog_runner_config_gates(tmp_path, monkeypatch):
     monkeypatch.delenv("SDK_WEB_TEST")
     with pytest.raises(PublicError, match="SDK_GATEWAY_NOT_APPROVED"):
         web_config(tmp_path, database=database).validate()
+
+
+def test_deepseek_official_anthropic_base_is_approved_for_sdk(tmp_path, monkeypatch):
+    monkeypatch.setenv("SDK_RUNNER_MINIMAL", "1")
+    monkeypatch.setenv("SDK_RUNNER_JOB", "1")
+    monkeypatch.setenv("SDK_WEB_AUTH_TOKEN", "x" * 32)
+    database = fixture(tmp_path)[1]
+    web_config(tmp_path, database=database, base_url="https://api.deepseek.com/anthropic", model="deepseek-flash").validate()
+    for bad in ("https://api.deepseek.com/chat/completions",
+                "https://api.deepseek.com/anthropic/evil",
+                "https://evil.example/anthropic"):
+        with pytest.raises(PublicError, match="SDK_GATEWAY_NOT_APPROVED"):
+            web_config(tmp_path, database=database, base_url=bad, model="deepseek-flash").validate()
+
+
+def test_sdk_eligibility_accepts_only_approved_anthropic_bases():
+    from types import SimpleNamespace
+    from data_workspace.sdk_web_service import SdkWebAgentService
+
+    def provider(endpoint, model="deepseek-flash"):
+        configuration = ModelConfiguration(endpoint, model, "anthropic_messages", "x_api_key")
+        return SimpleNamespace(configuration=configuration, key="k" * 32)
+
+    assert SdkWebAgentService._eligible(provider("https://api.deepseek.com/anthropic/v1/messages"))
+    assert SdkWebAgentService._eligible(provider(AI_PLAN_ENDPOINT))
+    assert not SdkWebAgentService._eligible(provider("https://api.deepseek.com/chat/completions"))
+    assert not SdkWebAgentService._eligible(provider("https://api.deepseek.com/anthropic/evil/v1/messages"))
+    assert not SdkWebAgentService._eligible(provider("https://evil.example/anthropic/v1/messages"))
 
 
 def clarification_body(task, answer="All time; no date filter"):

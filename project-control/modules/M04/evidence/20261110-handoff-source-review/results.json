@@ -1,0 +1,446 @@
+{
+  "status": "source_drift_detected",
+  "kind": "read_only_handoff_review",
+  "date": "2026-11-10",
+  "starting_revision": 257,
+  "checked_product_files": 173,
+  "reference_manifest": "project-control/modules/M04/evidence/20261106T062902Z/sources.json",
+  "changed_files": [
+    {
+      "path": "services/api/src/data_workspace/agent_contracts.py",
+      "tested_sha256": "4887d8390977a9b7030bee75e24fafbe2980bde59b79f1a73b632155a51aaa85",
+      "current_sha256": "92c1596e5ea27531c2068ee34552163efe48058c64484a5ee075ec5821ed5b77"
+    },
+    {
+      "path": "services/api/src/data_workspace/agent_service.py",
+      "tested_sha256": "95f53446047eaf7a67d0dc08cb9925c1fd855dc0827d30eddddb3c8f6706a8db",
+      "current_sha256": "2b0ba2e5f8e52a563b1d469ea710801a81ea68c37a7a95de39e18c950d7128f7"
+    },
+    {
+      "path": "services/api/src/data_workspace/sdk_agent_backend.py",
+      "tested_sha256": "086f5cc7746411446771c752647fcce7cb3b0dcdfd8796c702141f593caa84f1",
+      "current_sha256": "0ec4567a1e68bb4ae3efa06df10718325bb5d157e2936b10b342349163bdd002"
+    },
+    {
+      "path": "services/api/src/data_workspace/sdk_agent_runner.py",
+      "tested_sha256": "ddadea57a246b2666e6ca77f5fc53d285c9604201289c1d8938178b4dd594f9d",
+      "current_sha256": "bcf2df1a0ebff1a99a1cfae23e33c4f4e4650832397253bcb1ec8743e7a85932"
+    },
+    {
+      "path": "services/api/src/data_workspace/sdk_s1_context.py",
+      "tested_sha256": "cff4b6060187e05b853c42a14b3efa4b6a60e0f54215a854e489e7b49d8b913e",
+      "current_sha256": "7a679f9a680c0be54a6c097a6d4342608b218de5cdecf1c760530a9d4590af7d"
+    },
+    {
+      "path": "services/api/src/data_workspace/sdk_web_service.py",
+      "tested_sha256": "b06a6363decf1f3a92507ab074b07fc3bbf388cb951a6d8b7b4d0a3025211911",
+      "current_sha256": "080f21932b6cfa8d3878e5499b940a3f43bf5ede260d2b396365d9db8e9a0eb1"
+    }
+  ],
+  "affected_tests": [
+    {
+      "test_id": "sdk-full-regression",
+      "evidence_id": "M04B-A22-FINAL-CHECK",
+      "changed_paths": [
+        "services/api/src/data_workspace/agent_contracts.py",
+        "services/api/src/data_workspace/agent_service.py",
+        "services/api/src/data_workspace/sdk_agent_backend.py",
+        "services/api/src/data_workspace/sdk_agent_runner.py",
+        "services/api/src/data_workspace/sdk_web_service.py"
+      ]
+    },
+    {
+      "test_id": "model-picker-full-regression",
+      "evidence_id": "M04-MODEL-PICKER-FULL-20261103",
+      "changed_paths": [
+        "services/api/src/data_workspace/agent_contracts.py",
+        "services/api/src/data_workspace/agent_service.py",
+        "services/api/src/data_workspace/sdk_agent_backend.py",
+        "services/api/src/data_workspace/sdk_agent_runner.py"
+      ]
+    },
+    {
+      "test_id": "model-picker-browser",
+      "evidence_id": "M04-MODEL-PICKER-FULL-20261103",
+      "changed_paths": [
+        "services/api/src/data_workspace/agent_contracts.py",
+        "services/api/src/data_workspace/agent_service.py",
+        "services/api/src/data_workspace/sdk_agent_backend.py",
+        "services/api/src/data_workspace/sdk_agent_runner.py"
+      ]
+    },
+    {
+      "test_id": "sdk-web-binding-focused",
+      "evidence_id": "M04-SDK-WEB-BINDING-FULL-20261104",
+      "changed_paths": [
+        "services/api/src/data_workspace/agent_contracts.py",
+        "services/api/src/data_workspace/agent_service.py",
+        "services/api/src/data_workspace/sdk_agent_backend.py",
+        "services/api/src/data_workspace/sdk_agent_runner.py",
+        "services/api/src/data_workspace/sdk_web_service.py"
+      ]
+    },
+    {
+      "test_id": "sdk-web-binding-full-regression",
+      "evidence_id": "M04-SDK-WEB-BINDING-FULL-20261104",
+      "changed_paths": [
+        "services/api/src/data_workspace/agent_contracts.py",
+        "services/api/src/data_workspace/agent_service.py",
+        "services/api/src/data_workspace/sdk_agent_backend.py",
+        "services/api/src/data_workspace/sdk_agent_runner.py",
+        "services/api/src/data_workspace/sdk_web_service.py"
+      ]
+    },
+    {
+      "test_id": "sdk-web-binding-browser",
+      "evidence_id": "M04-SDK-WEB-BINDING-FULL-20261104",
+      "changed_paths": [
+        "services/api/src/data_workspace/agent_contracts.py",
+        "services/api/src/data_workspace/agent_service.py",
+        "services/api/src/data_workspace/sdk_agent_backend.py",
+        "services/api/src/data_workspace/sdk_agent_runner.py",
+        "services/api/src/data_workspace/sdk_web_service.py"
+      ]
+    },
+    {
+      "test_id": "agentic-sql-filters",
+      "evidence_id": "M04-AGENTIC-SQL-A1-FULL-20261104",
+      "changed_paths": [
+        "services/api/src/data_workspace/agent_contracts.py",
+        "services/api/src/data_workspace/agent_service.py",
+        "services/api/src/data_workspace/sdk_agent_backend.py",
+        "services/api/src/data_workspace/sdk_agent_runner.py",
+        "services/api/src/data_workspace/sdk_web_service.py"
+      ]
+    },
+    {
+      "test_id": "agentic-sql-a1-sdk-web",
+      "evidence_id": "M04-AGENTIC-SQL-A1-FULL-20261104",
+      "changed_paths": [
+        "services/api/src/data_workspace/agent_contracts.py",
+        "services/api/src/data_workspace/agent_service.py",
+        "services/api/src/data_workspace/sdk_agent_backend.py",
+        "services/api/src/data_workspace/sdk_agent_runner.py",
+        "services/api/src/data_workspace/sdk_web_service.py"
+      ]
+    },
+    {
+      "test_id": "agentic-sql-a1-full-regression",
+      "evidence_id": "M04-AGENTIC-SQL-A1-FULL-20261104",
+      "changed_paths": [
+        "services/api/src/data_workspace/agent_contracts.py",
+        "services/api/src/data_workspace/agent_service.py",
+        "services/api/src/data_workspace/sdk_agent_backend.py",
+        "services/api/src/data_workspace/sdk_agent_runner.py",
+        "services/api/src/data_workspace/sdk_web_service.py"
+      ]
+    },
+    {
+      "test_id": "agentic-sql-a1-browser",
+      "evidence_id": "M04-AGENTIC-SQL-A1-FULL-20261104",
+      "changed_paths": [
+        "services/api/src/data_workspace/agent_contracts.py",
+        "services/api/src/data_workspace/agent_service.py",
+        "services/api/src/data_workspace/sdk_agent_backend.py",
+        "services/api/src/data_workspace/sdk_agent_runner.py",
+        "services/api/src/data_workspace/sdk_web_service.py"
+      ]
+    },
+    {
+      "test_id": "sdk-web-reliability-full",
+      "evidence_id": "M04B-A22-FINAL-CHECK",
+      "changed_paths": [
+        "services/api/src/data_workspace/agent_contracts.py",
+        "services/api/src/data_workspace/agent_service.py",
+        "services/api/src/data_workspace/sdk_agent_backend.py",
+        "services/api/src/data_workspace/sdk_agent_runner.py",
+        "services/api/src/data_workspace/sdk_web_service.py"
+      ]
+    },
+    {
+      "test_id": "agentic-conversation-a2-full",
+      "evidence_id": "M04B-A22-FINAL-CHECK",
+      "changed_paths": [
+        "services/api/src/data_workspace/agent_contracts.py",
+        "services/api/src/data_workspace/agent_service.py",
+        "services/api/src/data_workspace/sdk_agent_backend.py",
+        "services/api/src/data_workspace/sdk_agent_runner.py",
+        "services/api/src/data_workspace/sdk_web_service.py"
+      ]
+    },
+    {
+      "test_id": "sdk-usage-receipt-guard",
+      "evidence_id": "M04B-A22-FINAL-CHECK",
+      "changed_paths": [
+        "services/api/src/data_workspace/agent_contracts.py",
+        "services/api/src/data_workspace/agent_service.py",
+        "services/api/src/data_workspace/sdk_agent_backend.py",
+        "services/api/src/data_workspace/sdk_agent_runner.py",
+        "services/api/src/data_workspace/sdk_web_service.py"
+      ]
+    },
+    {
+      "test_id": "agent-conventional-dialogue-a21-full",
+      "evidence_id": "M04B-A22-FINAL-CHECK",
+      "changed_paths": [
+        "services/api/src/data_workspace/agent_contracts.py",
+        "services/api/src/data_workspace/agent_service.py",
+        "services/api/src/data_workspace/sdk_agent_backend.py",
+        "services/api/src/data_workspace/sdk_agent_runner.py",
+        "services/api/src/data_workspace/sdk_web_service.py"
+      ]
+    },
+    {
+      "test_id": "agent-a3-m1-full",
+      "evidence_id": "M04B-A22-FINAL-CHECK",
+      "changed_paths": [
+        "services/api/src/data_workspace/agent_contracts.py",
+        "services/api/src/data_workspace/agent_service.py",
+        "services/api/src/data_workspace/sdk_agent_backend.py",
+        "services/api/src/data_workspace/sdk_agent_runner.py",
+        "services/api/src/data_workspace/sdk_web_service.py"
+      ]
+    },
+    {
+      "test_id": "agent-public-intent-a22-full",
+      "evidence_id": "M04B-A22-FINAL-CHECK",
+      "changed_paths": [
+        "services/api/src/data_workspace/agent_contracts.py",
+        "services/api/src/data_workspace/agent_service.py",
+        "services/api/src/data_workspace/sdk_agent_backend.py",
+        "services/api/src/data_workspace/sdk_agent_runner.py",
+        "services/api/src/data_workspace/sdk_web_service.py"
+      ]
+    },
+    {
+      "test_id": "m04-s1-full-nonbrowser",
+      "evidence_id": "M04-S1-FULL",
+      "changed_paths": [
+        "services/api/src/data_workspace/agent_contracts.py",
+        "services/api/src/data_workspace/agent_service.py",
+        "services/api/src/data_workspace/sdk_agent_backend.py",
+        "services/api/src/data_workspace/sdk_agent_runner.py",
+        "services/api/src/data_workspace/sdk_web_service.py"
+      ]
+    },
+    {
+      "test_id": "m04-s1-governed-sdk-integration",
+      "evidence_id": "M04-SDK-NEW-BATCH-FINAL-FULL",
+      "changed_paths": [
+        "services/api/src/data_workspace/agent_contracts.py",
+        "services/api/src/data_workspace/agent_service.py",
+        "services/api/src/data_workspace/sdk_agent_backend.py",
+        "services/api/src/data_workspace/sdk_agent_runner.py",
+        "services/api/src/data_workspace/sdk_s1_context.py",
+        "services/api/src/data_workspace/sdk_web_service.py"
+      ]
+    },
+    {
+      "test_id": "m04-s1-service-full-nonbrowser",
+      "evidence_id": "M04-SDK-NEW-BATCH-FINAL-FULL",
+      "changed_paths": [
+        "services/api/src/data_workspace/agent_contracts.py",
+        "services/api/src/data_workspace/agent_service.py",
+        "services/api/src/data_workspace/sdk_agent_backend.py",
+        "services/api/src/data_workspace/sdk_agent_runner.py",
+        "services/api/src/data_workspace/sdk_s1_context.py",
+        "services/api/src/data_workspace/sdk_web_service.py"
+      ]
+    },
+    {
+      "test_id": "m04-s2-offline-resolution",
+      "evidence_id": "M04-SDK-NEW-BATCH-FINAL-FULL",
+      "changed_paths": [
+        "services/api/src/data_workspace/agent_contracts.py",
+        "services/api/src/data_workspace/agent_service.py",
+        "services/api/src/data_workspace/sdk_agent_backend.py",
+        "services/api/src/data_workspace/sdk_agent_runner.py",
+        "services/api/src/data_workspace/sdk_s1_context.py",
+        "services/api/src/data_workspace/sdk_web_service.py"
+      ]
+    },
+    {
+      "test_id": "project-progress-diagrams-contracts",
+      "evidence_id": "M04-SDK-NEW-BATCH-FINAL-FULL",
+      "changed_paths": [
+        "services/api/src/data_workspace/agent_contracts.py",
+        "services/api/src/data_workspace/agent_service.py",
+        "services/api/src/data_workspace/sdk_agent_backend.py",
+        "services/api/src/data_workspace/sdk_agent_runner.py",
+        "services/api/src/data_workspace/sdk_s1_context.py",
+        "services/api/src/data_workspace/sdk_web_service.py"
+      ]
+    },
+    {
+      "test_id": "m04-s2-governed-integration",
+      "evidence_id": "M04-SDK-NEW-BATCH-FINAL-FULL",
+      "changed_paths": [
+        "services/api/src/data_workspace/agent_contracts.py",
+        "services/api/src/data_workspace/agent_service.py",
+        "services/api/src/data_workspace/sdk_agent_backend.py",
+        "services/api/src/data_workspace/sdk_agent_runner.py",
+        "services/api/src/data_workspace/sdk_s1_context.py",
+        "services/api/src/data_workspace/sdk_web_service.py"
+      ]
+    },
+    {
+      "test_id": "m04-s2-coordinator-gates",
+      "evidence_id": "M04-SDK-NEW-BATCH-FINAL-FULL",
+      "changed_paths": [
+        "services/api/src/data_workspace/agent_contracts.py",
+        "services/api/src/data_workspace/agent_service.py",
+        "services/api/src/data_workspace/sdk_agent_backend.py",
+        "services/api/src/data_workspace/sdk_agent_runner.py",
+        "services/api/src/data_workspace/sdk_s1_context.py",
+        "services/api/src/data_workspace/sdk_web_service.py"
+      ]
+    },
+    {
+      "test_id": "m04-s2-slot-bridge-full",
+      "evidence_id": "M04-SDK-NEW-BATCH-FINAL-FULL",
+      "changed_paths": [
+        "services/api/src/data_workspace/agent_contracts.py",
+        "services/api/src/data_workspace/agent_service.py",
+        "services/api/src/data_workspace/sdk_agent_backend.py",
+        "services/api/src/data_workspace/sdk_agent_runner.py",
+        "services/api/src/data_workspace/sdk_s1_context.py",
+        "services/api/src/data_workspace/sdk_web_service.py"
+      ]
+    },
+    {
+      "test_id": "m04-s3-contracts",
+      "evidence_id": "M04-SDK-NEW-BATCH-FINAL-FULL",
+      "changed_paths": [
+        "services/api/src/data_workspace/agent_contracts.py",
+        "services/api/src/data_workspace/agent_service.py",
+        "services/api/src/data_workspace/sdk_agent_backend.py",
+        "services/api/src/data_workspace/sdk_agent_runner.py",
+        "services/api/src/data_workspace/sdk_s1_context.py",
+        "services/api/src/data_workspace/sdk_web_service.py"
+      ]
+    },
+    {
+      "test_id": "m04-s3-routing",
+      "evidence_id": "M04-SDK-NEW-BATCH-FINAL-FULL",
+      "changed_paths": [
+        "services/api/src/data_workspace/agent_contracts.py",
+        "services/api/src/data_workspace/agent_service.py",
+        "services/api/src/data_workspace/sdk_agent_backend.py",
+        "services/api/src/data_workspace/sdk_agent_runner.py",
+        "services/api/src/data_workspace/sdk_s1_context.py",
+        "services/api/src/data_workspace/sdk_web_service.py"
+      ]
+    },
+    {
+      "test_id": "m04-s3-skill-catalog",
+      "evidence_id": "M04-SDK-NEW-BATCH-FINAL-FULL",
+      "changed_paths": [
+        "services/api/src/data_workspace/agent_contracts.py",
+        "services/api/src/data_workspace/agent_service.py",
+        "services/api/src/data_workspace/sdk_agent_backend.py",
+        "services/api/src/data_workspace/sdk_agent_runner.py",
+        "services/api/src/data_workspace/sdk_s1_context.py",
+        "services/api/src/data_workspace/sdk_web_service.py"
+      ]
+    },
+    {
+      "test_id": "m04-s4-merge-offline",
+      "evidence_id": "M04-SDK-NEW-BATCH-FINAL-FULL",
+      "changed_paths": [
+        "services/api/src/data_workspace/agent_contracts.py",
+        "services/api/src/data_workspace/agent_service.py",
+        "services/api/src/data_workspace/sdk_agent_backend.py",
+        "services/api/src/data_workspace/sdk_agent_runner.py",
+        "services/api/src/data_workspace/sdk_s1_context.py",
+        "services/api/src/data_workspace/sdk_web_service.py"
+      ]
+    },
+    {
+      "test_id": "m04-s4-tasks",
+      "evidence_id": "M04-SDK-NEW-BATCH-FINAL-FULL",
+      "changed_paths": [
+        "services/api/src/data_workspace/agent_contracts.py",
+        "services/api/src/data_workspace/agent_service.py",
+        "services/api/src/data_workspace/sdk_agent_backend.py",
+        "services/api/src/data_workspace/sdk_agent_runner.py",
+        "services/api/src/data_workspace/sdk_s1_context.py",
+        "services/api/src/data_workspace/sdk_web_service.py"
+      ]
+    },
+    {
+      "test_id": "m04-s4-merge",
+      "evidence_id": "M04-SDK-NEW-BATCH-FINAL-FULL",
+      "changed_paths": [
+        "services/api/src/data_workspace/agent_contracts.py",
+        "services/api/src/data_workspace/agent_service.py",
+        "services/api/src/data_workspace/sdk_agent_backend.py",
+        "services/api/src/data_workspace/sdk_agent_runner.py",
+        "services/api/src/data_workspace/sdk_s1_context.py",
+        "services/api/src/data_workspace/sdk_web_service.py"
+      ]
+    },
+    {
+      "test_id": "m04-s4-session-merge",
+      "evidence_id": "M04-SDK-NEW-BATCH-FINAL-FULL",
+      "changed_paths": [
+        "services/api/src/data_workspace/agent_contracts.py",
+        "services/api/src/data_workspace/agent_service.py",
+        "services/api/src/data_workspace/sdk_agent_backend.py",
+        "services/api/src/data_workspace/sdk_agent_runner.py",
+        "services/api/src/data_workspace/sdk_s1_context.py",
+        "services/api/src/data_workspace/sdk_web_service.py"
+      ]
+    },
+    {
+      "test_id": "m04-s4-merge-ui",
+      "evidence_id": "M04-SDK-NEW-BATCH-FINAL-FULL",
+      "changed_paths": [
+        "services/api/src/data_workspace/agent_contracts.py",
+        "services/api/src/data_workspace/agent_service.py",
+        "services/api/src/data_workspace/sdk_agent_backend.py",
+        "services/api/src/data_workspace/sdk_agent_runner.py",
+        "services/api/src/data_workspace/sdk_s1_context.py",
+        "services/api/src/data_workspace/sdk_web_service.py"
+      ]
+    },
+    {
+      "test_id": "m04-s4-sdk-existing-assets",
+      "evidence_id": "M04-SDK-NEW-BATCH-FINAL-FULL",
+      "changed_paths": [
+        "services/api/src/data_workspace/agent_contracts.py",
+        "services/api/src/data_workspace/agent_service.py",
+        "services/api/src/data_workspace/sdk_agent_backend.py",
+        "services/api/src/data_workspace/sdk_agent_runner.py",
+        "services/api/src/data_workspace/sdk_s1_context.py",
+        "services/api/src/data_workspace/sdk_web_service.py"
+      ]
+    },
+    {
+      "test_id": "m04-s4-query-coordinator",
+      "evidence_id": "M04-SDK-NEW-BATCH-FINAL-FULL",
+      "changed_paths": [
+        "services/api/src/data_workspace/agent_contracts.py",
+        "services/api/src/data_workspace/agent_service.py",
+        "services/api/src/data_workspace/sdk_agent_backend.py",
+        "services/api/src/data_workspace/sdk_agent_runner.py",
+        "services/api/src/data_workspace/sdk_s1_context.py",
+        "services/api/src/data_workspace/sdk_web_service.py"
+      ]
+    },
+    {
+      "test_id": "m04-s4-sdk-batch-bridge",
+      "evidence_id": "M04-SDK-NEW-BATCH-FINAL-FULL",
+      "changed_paths": [
+        "services/api/src/data_workspace/agent_contracts.py",
+        "services/api/src/data_workspace/agent_service.py",
+        "services/api/src/data_workspace/sdk_agent_backend.py",
+        "services/api/src/data_workspace/sdk_agent_runner.py",
+        "services/api/src/data_workspace/sdk_s1_context.py",
+        "services/api/src/data_workspace/sdk_web_service.py"
+      ]
+    }
+  ],
+  "real_product_tests": "not_run this turn",
+  "remote_service_recheck": "not_run this turn; use dated release receipt",
+  "git_worktree": "existing changes preserved; HEAD5b55c26; no staged changes observed; no commit/push"
+}

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "revision": 256,
-  "updated_at": "2026-11-06T10:24:28.026317+00:00",
+  "revision": 266,
+  "updated_at": "2026-11-29T10:49:47.062286+00:00",
   "active_module": "M04",
   "modules": [
     {
@@ -101,97 +101,97 @@
       "id": "S1-A",
       "label": "请求、上下文与计划合同",
       "kind": "implementation",
-      "status": "done"
+      "status": "pending"
     },
     {
       "id": "S1-B",
       "label": "服务端绑定与旧确认隔离",
       "kind": "implementation",
-      "status": "done"
+      "status": "pending"
     },
     {
       "id": "S2-A",
       "label": "确定性时间解析 · 离线",
       "kind": "implementation",
-      "status": "done"
+      "status": "pending"
     },
     {
       "id": "S2-B",
       "label": "批准目录与枚举落地 · 离线",
       "kind": "implementation",
-      "status": "done"
+      "status": "pending"
     },
     {
       "id": "S2-C1",
       "label": "任务绑定解析与确认门禁",
       "kind": "implementation",
-      "status": "done"
+      "status": "pending"
     },
     {
       "id": "S2-C",
       "label": "SDK 槽位工具桥与可恢复澄清",
       "kind": "implementation",
-      "status": "done"
+      "status": "pending"
     },
     {
       "id": "S3-A1",
       "label": "能力合同与失败分型",
       "kind": "implementation",
-      "status": "done"
+      "status": "pending"
     },
     {
       "id": "S3-A",
       "label": "SDK 能力选择与路由门禁",
       "kind": "implementation",
-      "status": "done"
+      "status": "pending"
     },
     {
       "id": "S3-B",
       "label": "版本化 Skill 目录与加载",
       "kind": "implementation",
-      "status": "done"
+      "status": "pending"
     },
     {
       "id": "S4-A1",
       "label": "已发布工件绑定与有界合并任务",
       "kind": "implementation",
-      "status": "done"
+      "status": "pending"
     },
     {
       "id": "S4-A2",
       "label": "SDK选择已有工件与合并确认桥",
       "kind": "implementation",
-      "status": "done"
+      "status": "pending"
     },
     {
       "id": "S4-A3",
       "label": "新查询计划、共享预算与MCP协调器",
       "kind": "implementation",
-      "status": "done"
+      "status": "pending"
     },
     {
       "id": "S4-A",
       "label": "SDK模型多查询预算桥与完整用户路径",
       "kind": "implementation",
-      "status": "done"
+      "status": "pending"
     },
     {
       "id": "S4-B1",
       "label": "合并算术、权限与覆盖金标准",
       "kind": "implementation",
-      "status": "done"
+      "status": "pending"
     },
     {
       "id": "S4-B2",
       "label": "已有结果复用、合并QA与报告入口",
       "kind": "implementation",
-      "status": "done"
+      "status": "pending"
     },
     {
       "id": "S4-B",
       "label": "SDK 自主多工件合并与发布桥",
       "kind": "implementation",
-      "status": "done"
+      "status": "pending"
     },
     {
       "id": "QF-UI",
@@ -483,7 +483,7 @@
   ],
   "title": "智能问数 · 工程航图",
   "accepted_modules": 4,
-  "done_steps": 16,
+  "done_steps": 0,
   "unverified_gates": 13,
   "scope_label": "荧光仅表示已验收的本机交付范围；不代表完整 V2、企业生产或所有远期能力。"
 }

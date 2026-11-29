@@ -107,7 +107,7 @@ def test_exhausted_budget_does_not_offer_or_enable_model(tmp_path):
  with TestClient(app,base_url=BASE,client=('127.0.0.1',1)) as c:
   setup(c,app);run(c,app);enable(c,app)
   async def exhaust():
-   for _ in range(59):await app.state.model_provider.budget.reserve(request_bytes=100,max_output_tokens=128)
+   for _ in range(79):await app.state.model_provider.budget.reserve(request_bytes=100,max_output_tokens=128)
   asyncio.run(exhaust())
   assert not c.get('/api/v1/model-service/catalog').json()['models'][0]['available']
   assert enable(c,app).status_code==409

@@ -3,11 +3,13 @@ from .agent_contracts import AgentDialogueEntry
 from .sdk_public_notes import safe_public_note, MAX_PUBLIC_NOTES
 
 FACTS = {
-    'TABLES_DISCOVERED': ('已列出本次授权绑定的表；这里只包含当前单表，不代表整个数仓目录已接入。', ['list_authorized_tables']),
+    'TABLES_DISCOVERED': ('已列出本次授权范围内的表；仅包含已发布口径绑定的表，不代表整个数仓目录已接入。', ['list_authorized_tables']),
     'FIELDS_DISCOVERED': ('已检索实际授权字段；没有读取结果行，也不推断分区或关联键。', ['search_authorized_fields']),
     'TOPIC_TEMPLATE_LOADED': ('L1未匹配，已加载由批准口径派生的单表主题SQL模板。口径和字段仍受治理，执行前需另确认。', ['load_topic_sql_template']),
     'SKILL_LOADED': ('已加载受治理取数技能。我会先核对已发布指标，再在授权范围内确认需要的字段。', ['data-query Skill']),
     'PLAN_READY': ('查询计划已通过字段、指标与粒度检查；我会请你核对口径，确认前不会取数。', ['propose_metric_query']),
+    'SCOPE_BOUND': ('已在授权范围内选定一个已发布口径；后续计划与执行都按该口径核验。', ['propose_metric_query']),
+    'CONSULTATION_READY': ('本次按咨询处理：基于已发布口径定义与授权元数据答复，不执行SQL。', ['finish_consultation']),
     'AWAITING_CONFIRMATION': ('请确认本次指标、范围和单位。只有你明确确认后，才会提交查询。', ['request_confirmation']),
     'CONFIRMED': ('已收到你的执行确认，继续核验当前计划和权限。', []),
     'EXECUTING': ('正在通过受治理MCP读取完整匹配数据并执行聚合，不用预览行推算总体。', ['execute_approved_query']),

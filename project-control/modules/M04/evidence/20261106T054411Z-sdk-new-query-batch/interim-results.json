@@ -1,0 +1,29 @@
+{
+  "status": "full_running",
+  "code_fingerprint": "4418a315c51e32c5aee76aee44d78941e9cb009d5a61c5782b63dc27d481de52",
+  "initial_actual_sdk": {
+    "command": [
+      "services/api/.venv/Scripts/python.exe",
+      "-m",
+      "pytest",
+      "services/api/tests/test_sdk_batch_bridge.py",
+      "-q",
+      "--tb=short",
+      "-x"
+    ],
+    "exit_code": 0,
+    "tests": 6,
+    "duration_seconds": 35.43,
+    "scope": "actual SDKCLI/fakeMessages, trusted model handler budget snapshot+parentcore+user batch confirm+two actual MCPqueries/QA/mergepublication; cancel/revoke/missingcalendar tests"
+  },
+  "frontend": {
+    "types": "passed",
+    "tests": 1,
+    "scope": "new panel static disclosure, schemas generated from Pydantic"
+  },
+  "broader": "running/previous source before final order/loss guards, only final full stability authoritative",
+  "real_models": "not_run",
+  "default_runtime": "not_run",
+  "production": "not_run",
+  "new_fee_reservations": 0
+}

@@ -268,6 +268,7 @@ class FakeGateway(ThreadingHTTPServer):
         self.clarify_continue = False
         self.filters = []
         self.after_publish_tool = False
+        self.consult = False
 
 
 class FakeHandler(BaseHTTPRequestHandler):
@@ -316,7 +317,20 @@ class FakeHandler(BaseHTTPRequestHandler):
                     self.tool(step, "mcp__governed__request_clarification", {"question": "Which time range should I use?"})
                 return
             logic_step = step - 1 if self.server.clarify_continue else step
-            if self.server.topic_path:
+            if self.server.consult:
+                # D086 question-first consulting terminal: route, register the
+                # discovery receipt, then answer in prose. No SQL is scripted.
+                if step == 1:
+                    self.tool(step, "Skill", {"skill": "governed:data-query"})
+                elif step == 2:
+                    self.tool(step, "mcp__governed__search_semantics", {"question": QUESTION})
+                elif step == 3:
+                    self.tool(step, "mcp__governed__finish_consultation", {"route_receipt": values(body, "route_receipt"), "intent": "consulting"})
+                elif step == 4:
+                    self.text(step, "当前已发布口径：Total（数值求和）。本次为口径咨询，未执行SQL。")
+                else:
+                    raise AssertionError("consult fixture exceeded scripted finite loop")
+            elif self.server.topic_path:
                 if step == 1: self.tool(step, "Skill", {"skill": "governed:data-query"})
                 elif step == 2: self.tool(step, "mcp__governed__search_semantics", {"question": "unmapped custom request"})
                 elif step == 3: self.tool(step, "mcp__governed__list_authorized_tables", {})
@@ -445,7 +459,7 @@ def test_full_sdk_cli_loop_with_fake_gateway_and_real_synthetic_mcp(tmp_path, mo
     assert result["status"] == "SUCCEEDED", diagnostics
     assert result["capability"]["implementation"] == "claude_agent_sdk_skills_v1"
     assert result["capability"]["real_gateway_available"] is False
-    assert result["skill"]["version"] == "1.0.6"
+    assert result["skill"]["version"] == "1.0.11"
     assert result["query_receipt"]["status"] == "SUCCEEDED"
     assert result["quality_receipt"]["status"] == "PASS"
     assert result["publication"]["result"]["rows"] == [[11325]]

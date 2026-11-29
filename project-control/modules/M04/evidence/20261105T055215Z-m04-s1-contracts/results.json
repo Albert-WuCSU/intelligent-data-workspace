@@ -1,0 +1,61 @@
+{
+  "created_at": "2026-11-05T05:52:20.366643+00:00",
+  "code_fingerprint": "46bd1044130feb5332de708d52bbd38c16e1128cb6a926fae45e39769bbe3802",
+  "checks": [
+    {
+      "id": "m04-s1-focused",
+      "command": [
+        "services/api/.venv/Scripts/python.exe",
+        "-m",
+        "pytest",
+        "services/api/tests/test_agent_v2_contracts.py",
+        "-q"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "environment": "local",
+      "integration": "unit",
+      "log": "project-control/modules/M04/evidence/20261105T055215Z-m04-s1-contracts/focused.txt"
+    }
+  ],
+  "initial_failures": [
+    {
+      "command": [
+        "services/api/.venv/Scripts/python.exe",
+        "-m",
+        "pytest",
+        "services/api/tests/test_agent_v2_contracts.py",
+        "-q"
+      ],
+      "exit_code": 1,
+      "passed": 83,
+      "failed": 1,
+      "cause": "Literal[True] accepted integer 1; corrected with exact boolean field validator without weakening assertion"
+    },
+    {
+      "command": [
+        "services/api/.venv/Scripts/python.exe",
+        "-m",
+        "pytest",
+        "services/api/tests/test_agent_v2_contracts.py",
+        "-q"
+      ],
+      "exit_code": 1,
+      "failed": 84,
+      "cause": "Whole-model before validator caused strict JSON tuple validation to lose JSON mode; narrowed to boolean field validators; strict tuple/frozen boundaries preserved"
+    }
+  ],
+  "not_run": [
+    "default_latest_runtime",
+    "v2_sdk_tool_integration",
+    "temporal_resolver",
+    "complex_result_merge",
+    "real_claude",
+    "production",
+    "mvp"
+  ],
+  "no_external_calls": true,
+  "no_spend": true,
+  "no_install": true,
+  "no_git_write": true
+}

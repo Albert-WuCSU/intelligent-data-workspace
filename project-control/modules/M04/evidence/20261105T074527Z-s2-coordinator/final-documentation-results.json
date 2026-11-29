@@ -1,0 +1,32 @@
+{
+  "checks": [
+    {
+      "id": "prd-final",
+      "command": [
+        "D:\\Users\\luqianwu\\Desktop\\\u667a\u80fd\u95ee\u6570\\services\\api\\.venv\\Scripts\\python.exe",
+        "project-control/prd/validate.py",
+        "--root",
+        ".",
+        "--installed-skill",
+        "D:\\Users\\luqianwu\\.codex\\skills\\project-pdca"
+      ],
+      "exit_code": 0,
+      "status": "passed"
+    },
+    {
+      "id": "diff-final",
+      "command": [
+        "git",
+        "-c",
+        "safe.directory=D:/Users/luqianwu/Desktop/\u667a\u80fd\u95ee\u6570",
+        "-c",
+        "core.whitespace=cr-at-eol",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "status": "passed"
+    }
+  ],
+  "prior_writer_failure": "Final draft producer failed decoding subprocess output under default nonUTF8 shell. No primary progress modification. Rerun with PYTHONIOENCODING=UTF8/PYTHONUTF8=1 and bounded replacement decoding; optimistic revision retained."
+}

@@ -1,0 +1,35 @@
+{
+  "status": "passed",
+  "checks": [
+    {
+      "id": "architecture-render",
+      "status": "passed"
+    },
+    {
+      "id": "file-mode-truthful",
+      "status": "passed"
+    },
+    {
+      "id": "progress-tab",
+      "status": "passed"
+    },
+    {
+      "id": "module-select",
+      "status": "passed"
+    },
+    {
+      "id": "theme-selection",
+      "status": "passed"
+    },
+    {
+      "id": "narrow-screen",
+      "status": "passed"
+    },
+    {
+      "id": "no-script-errors",
+      "status": "passed"
+    }
+  ],
+  "scope": "isolated local diagram only; no business UI, model, warehouse or default service",
+  "errors": []
+}

@@ -1,0 +1,2 @@
+{"exit_code": 0, "scope": "isolated project diagram, no default service or model"}
+{"status":"passed","checks":7}

@@ -1,0 +1,10 @@
+{
+  "third_full": "project-control/modules/M04/evidence/20261106T061536Z/results.json",
+  "exit_code": 1,
+  "backend_passed": 1022,
+  "frontend_passed": 27,
+  "status": "stale_source_changed",
+  "reason": "All assertions passed, but single-flight budget protection added during run changed source. Does not count as final current code check. Fixed source including concurrency unit frozen and final full running.",
+  "old_merge_failure_root": "not_confirmed; expired/cancel/auth checks preserved",
+  "no_permission_or_fee_expansion": true
+}

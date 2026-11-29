@@ -1,0 +1,39 @@
+{
+  "created_at": "2026-11-05T06:08:46.969616+00:00",
+  "command": [
+    "services/api/.venv/Scripts/python.exe",
+    "-m",
+    "pytest",
+    "services/api/tests/test_sdk_s1_context.py",
+    "services/api/tests/test_agent_v2_contracts.py",
+    "-q",
+    "--tb=short"
+  ],
+  "exit_code": 0,
+  "status": "passed",
+  "passed": 101,
+  "duration_seconds": 34.47,
+  "environment": "local",
+  "integration": "real_service_synthetic_metadata_disabled_runner",
+  "code_fingerprint": "a0ae44d99bc0c92bc0b4f394a7212a0262fff6714fcf53e07b6bd98cac267891",
+  "source_stability": "not_run for focused check; only CRLF restoration after import, final full check running",
+  "failures": [
+    {
+      "exit_code": 1,
+      "passed": 84,
+      "failed": 14,
+      "cause": "New fixture called asyncio.run under active event loop. Fixed fixture setup with asyncio.to_thread; no production/assertion/budget changes."
+    }
+  ],
+  "intermediate": {
+    "exit_code": 0,
+    "passed": 98,
+    "duration_seconds": 25.93
+  },
+  "full_check": "running",
+  "real_model": "not_run",
+  "default_runtime": "not_run",
+  "ledger": "default_not_read_or_written",
+  "install": "not_run",
+  "git_write": "not_run"
+}

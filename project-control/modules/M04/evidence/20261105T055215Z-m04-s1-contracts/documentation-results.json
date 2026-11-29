@@ -1,0 +1,65 @@
+{
+  "checks": [
+    {
+      "id": "prd",
+      "command": [
+        "D:\\Users\\luqianwu\\Desktop\\\u667a\u80fd\u95ee\u6570\\services\\api\\.venv\\Scripts\\python.exe",
+        "project-control/prd/validate.py",
+        "--root",
+        ".",
+        "--installed-skill",
+        "D:\\Users\\luqianwu\\.codex\\skills\\project-pdca"
+      ],
+      "exit_code": 0,
+      "status": "passed"
+    },
+    {
+      "id": "progress-tests",
+      "command": [
+        "D:\\Users\\luqianwu\\AppData\\Local\\Programs\\Python\\Python314\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "skills/project-pdca/scripts",
+        "-p",
+        "test_*.py",
+        "-q"
+      ],
+      "exit_code": 0,
+      "status": "passed"
+    },
+    {
+      "id": "prd-tests",
+      "command": [
+        "D:\\Users\\luqianwu\\Desktop\\\u667a\u80fd\u95ee\u6570\\services\\api\\.venv\\Scripts\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "project-control/prd",
+        "-p",
+        "test_*.py",
+        "-q"
+      ],
+      "exit_code": 0,
+      "status": "passed"
+    },
+    {
+      "id": "diff-check",
+      "command": [
+        "git",
+        "-c",
+        "safe.directory=D:/Users/luqianwu/Desktop/\u667a\u80fd\u95ee\u6570",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "status": "passed"
+    }
+  ],
+  "prior_command_errors": [
+    "unittest discovery mistakenly used nonexistent skills/project-pdca/tests; corrected to scripts/test_*.py",
+    "PowerShell CRLF appends mixed with LF triggered diff-check; normalized only the two modified plan/PRD files"
+  ]
+}

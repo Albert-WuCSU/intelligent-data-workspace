@@ -47,6 +47,9 @@ class AgentService:
         if len(self.tasks)>=60:raise PublicError(409,'AGENT_CAPACITY','当前会话任务到达上限，请保存证据后新建后端会话。')
         if any(t.phase in ('PLANNING','VALIDATING','EXECUTING','CHECKING') for t in self.tasks.values()):raise PublicError(409,'AGENT_BUSY','已有任务处理，请等待。')
         # Validate all references before creating a task or model reservation.
+        if body.semantic_version_id is None:
+            # D086 question-first discovery is implemented on the governed SDK path only.
+            raise PublicError(422,'AGENT_SEMANTIC_REQUIRED','当前引擎需预选口径；自然语言直接提问请使用受控SDK问数。')
         provider=resolve_catalog_model(self.app,body.model_ref);value=self.app.state.semantics.version(auth,body.semantic_version_id)
         if value.state!='published_recheck_required':raise PublicError(409,'SEMANTIC_DISABLED','请选择启用的最新语义版本。')
         if value.contract.source_id not in body.selected_source_refs:raise PublicError(403,'AGENT_SOURCE_DENIED','语义定义的数据源不在本次选择范围。')

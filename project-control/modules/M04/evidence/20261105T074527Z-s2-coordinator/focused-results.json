@@ -1,0 +1,43 @@
+{
+  "status": "passed",
+  "exit_code": 0,
+  "command": [
+    "services/api/.venv/Scripts/python.exe",
+    "-m",
+    "pytest",
+    "services/api/tests/test_sdk_s2_coordinator.py",
+    "services/api/tests/test_semantic_resolution.py",
+    "-q",
+    "--tb=short"
+  ],
+  "passed": 62,
+  "duration_seconds": 67.53,
+  "code_fingerprint": "5e8bd811184954707c5017788c4acd909724c7a6cfcc4d4e13eac99e3dd2875d",
+  "integration": "actual local stores/MCP describe/explicit synthetic aggregate+QA; SDK runner disabled in new tests",
+  "new_tests": 27,
+  "offline_tests": 35,
+  "full_suite": "not_run until next command",
+  "real_model": "not_run",
+  "sdk_new_slot_tool_bridge": "not_run",
+  "default_runtime": "not_run",
+  "prior_failure": {
+    "exit_code": 1,
+    "failed": 22,
+    "passed": 36,
+    "command": [
+      "services/api/.venv/Scripts/python.exe",
+      "-m",
+      "pytest",
+      "services/api/tests/test_sdk_s2_coordinator.py",
+      "services/api/tests/test_semantic_resolution.py",
+      "-q",
+      "--tb=short"
+    ],
+    "cause": "Fixture attempted same-domain duplicate metric in new semantic pack. Fixed fixture using existing pack_id/version update; kept actual SEMANTIC_ALIAS_CONFLICT protection unchanged."
+  },
+  "intermediate": {
+    "exit_code": 0,
+    "passed": 23,
+    "duration_seconds": 58.73
+  }
+}

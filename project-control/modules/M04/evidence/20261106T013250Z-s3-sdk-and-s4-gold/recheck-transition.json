@@ -1,0 +1,23 @@
+{
+  "first_full": "project-control/modules/M04/evidence/20261106T013153Z/results.json",
+  "exit_code": 1,
+  "passed_backend": 957,
+  "passed_frontend": 23,
+  "status": "stale_source_changed",
+  "reason": "Self-review added local64digit addition/subtraction and high precision+hostile context gold case. First check source fingerprint became stale; no old full proof used as final.",
+  "current_full": "running frozen source",
+  "asset_gold": {
+    "command": [
+      "services/api/.venv/Scripts/python.exe",
+      "-m",
+      "pytest",
+      "services/api/tests/test_asset_merge.py",
+      "-q",
+      "--tb=short"
+    ],
+    "exit_code": 0,
+    "passed": 31,
+    "duration_seconds": 0.29
+  },
+  "no_real_calls": true
+}

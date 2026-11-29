@@ -1,0 +1,1 @@
+Initial offline portfolio check failed: broad hasText M04 selector also matched accepted M02 caption containing M04. Test corrected to exact aria-label M04 prefix. No product or acceptance state changed; no external requests made. Original error: M04 cannot glow.

@@ -1,0 +1,53 @@
+{
+  "status": "passed",
+  "checks": [
+    {
+      "id": "hero-svg",
+      "status": "passed"
+    },
+    {
+      "id": "architecture-svg",
+      "status": "passed"
+    },
+    {
+      "id": "published-snapshot-label",
+      "status": "passed"
+    },
+    {
+      "id": "fluorescence-from-acceptance",
+      "status": "passed"
+    },
+    {
+      "id": "step-states",
+      "status": "passed"
+    },
+    {
+      "id": "module-detail",
+      "status": "passed"
+    },
+    {
+      "id": "theme",
+      "status": "passed"
+    },
+    {
+      "id": "mobile-no-overflow",
+      "status": "passed"
+    },
+    {
+      "id": "offline-no-network-or-errors",
+      "status": "passed"
+    },
+    {
+      "id": "relative-readme-links",
+      "status": "passed"
+    },
+    {
+      "id": "no-fake-live-demo",
+      "status": "passed"
+    }
+  ],
+  "revision": 255,
+  "errors": [],
+  "networkRequests": [],
+  "scope": "offline authored portfolio visuals and sanitized dashboard only; product/model/deployment not_run"
+}

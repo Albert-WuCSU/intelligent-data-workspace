@@ -1,0 +1,31 @@
+# SDK新查询预算/工具/确认UI桥 self_review（2026-11-06）
+
+## 本切片实现与范围
+固定WebMCP propose_query_batch只有结构slots，2–3独立批准query+merge=最多4节点，不是任意多级DAG/跨源JOIN/通用分析。SDK工具handler从实际SdkBudget读取counter/剩余deadline+Skillhash+parentS1scope，生成严格workspace_batch_v1内部packet；模型无法给budget/owner/rows或grant。工具暂停同一SDKinvocation直到userconfirm/子queryQA/merge结束，避免concurrentmodeltool花预算。parentcore只核过受控pause才能越过活跃worker保护。元数据、AST、query和各QA仍原受治理MCP/Worker，没有放开SDKhosttools/依赖或模型供应商。
+
+Parent预算Admission：同binding/skill/scope、counter20/6/16上限、finite_monotonic_deadline不得比server原modeldeadline更晚。多query本身不创建新modelcall/D053预留，原一个8unitSDKtask共享全流程。core定时/实际tools/metadata计数在status返回，SDK更新真实剩余量；正在等待内无新message调用，结束后step预算继续原16turn，累计usage gate仍需有效回执。等待/metadata/deadline不reset，不把modelmax_budget估算当provider硬账单。
+
+整个计划必须批准UTCcalendarcutoff/TimeMeaning/currentS1owner/model/semantic/source/schema/metric/grain。slots不能覆盖reference/timezone/calendar/cutoff、任意字段/enums/SQL。单次query可解不冗余重复；ModelBatchSlots中精确mergeinputs顺序由core绑定plan/hash且UI公开。未知authority不猜，missing-calendar实际CLI不提交子query；新费用/真实来源仍user许可，不因合成authority推默认用户源可执行。
+
+用户独立wholeplancheckbox确认hash+generation后，actualMCP按serialmetadata/submitUUID/get→resultcontract/schema/unit/columns/grain/fullinput/childQA→正确period覆盖/可加/分母mergeQA→固定publicationreceipt。单query确认拒绝、model提案无执行authority。QA失败保留FAILED/mixedtransportUNKNOWN，UUID标submitted在submit之前写，receiptloss/撤权/cancel阻止第二query与重提；runnertimeout/结束取消pending/activecore，service close收回自有tasks/MCP。
+
+## 回执与数据隔离
+SDK只收到batchID/PUBLISHED/quality/receiptID与tool/meta计数，不取得row/value，parent BATCHED final需modelusage/ref/configversion/binding与自己的batchID、发布receipt一致后复读core权威batch_result。新query结果不从model重建。parentterminal后仅冻结原S1grant在已通过currentmodel/sem/source/同意再次核时读取，非成功/结束任务不得新取数；scope撤回read/get/list清旧batchrows并EXPIRED。phaseSUCCEEDED只有parentfinal验证后才给业务任务，core先成功而模型尚未完成时只CHECKING。
+
+UI QueryBatchPanel显示批准queryscopes、输入顺序/中文phase/quality/数据表/限制与子回执，wholeplan确认与singlequery明确分开。刷新task不把查询模拟成功，取消/失败/UNKNOWN有现task只读下一步，不新收费；数据不落localhistory。静态types/schema从Pydantic/OpenAPI导出，前端不手改。原业务conversation/黑白theme/history/pipeline维持，metadata/SQL证据折叠，不引入业务JSON编辑器。
+
+## 实际检查
+初6actualSDKCLI(fixedpackage)/fakeMessages/actualsyntheticMCPtests passed35.43秒：工具pauseactualcounter2/metadata0，用户wholeplan明确confirm，2真实query+各QA/merge11325、counter9以及单次8unitreserved；cancel/revoke/missingcalendar、stricttool不接受budget/modefixturedeny。较广bridge+core38tests passed118.88秒（最终order/lossprobe之前的中间版本），新增原deadline扩张/错scope拒绝、实际submit后lostresponse不重试等最终整套source冻结跑。原31coretests中loss/QAFAIL/authorization/deadline/closure保持，不用全green删除失败。
+
+8真实React/临时FastAPI/actualSDKCLI/fakeMessages/actualownedMCP browserchecks passed：模型结构proposal→server等待→每项periodscope可见、falseconfirmdisabled、无单query按钮、userconfirm→2newqueriesQA→权威mergepublication、mobile无横overflow、无productJSerror。截图前/后人工视觉复核；fixtureApi/Vite/Gateway/Chrome全部自有并停止，没操作default8000/5173。开发合成走查不是用户研究、真实Claude/modelbill/defaultversion验证。
+
+## 安全与未运行
+Skill1.0.10/MCP1.0.5仅Web父scope批准，modelcounterdeadline字段仅fixedhandler构造，不从modelschema进入；runtime IPC与file父链/16KiB/UUID/strictresponse/预算控制沿用隔离审计。原tools选择gate仍在指定选择目录流程active时强制，未声称所有legacy自动迁移。当前batch直接Skill+完整canonicalserver授权而非新增任意能力，从未实现L4拒绝/旧graph对比分支保留。真实enterprisecalendar/cutoff/enum管理员提供者/非UTCadapter/RAG/跨来源/复杂统计另后续，用户数据权限不从source存在推定。
+
+无真实model网络请求、newdata默认源/账本/hostauth/保密PDF图片/公司信息/私有定位读取，无安装/newpermissions/默认reload/deploy/Gitpush。D070/已验收模块与D053不reset；wholeM04真实latestWeb/model体验与audit/userdelivery仍not_run。有限S1-S4本机implemented不自动moduleclosed，真实验收若延期仍需明确scope/change批准，不能把required删false。最终回归/图proof通过后只标本切片checked，报告真实门禁供用户实际确认。
+
+## 多tool_use并发自审修正
+SDK可能并行发送toolblocks，现所有governedMCP handler共用backend asyncio单飞锁，budget在获得锁后才扣。batch暂停工具占锁期间别的查询/确认/列表不执行；当前batch更新counter后再释放。内置Skill hook在锁占用时拒绝加载，原权限门禁不撤销。新增两工具并发单元证明暂停期间预算stable、release后toolcounter按9更新。该代码补丁发生于第三次完整检查中，source-stability将失效，必须重跑当前代码；不拿旧passed counts替代新锁证据。
+
+## 最终源稳定CHECK
+完整`services/api/.venv/Scripts/python.exe scripts/check.py --module M04`exit0：1023backend（9new batchbridge tests含单飞并发预算）/27frontend/types/build/pip/source-stability通过，802.11秒。fingerprint `ca17f462058028b545c86ae6d018931035b6c2c0fd39793aec465b80959d953a`，证据`project-control/modules/M04/evidence/20261106T062902Z/results.json`。首1020/2fail（optionalimport、oldExcel）/次1021/1oldmergefail与第三1022sourcechanged全部保留，lazyimports已实修，oldExcel/merge单项与全回归恢复通过但间歇根因未证实，不能称长期稳定性已认证。8实际React/SDK/MCP UIchecks passed且新锁后再次验证。S1-S4有限本机单源canonicalUTC/≤4independent-query+merge软件切片checked；M04 audit/userdelivery/realmodel/defaultlatest/enterpriseauthorities/RAG/nonUTC/productionMVP not_run，不自动模块关闭。

@@ -1,0 +1,2 @@
+{"exit_code": 0, "scope": "independent public-safe diagram only; no real model or default service"}
+{"status":"passed","checks":7}

@@ -1,0 +1,81 @@
+{
+  "status": "passed",
+  "checks": [
+    {
+      "id": "safe-explicit-demo-entry",
+      "status": "passed"
+    },
+    {
+      "id": "question-first-clarification",
+      "status": "passed"
+    },
+    {
+      "id": "agent-source-and-user-plan-confirmation",
+      "status": "passed"
+    },
+    {
+      "id": "computed-synthetic-total",
+      "status": "passed"
+    },
+    {
+      "id": "full-6000-id-attachment",
+      "status": "passed"
+    },
+    {
+      "id": "consultation-no-query-result",
+      "status": "passed"
+    },
+    {
+      "id": "analysis-not-fabricated",
+      "status": "passed"
+    },
+    {
+      "id": "denied-stop-without-output",
+      "status": "passed"
+    },
+    {
+      "id": "budget-stop-without-output",
+      "status": "passed"
+    },
+    {
+      "id": "cancel-does-not-execute",
+      "status": "passed"
+    },
+    {
+      "id": "unrecognised-text-is-inert",
+      "status": "passed"
+    },
+    {
+      "id": "attachment-remove",
+      "status": "passed"
+    },
+    {
+      "id": "dark-theme",
+      "status": "passed"
+    },
+    {
+      "id": "mobile-home-overflow",
+      "status": "passed"
+    },
+    {
+      "id": "mobile-result-overflow",
+      "status": "passed"
+    },
+    {
+      "id": "accessible-boundary-dialog",
+      "status": "passed"
+    },
+    {
+      "id": "progress-link-and-theme",
+      "status": "passed"
+    },
+    {
+      "id": "no-network-no-script-errors",
+      "status": "passed"
+    }
+  ],
+  "network": [],
+  "errors": [],
+  "fullSyntheticSales": 53970,
+  "scope": "independent offline guided demo only; real product/model/warehouse not_run"
+}

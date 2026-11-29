@@ -37,14 +37,20 @@ from .sdk_agent_backend import (
 FIXTURE_TOKEN = "fixture-only-not-a-credential"
 from .sdk_public_notes import PublicIntentMessageBuffer
 
-SKILL_VERSION = "1.0.6"
-APPROVED_SDK_BASE_URL = "http://ada-cli-golang.ctripcorp.com/coding-plan"
+SKILL_VERSION = "1.0.11"
+# One explicit company AI Plan gateway plus the user-approved DeepSeek official
+# Anthropic-compatible endpoint (D-M04-NEXT-094). No arbitrary public base URL.
+APPROVED_SDK_BASE_URLS = (
+    "http://ada-cli-golang.ctripcorp.com/coding-plan",
+    "https://api.deepseek.com/anthropic",
+)
+APPROVED_SDK_BASE_URL = APPROVED_SDK_BASE_URLS[0]
 REJECTED_MODEL_ALIAS = "deepseek-v4-1-flash-261017"
 
 
 @dataclass
 class SdkRunnerConfig:
-    database: Path
+    database: Path | None
     question: str
     base_url: str
     runtime_root: Path
@@ -61,6 +67,10 @@ class SdkRunnerConfig:
     source_version: int = 0
     semantic_fingerprint: str = ""
     warehouse_schema_hash: str = ""
+    # D086 question-first discovery scope: frozen authorized published-semantic
+    # entries; empty when the task is preselected (single-semantic fields above).
+    scope: list = field(default_factory=list)
+    question_first: bool = False
     table: str = "t0"
     metrics: list[dict] = field(default_factory=list)
     grain: list[str] = field(default_factory=lambda: ["id"])
@@ -69,6 +79,11 @@ class SdkRunnerConfig:
     idempotency_key: str = ""
     confirmation_timeout_seconds: int = 600
     test_gateway: bool = False
+    structured_slot_bridge: bool = False
+    capability_scope_hash: str = ""
+    asset_bridge: bool = False
+    batch_bridge: bool = False
+    model_deadline: float = 0.0
 
     @classmethod
     def from_dict(cls, value):
@@ -78,7 +93,8 @@ class SdkRunnerConfig:
             "model_config_version", "semantic_version_id", "semantic_state_revision",
             "source_id", "source_version", "semantic_fingerprint", "warehouse_schema_hash",
             "table", "metrics", "grain", "time_meaning", "binding_hash", "idempotency_key",
-            "confirmation_timeout_seconds", "test_gateway",
+            "confirmation_timeout_seconds", "test_gateway", "structured_slot_bridge", "capability_scope_hash", "asset_bridge", "batch_bridge", "model_deadline",
+            "scope", "question_first",
         }
         unknown = set(value) - allowed
         if unknown:
@@ -92,7 +108,7 @@ class SdkRunnerConfig:
             budget.max_metadata_calls = 6
             budget.max_total_tokens = 200_000
         return cls(
-            database=Path(value["database"]),
+            database=Path(value["database"]) if value.get("database") else None,
             question=value["question"],
             base_url=value["base_url"],
             runtime_root=Path(value["runtime_root"]),
@@ -109,6 +125,8 @@ class SdkRunnerConfig:
             source_version=value.get("source_version", 0),
             semantic_fingerprint=value.get("semantic_fingerprint", ""),
             warehouse_schema_hash=value.get("warehouse_schema_hash", ""),
+            scope=list(value.get("scope") or []),
+            question_first=bool(value.get("question_first", False)),
             table=value.get("table", "t0"),
             metrics=value.get("metrics", []),
             grain=value.get("grain", ["id"]),
@@ -117,9 +135,22 @@ class SdkRunnerConfig:
             idempotency_key=value.get("idempotency_key", ""),
             confirmation_timeout_seconds=value.get("confirmation_timeout_seconds", 600),
             test_gateway=value.get("test_gateway", False),
+            structured_slot_bridge=value.get("structured_slot_bridge", False),
+            capability_scope_hash=value.get("capability_scope_hash", ""),
+            asset_bridge=value.get("asset_bridge", False),
+            batch_bridge=value.get("batch_bridge", False),
+            model_deadline=value.get("model_deadline", 0.0),
         )
 
     def validate(self):
+        if type(self.batch_bridge) is not bool or (self.batch_bridge and (self.mode!='web_catalog' or not self.capability_scope_hash)):
+            raise PublicError(403,'SDK_BATCH_MODE_DENIED','多查询预算桥只允许已绑定Web范围。')
+        if type(self.asset_bridge) is not bool or (self.asset_bridge and self.mode!="web_catalog"):
+            raise PublicError(403,"SDK_ASSET_MODE_DENIED","工件桥只支持批准Web任务。")
+        if self.capability_scope_hash and (self.mode!="web_catalog" or not re.fullmatch(r"[a-f0-9]{64}",self.capability_scope_hash)):
+            raise PublicError(403,"SDK_CAPABILITY_SCOPE_DENIED","能力目录仅绑定受治理Web scope。")
+        if type(self.structured_slot_bridge) is not bool or (self.structured_slot_bridge and self.mode!='web_catalog'):
+            raise PublicError(403,'SDK_SLOT_MODE_DENIED','结构槽位桥仅允许受治理Web任务。')
         if os.environ.get("SDK_RUNNER_MINIMAL") != "1" or os.environ.get("SDK_RUNNER_JOB") != "1":
             raise PublicError(503, "SDK_ISOLATION_REQUIRED", "runner必须由最小环境及专属Windows Job启动。")
         try:
@@ -128,7 +159,11 @@ class SdkRunnerConfig:
             raise PublicError(422, "SDK_TASK_INVALID", "任务编号无效。") from None
         if not self.question.strip() or len(self.question) > 1600:
             raise PublicError(422, "SDK_QUESTION_INVALID", "问题为空或超过本轮上限。")
-        if not self.database.is_file():
+        if self.database is not None and not self.database.is_file():
+            raise PublicError(422, "SDK_FIXTURE_NOT_FOUND", "合成fixture数据库不存在。")
+        # D086: only a question-first web task may run without one shared
+        # database; its per-entry databases are validated with the scope.
+        if self.database is None and not (self.mode == "web_catalog" and (self.scope or self.question_first)):
             raise PublicError(422, "SDK_FIXTURE_NOT_FOUND", "合成fixture数据库不存在。")
         target = urlsplit(self.base_url)
         if self.mode == "fixture":
@@ -181,8 +216,8 @@ class SdkRunnerConfig:
         if loopback:
             if os.environ.get("SDK_WEB_TEST") != "1" or not self.test_gateway:
                 raise PublicError(403, "SDK_GATEWAY_NOT_APPROVED", "Web模式loopback只允许隔离测试。")
-        elif self.base_url != APPROVED_SDK_BASE_URL:
-            raise PublicError(403, "SDK_GATEWAY_NOT_APPROVED", "Web模式只批准既有AIPlan coding-plan端点或隔离测试loopback。")
+        elif self.base_url not in APPROVED_SDK_BASE_URLS:
+            raise PublicError(403, "SDK_GATEWAY_NOT_APPROVED", "Web模式只批准既有AI Plan端点、DeepSeek官方Anthropic端点或隔离测试loopback。")
         if not re.fullmatch(r"[A-Za-z0-9_.:\[\]-]{1,120}", self.model):
             raise PublicError(422, "SDK_MODEL_INVALID", "模型名格式无效。")
         if self.model == REJECTED_MODEL_ALIAS:
@@ -191,6 +226,54 @@ class SdkRunnerConfig:
             raise PublicError(422, "SDK_MODEL_REF_INVALID", "缺少服务端catalog模型引用。")
         if not re.fullmatch(r"[A-Za-z0-9_-]{1,64}", self.model_config_version):
             raise PublicError(422, "SDK_MODEL_CONFIG_INVALID", "模型配置版本无效。")
+        if self.question_first or self.scope:
+            # D086 question-first discovery scope: a frozen, bounded catalog of
+            # authorized published-semantic entries replaces the single binding.
+            # An empty catalog is legal (honest no-metrics consulting) when the
+            # task is explicitly question-first.
+            if not self.question_first:
+                raise PublicError(422, "SDK_SCOPE_MODE_DENIED", "发现范围只允许首问任务。")
+            if self.scope and not 1 <= len(self.scope) <= 8:
+                raise PublicError(422, "SDK_SCOPE_INVALID", "授权范围条目数量无效。")
+            required = ("semantic_version_id", "source_id", "database", "table", "metrics",
+                        "grain", "warehouse_schema_hash", "semantic_state_revision",
+                        "source_version", "semantic_fingerprint")
+            for item in self.scope:
+                if not isinstance(item, dict) or set(item) - {*required, "semantic_name", "semantic_version", "time_meaning"}:
+                    raise PublicError(422, "SDK_SCOPE_INVALID", "授权范围条目字段无效。")
+                if not all(item.get(key) not in (None, "") for key in
+                           ("semantic_version_id", "source_id", "database", "table",
+                            "warehouse_schema_hash", "semantic_fingerprint")):
+                    raise PublicError(422, "SDK_SCOPE_INVALID", "授权范围条目字段无效。")
+                try:
+                    uuid.UUID(item["semantic_version_id"])
+                    uuid.UUID(item["source_id"])
+                except (ValueError, TypeError, AttributeError):
+                    raise PublicError(422, "SDK_SCOPE_INVALID", "授权范围语义或来源引用无效。") from None
+                if not re.fullmatch(r"[a-f0-9]{64}", str(item["warehouse_schema_hash"])) or not re.fullmatch(r"[a-f0-9]{64}", str(item["semantic_fingerprint"])):
+                    raise PublicError(422, "SDK_SCOPE_INVALID", "授权范围指纹无效。")
+                if type(item.get("semantic_state_revision")) is not int or item["semantic_state_revision"] < 0 \
+                        or type(item.get("source_version")) is not int or item["source_version"] < 1:
+                    raise PublicError(422, "SDK_SCOPE_INVALID", "授权范围版本无效。")
+                if not item["table"] or len(str(item["table"])) > 100:
+                    raise PublicError(422, "SDK_SCOPE_INVALID", "授权范围表引用无效。")
+                if not 1 <= len(item.get("metrics") or []) <= 12:
+                    raise PublicError(422, "SDK_SCOPE_INVALID", "授权范围指标数量无效。")
+                for metric in item.get("metrics") or []:
+                    try:
+                        SemanticMetric.model_validate(metric)
+                    except (ValueError, TypeError):
+                        raise PublicError(422, "SDK_SCOPE_INVALID", "授权范围指标合同无效。") from None
+                if not 1 <= len(item.get("grain") or []) <= 4 or not all(isinstance(g, str) and g for g in item.get("grain") or []):
+                    raise PublicError(422, "SDK_SCOPE_INVALID", "授权范围粒度无效。")
+                if item.get("time_meaning") is not None and not isinstance(item["time_meaning"], dict):
+                    raise PublicError(422, "SDK_SCOPE_INVALID", "授权范围时间口径无效。")
+                if not Path(item["database"]).is_file():
+                    raise PublicError(422, "SDK_SCOPE_INVALID", "授权范围数据库不存在。")
+            token = os.environ.get("SDK_WEB_AUTH_TOKEN", "")
+            if not isinstance(token, str) or not 8 <= len(token) <= 4096 or any(ord(ch) < 33 or ord(ch) > 126 for ch in token):
+                raise PublicError(503, "SDK_WEB_KEY_REQUIRED", "Web模型调用需要服务端解析的产品专用Key。")
+            return
         try:
             uuid.UUID(self.semantic_version_id)
             uuid.UUID(self.source_id)
@@ -311,6 +394,58 @@ def _build_backend(config: SdkRunnerConfig, skill_sha256: str):
         state_path = config.runtime_root.resolve() / config.task_id / "state.json"
         confirmation_path = config.runtime_root.resolve() / config.task_id / "confirmation.json"
         metrics = [SemanticMetric.model_validate(item) for item in config.metrics]
+        if config.question_first:
+            # D086 question-first: unbound catalog of authorized entries.
+            catalog = []
+            for item in config.scope:
+                catalog.append({
+                    "semantic_version_id": item["semantic_version_id"],
+                    "semantic_state_revision": item["semantic_state_revision"],
+                    "semantic_fingerprint": item["semantic_fingerprint"],
+                    "semantic_name": item.get("semantic_name") or "",
+                    "semantic_version": item.get("semantic_version") or 0,
+                    "source_id": item["source_id"],
+                    "source_version": item["source_version"],
+                    "warehouse_schema_hash": item["warehouse_schema_hash"],
+                    "database": Path(item["database"]),
+                    "table": item["table"],
+                    "metrics": [SemanticMetric.model_validate(m) for m in item["metrics"]],
+                    "grain": list(item["grain"]),
+                    "time_meaning": item.get("time_meaning"),
+                })
+            return WebGovernedBackend(
+                catalog[0]["database"] if catalog else None,
+                table=catalog[0]["table"] if catalog else "",
+                metrics=catalog[0]["metrics"] if catalog else [],
+                grain=catalog[0]["grain"] if catalog else [],
+                time_meaning=catalog[0].get("time_meaning") if catalog else None,
+                warehouse_schema_hash=catalog[0]["warehouse_schema_hash"] if catalog else "",
+                skill_sha256=skill_sha256,
+                budget=config.budget,
+                confirmation_path=confirmation_path,
+                binding_hash=config.binding_hash,
+                idempotency_key=config.idempotency_key,
+                confirmation_timeout_seconds=config.confirmation_timeout_seconds,
+                state_writer=_state_writer(state_path),
+                structured_slot_bridge=config.structured_slot_bridge,
+                catalog=catalog,
+                preselected=False,
+            )
+        catalog = [{
+            "semantic_version_id": config.semantic_version_id,
+            "semantic_state_revision": config.semantic_state_revision,
+            "semantic_fingerprint": config.semantic_fingerprint,
+            "semantic_name": "",
+            "semantic_version": 0,
+            "source_id": config.source_id,
+            "source_version": config.source_version,
+            "warehouse_schema_hash": config.warehouse_schema_hash,
+            "database": config.database,
+            "table": config.table,
+            "metrics": metrics,
+            "grain": list(config.grain),
+            "time_meaning": config.time_meaning,
+        }]
         return WebGovernedBackend(
             config.database,
             table=config.table,
@@ -325,6 +460,9 @@ def _build_backend(config: SdkRunnerConfig, skill_sha256: str):
             idempotency_key=config.idempotency_key,
             confirmation_timeout_seconds=config.confirmation_timeout_seconds,
             state_writer=_state_writer(state_path),
+            structured_slot_bridge=config.structured_slot_bridge,
+            catalog=catalog,
+            preselected=True,
         )
     metric = SemanticMetric(
         id="total",
@@ -365,6 +503,13 @@ async def run_sdk_fixture(config: SdkRunnerConfig) -> dict:
     else:
         auth_token = os.environ["SDK_WEB_AUTH_TOKEN"]
     backend = _build_backend(config, installation.sha256)
+    backend.asset_bridge=config.asset_bridge
+    backend.batch_bridge=config.batch_bridge
+    backend.model_deadline=config.model_deadline
+    if config.capability_scope_hash:
+        from .sdk_capability_gate import SdkCapabilityGate
+        backend.capability_gate=SdkCapabilityGate(backend,config.capability_scope_hash,
+            installation.plugin/'skills'/'data-query'/'SKILL.md',SKILL_VERSION)
     text_parts = []
     public_buffer = PublicIntentMessageBuffer(auth_token, config.budget.max_model_steps)
     text_message_id = None
@@ -396,6 +541,8 @@ async def run_sdk_fixture(config: SdkRunnerConfig) -> dict:
         # MCP calls are counted exactly once in their backend handlers; hook delivery may repeat.
         if input_data["tool_name"].startswith("mcp__"):
             return {}
+        if backend.tool_lock.locked():
+            raise PublicError(403,'SDK_GOVERNED_TOOL_PAUSED','治理工具等待或执行期间不能并行加载另一宿主技能。')
         config.budget.tool(input_data["tool_name"], tool_use_id)
         return {}
 
@@ -435,7 +582,14 @@ async def run_sdk_fixture(config: SdkRunnerConfig) -> dict:
         "mcp__governed__request_clarification",
         "mcp__governed__request_confirmation",
         "mcp__governed__get_receipt",
+        "mcp__governed__finish_consultation",
     ]
+    if config.structured_slot_bridge:
+        safe_tools.append("mcp__governed__propose_structured_query")
+    if config.capability_scope_hash:
+        safe_tools.extend('mcp__governed__'+n for n in ('list_capabilities','select_capability','list_skill_descriptions','load_approved_skill'))
+    if config.asset_bridge:safe_tools.extend(['mcp__governed__list_existing_artifacts','mcp__governed__propose_existing_merge'])
+    if config.batch_bridge:safe_tools.append('mcp__governed__propose_query_batch')
     options = ClaudeAgentOptions(
         model=config.model,
         cwd=str(installation.cwd),
@@ -454,7 +608,7 @@ async def run_sdk_fixture(config: SdkRunnerConfig) -> dict:
         agents={},
         include_partial_messages=True,
         env=env,
-        system_prompt="You are a governed conversational data query assistant. Use the loaded product skill and only governed tools. Give concise user-facing explanations of confirmed scope, actual findings, limitations and required clarification; never disclose private thinking or claim uncalled tools succeeded. Never invent business values, execution, quality results or downloads. After execution or publish_result reports PUBLISHED, stop calling tools and write a readable report in the user's language with headings/bullets for scope, source, quality, limitations and actionable next steps. Exact numbers come from the backend-rendered result table; do not reconstruct them. Do not make a result card the only answer. Do not call get_receipt again.",
+        system_prompt="You are a governed conversational data query assistant. Start from the question itself: no metric or source is preselected unless tools say one is bound. First classify the request: (a) a data query needing numbers, (b) consulting such as listing or explaining published metrics and their definitions without fetching data, or (c) analysis/attribution, which is not implemented. For (b) use search_semantics and read_authorized_metadata as needed, then finish_consultation and give the final readable answer in the user's language; no SQL, execution or publication happens. For (c) state the capability gap plainly, optionally summarize what published metrics exist via finish_consultation, and never invent causal or analytical conclusions. For (a) search the authorized published metrics, propose one matching metric so the task binds its semantic and source, and follow confirmation, execution and publication as governed. Use the loaded product skill and only governed tools. Give concise user-facing explanations of confirmed scope, actual findings, limitations and required clarification; never disclose private thinking or claim uncalled tools succeeded. Never invent business values, execution, quality results or downloads. After execution or publish_result reports PUBLISHED, stop calling tools and write a readable report in the user's language with headings/bullets for scope, source, quality, limitations and actionable next steps. Exact numbers come from the backend-rendered result table; do not reconstruct them. Do not make a result card the only answer. Do not call get_receipt again.",
     )
     total_timeout = config.budget.wall_clock_seconds
     if config.mode == "web_catalog":
@@ -546,6 +700,27 @@ async def run_sdk_fixture(config: SdkRunnerConfig) -> dict:
         raise PublicError(502, code, message)
 
     real_gateway_called = config.mode == "real_gateway_experiment" or (config.mode == "web_catalog" and not config.test_gateway)
+    if backend.batch_publication is not None:
+        if not valid_result_usage(result_usage):fail('SDK_USAGE_INVALID','缺少有效模型用量回执。')
+        return {'status':'BATCHED',**backend.batch_publication,'binding_hash':config.binding_hash,
+                'model_ref':config.model_ref,'model_config_version':config.model_config_version,
+                'model_text':''.join(text_parts),'usage':result_usage,'backend_events':backend.events,
+                'budget':budget_state(),'result_rows_returned_to_model':False,'production_sql_executed':False}
+    if backend.merge_publication is not None:
+        if not valid_result_usage(result_usage):fail('SDK_USAGE_INVALID','缺少有效模型用量回执。')
+        return {'status':'MERGED',**backend.merge_publication,'binding_hash':config.binding_hash,
+                'model_ref':config.model_ref,'model_config_version':config.model_config_version,
+                'model_text':''.join(text_parts),'usage':result_usage,'backend_events':backend.events,
+                'result_rows_returned_to_model':False,'production_sql_executed':False}
+    if backend.consultation is not None:
+        # D086 consulting terminal: a valid usage receipt is still required, but
+        # there is no QueryReceipt/publication by design; SQL never ran.
+        if not valid_result_usage(result_usage):fail('SDK_USAGE_INVALID','缺少有效模型用量回执。')
+        return {'status':'CONSULTED','consultation':backend.consultation,'binding_hash':config.binding_hash,
+                'model_ref':config.model_ref,'model_config_version':config.model_config_version,
+                'model_text':''.join(text_parts),'usage':result_usage,'backend_events':backend.events,
+                'budget':budget_state(),'result_rows_returned_to_model':False,'production_sql_executed':False,
+                'real_gateway_called':real_gateway_called}
     if backend.clarification_error:
         fail(backend.clarification_error, "澄清等待超时或次数已达上限，未执行查询；请整理口径后新建问题。")
     if backend.clarification is not None:

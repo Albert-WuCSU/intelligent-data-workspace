@@ -23,21 +23,34 @@ def reserve(b):return asyncio.run(b.reserve(request_bytes=500,max_output_tokens=
 def test_budget_empty_decimal_exact_cap_and_cross_restart(tmp_path):
     budget=EstimatedBudget(tmp_path/'ledger')
     assert budget.summary().estimated_reserved_usd=='0.00'
-    for _ in range(60):reserve(budget)
+    for _ in range(80):reserve(budget)
     summary=EstimatedBudget(tmp_path/'ledger').summary()
-    assert summary.estimated_reserved_usd=='15.00' and summary.estimated_remaining_usd=='0.00'
-    assert not summary.hard_cost_guarantee and summary.reserved_requests==60
+    assert summary.estimated_reserved_usd=='20.00' and summary.estimated_remaining_usd=='0.00'
+    assert not summary.hard_cost_guarantee and summary.reserved_requests==80
     with pytest.raises(PublicError) as caught:reserve(EstimatedBudget(tmp_path/'ledger'))
     assert caught.value.code=='MODEL_ESTIMATED_BUDGET_EXHAUSTED'
 
+def test_legacy_60_unit_campaign_migrates_to_80_without_reset(tmp_path):
+    root=tmp_path/'ledger';budget=EstimatedBudget(root)
+    for _ in range(60):reserve(budget)
+    with sqlite3.connect(root/'estimated-budget.sqlite3') as db:
+        db.execute('UPDATE campaign SET version=1,max_requests=60')
+    again=EstimatedBudget(root);summary=again.summary()
+    assert summary.reserved_requests==60 and summary.max_requests==80
+    assert summary.estimated_reserved_usd=='15.00' and summary.estimated_remaining_usd=='5.00'
+    with sqlite3.connect(root/'estimated-budget.sqlite3') as db:
+        assert db.execute('SELECT * FROM campaign').fetchall()==[(1,2,25,80)]
+    reserve(again)
+    assert again.summary().reserved_requests==61
+
 def test_concurrent_process_like_stores_cannot_overspend_reservations(tmp_path):
     root=tmp_path/'ledger';budget=EstimatedBudget(root);budget.summary()
-    for _ in range(57):reserve(budget)
+    for _ in range(77):reserve(budget)
     def attempt(_):
         try:reserve(EstimatedBudget(root));return 'ok'
         except PublicError:return 'denied'
     with ThreadPoolExecutor(max_workers=8) as pool:values=list(pool.map(attempt,range(8)))
-    assert values.count('ok')==3 and budget.summary().reserved_requests==60
+    assert values.count('ok')==3 and budget.summary().reserved_requests==80
 
 @pytest.mark.parametrize('value',[-1,0,16385,True])
 def test_invalid_request_size_denies_before_reservation(tmp_path,value):
@@ -132,8 +145,10 @@ def test_busy_cancellation_keeps_reservation_and_same_request_unknown(tmp_path):
 
 def test_budget_admission_failure_does_not_set_verified(tmp_path):
     app,b=setup_app(tmp_path,lambda req:pytest.fail('budgetexhausted'))
-    for _ in range(60):reserve(b)
+    for _ in range(80):reserve(b)
     with TestClient(app,base_url='http://127.0.0.1:8000',client=('127.0.0.1',10)) as c:
-        assert not c.get('/api/v1/model-service/status').json()['test_available']
+        status=c.get('/api/v1/model-service/status').json()
+        assert not status['test_available']
+        assert '用尽' in status['next_action'] and '扩展' in status['next_action']
         r=c.post('/api/v1/model-service/test',json=body(app),headers=H).json()
         assert r['error_code']=='MODEL_ESTIMATED_BUDGET_EXHAUSTED' and not app.state.model_provider._verified

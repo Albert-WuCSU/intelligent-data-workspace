@@ -1,0 +1,2 @@
+{"command": ["C:\\Program Files\\nodejs\\node.EXE", "scripts/check_project_dashboard.mjs", "D:\\Users\\luqianwu\\Desktop\\智能问数", "D:\\Users\\luqianwu\\Desktop\\智能问数\\project-control\\modules\\M04\\evidence\\20261105T074527Z-s2-coordinator\\browser"], "exit_code": 0}
+{"status":"passed","checks":7}

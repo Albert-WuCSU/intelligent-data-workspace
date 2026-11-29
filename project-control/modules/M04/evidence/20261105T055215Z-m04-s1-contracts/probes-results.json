@@ -1,0 +1,54 @@
+{
+  "checks": [
+    {
+      "id": "request_id",
+      "status": "passed"
+    },
+    {
+      "id": "request_hash",
+      "status": "passed"
+    },
+    {
+      "id": "execution-enabled-True",
+      "status": "passed"
+    },
+    {
+      "id": "execution-enabled-0",
+      "status": "passed"
+    },
+    {
+      "id": "execution-enabled-1",
+      "status": "passed"
+    },
+    {
+      "id": "execution-enabled-'false'",
+      "status": "passed"
+    },
+    {
+      "id": "context-budget-over-plan",
+      "status": "passed"
+    },
+    {
+      "id": "duplicate-context-fields",
+      "status": "passed"
+    },
+    {
+      "id": "unknown-source-context",
+      "status": "passed"
+    },
+    {
+      "id": "task-count-over-budget",
+      "status": "passed"
+    },
+    {
+      "id": "model-version-number-not-string",
+      "status": "passed"
+    },
+    {
+      "id": "inline-reference-content",
+      "status": "passed"
+    }
+  ],
+  "model_calls": 0,
+  "ledger_mutations": 0
+}

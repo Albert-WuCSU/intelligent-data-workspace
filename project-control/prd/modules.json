@@ -203,7 +203,7 @@
     {
       "id": "M04",
       "title": "M04-B Claude Agent SDK＋Skills的受治理问数",
-      "state": "M04-C02-SDK DO/not_verified；A2.2有界公开模型意图当前本机CHECK通过，真实模型/默认最新运行/生产未验收",
+      "state": "M04-C02-SDK DO/not_verified；旧S1-S4有限本机CHECK保留，D086默认首问UX修订待实现，用户报告真实失败未复核",
       "phase": "MVP：M02→M04-A→M03之后",
       "deps": [
         "M02",
@@ -266,7 +266,7 @@
         "M04-B-AC06/R-U32：模型意图经批准目录与时间规则落地，路由/恢复不越权限或重复未知执行，任务依赖及结果合并有界可审计；上下文偏好不能覆盖业务口径，来源/质量/方法证据独立。新设计需合成合同/集成/用户验收，不以文档当能力。"
       ],
       "risk": "SDK网关/模型协议和费用、内置CLI/许可、父环境与settings/hook隔离、工具自动批准、会话恢复和结果外发待核。",
-      "evidence": "当前A2.2 669后端/23前端/45浏览器/types/build/pip/源稳定通过（20261105T024331Z）。SDK假网关/真实合成MCP、UI-only截图各自标注；A3-M1仍为单表canonical模板/metadata，非完整L2/L3/RAG，默认/真实/生产not_run。"
+      "evidence": "旧源稳定1023/27与8合成UI证据保留；不覆盖R-U33/34/35或真实用户验收，新需求implementation/真实RAG/统一临时表/生产not_run。"
     },
     {
       "id": "M05",

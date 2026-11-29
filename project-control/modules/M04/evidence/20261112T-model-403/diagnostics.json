@@ -1,0 +1,34 @@
+{
+  "request_id": "d36988d0-dfee-4972-ae7d-1516fcd751f4",
+  "observed_at": "2026-11-12T08:01:08.692991+00:00",
+  "diagnostics": {
+    "request_id": "d36988d0-dfee-4972-ae7d-1516fcd751f4",
+    "status": "failed_or_unknown",
+    "error_code": "MODEL_ACCESS_DENIED",
+    "upstream_status": 403,
+    "diagnostics": null,
+    "sql_executed": false
+  },
+  "safe_status": {
+    "state": "ready_for_test",
+    "protocol": "anthropic_messages",
+    "authentication": "bearer",
+    "endpoint": "http://ada-cli-golang.ctripcorp.com/coding-plan/v1/messages",
+    "model_id": "deepseek-v4.1-flash",
+    "test_available": true,
+    "generation_verified": false,
+    "budget": {
+      "mode": "estimated_soft_budget",
+      "estimated_reserved_usd": "15.75",
+      "estimated_remaining_usd": "4.25",
+      "target_usd": "20",
+      "planning_ceiling_usd": "20",
+      "per_request_estimate_usd": "0.25",
+      "reserved_requests": 63,
+      "max_requests": 80,
+      "hard_cost_guarantee": false
+    },
+    "next_action": "可点击最小模型测试；每次估算预留0.25美元，费用不是硬保证，不执行SQL。"
+  },
+  "note": "User-initiated UI model test; upstream 403 with no diagnostics body and no SQL. Reservation retained. No key or remote body stored."
+}

@@ -14,9 +14,14 @@ from .retention_native import PinnedObject, pin_directories
 from .upload_preflight import checked_runtime_path
 
 UNIT = Decimal('0.25')
-TARGET = Decimal('15')
+TARGET = Decimal('20')
 CEILING = Decimal('20')
-MAX_REQUESTS = 60
+MAX_REQUESTS = 80
+# 2026-11-10 user-approved extension (D-M04-BUDGET-EXTEND-091): 15 USD/60 units -> 20 USD/80 units.
+# Existing reservations are preserved; this is a cap extension, not a reset.
+CAMPAIGN_VERSION = 2
+LEGACY_CAMPAIGN = (1, 1, 25, 60)
+CURRENT_CAMPAIGN = (1, CAMPAIGN_VERSION, 25, MAX_REQUESTS)
 # One SDK task reserves the approved 2 USD estimate as eight 0.25 USD units.
 # The ledger is an estimate campaign, not a provider bill; units are never refunded.
 SDK_TASK_RESERVE_UNITS = 8
@@ -26,11 +31,11 @@ class EstimatedBudgetSummary(BaseModel):
     mode: str = 'estimated_soft_budget'
     estimated_reserved_usd: str
     estimated_remaining_usd: str
-    target_usd: str = '15'
+    target_usd: str = '20'
     planning_ceiling_usd: str = '20'
     per_request_estimate_usd: str = '0.25'
     reserved_requests: int
-    max_requests: int = 60
+    max_requests: int = 80
     hard_cost_guarantee: bool = False
 
 class EstimatedBudget:
@@ -64,13 +69,20 @@ class EstimatedBudget:
                     if created:
                         if tables:raise ValueError('unexpected new file')
                         db.execute('CREATE TABLE campaign (id INTEGER PRIMARY KEY, version INTEGER NOT NULL, unit_cents INTEGER NOT NULL, max_requests INTEGER NOT NULL)')
-                        db.execute('INSERT INTO campaign VALUES (1,1,25,60)')
+                        db.execute('INSERT INTO campaign VALUES (?,?,?,?)',CURRENT_CAMPAIGN)
                         db.execute('CREATE TABLE reservations (id TEXT PRIMARY KEY, created_at TEXT NOT NULL, outcome TEXT NOT NULL, input_tokens INTEGER, output_tokens INTEGER)')
                     elif tables != {'campaign','reservations'}:
                         raise ValueError('unknown or interrupted ledger')
-                    if db.execute('SELECT * FROM campaign').fetchall()!=[(1,1,25,60)]:raise ValueError('campaign changed')
-                    rows=db.execute('SELECT id,created_at,outcome,input_tokens,output_tokens FROM reservations LIMIT 61').fetchall()
-                    if len(rows)>60 or any(r[2] not in ('reserved_unknown','completed','failed_or_unknown') for r in rows):raise ValueError('ledger inconsistent')
+                    campaign=db.execute('SELECT * FROM campaign').fetchall()
+                    if campaign==[LEGACY_CAMPAIGN]:
+                        rows=db.execute('SELECT id,created_at,outcome,input_tokens,output_tokens FROM reservations LIMIT ?',(LEGACY_CAMPAIGN[3]+1,)).fetchall()
+                        if len(rows)>LEGACY_CAMPAIGN[3] or any(r[2] not in ('reserved_unknown','completed','failed_or_unknown') for r in rows):raise ValueError('ledger inconsistent')
+                        db.execute('UPDATE campaign SET version=?,max_requests=? WHERE id=1',(CAMPAIGN_VERSION,MAX_REQUESTS))
+                    elif campaign==[CURRENT_CAMPAIGN]:
+                        rows=db.execute('SELECT id,created_at,outcome,input_tokens,output_tokens FROM reservations LIMIT ?',(MAX_REQUESTS+1,)).fetchall()
+                        if len(rows)>MAX_REQUESTS or any(r[2] not in ('reserved_unknown','completed','failed_or_unknown') for r in rows):raise ValueError('ledger inconsistent')
+                    else:
+                        raise ValueError('campaign changed')
                     yield db
                     db.execute('COMMIT')
                 except BaseException:
@@ -94,7 +106,7 @@ class EstimatedBudget:
         with self._database() as db:
             count=db.execute('SELECT count(*) FROM reservations').fetchone()[0]
             if count>=MAX_REQUESTS:
-                raise PublicError(409,'MODEL_ESTIMATED_BUDGET_EXHAUSTED','估算预算已到15美元或60次请求，请复核实际费用后再决定；不会自动继续。')
+                raise PublicError(409,'MODEL_ESTIMATED_BUDGET_EXHAUSTED','估算预算已到20美元或80次请求，请复核实际费用后再决定；不会自动继续。')
             db.execute('INSERT INTO reservations VALUES (?,?,?,NULL,NULL)',(id,datetime.now(timezone.utc).isoformat(),'reserved_unknown'))
         return id
 
@@ -102,8 +114,9 @@ class EstimatedBudget:
         """Reserve the approved 2 USD estimate before any SDK model call.
 
         The fixed ledger unit is 0.25 USD; one SDK task therefore occupies eight
-        units. This keeps the existing ledger schema and the 15 USD / 60 unit
-        campaign unchanged. No refund on failure or cancellation.
+        units. This keeps the existing ledger schema and the approved 20 USD /
+        80 unit campaign; existing reservations are preserved on migration.
+        No refund on failure or cancellation.
         """
         ids = [str(uuid4()) for _ in range(SDK_TASK_RESERVE_UNITS)]
         with self._database() as db:
@@ -112,7 +125,7 @@ class EstimatedBudget:
                 raise PublicError(
                     409,
                     'MODEL_ESTIMATED_BUDGET_EXHAUSTED',
-                    '估算预算不足以为本任务预留2美元（15美元/60次单元）；不会自动继续，请复核实际费用。',
+                    '估算预算不足以为本任务预留2美元（20美元/80次单元）；不会自动继续，请复核实际费用。',
                 )
             for reservation_id in ids:
                 db.execute(

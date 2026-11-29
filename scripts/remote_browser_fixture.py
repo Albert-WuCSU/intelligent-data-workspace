@@ -5,6 +5,7 @@ synthetic CSV and an internal test-only credential; output contains URLs only.
 """
 from contextlib import ExitStack
 import json,os,socket,sys,tempfile,time
+from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
 from pathlib import Path
 from threading import Thread
 import uvicorn
@@ -13,6 +14,82 @@ from data_workspace.config import Settings
 from data_workspace.source_profiles import SourceStore,ProfileDraft
 from data_workspace.remote_access import RemoteAccessPolicy,HTTPGrant,SECRET_PREFIX
 from data_workspace.warehouse.mcp_server import create_server
+
+
+def _gateway_values(document,key):
+    found=[]
+    def visit(value):
+        if isinstance(value,dict):
+            for name,item in value.items():
+                # Only string values: tool input schemas also contain the key
+                # mapped to {'type': 'string'} and must never be collected.
+                if name==key and isinstance(item,str):found.append(item)
+                visit(item)
+        elif isinstance(value,list):
+            for item in value:visit(item)
+        elif isinstance(value,str) and value[:1] in {'{','['}:
+            # tool_result content arrives as JSON text blocks
+            try:parsed=json.loads(value)
+            except ValueError:return
+            visit(parsed)
+    visit(document)
+    if not found:raise AssertionError(f'missing {key} in model conversation')
+    return found[-1]
+
+
+class _ScriptedSDKGateway(ThreadingHTTPServer):
+    """Question-first L1 loop for browser walkthroughs; synthetic data only."""
+    daemon_threads=True
+    def __init__(self):
+        super().__init__(('127.0.0.1',0),_ScriptedSDKHandler)
+        self.step=0;self.requests=[];self.errors=[]
+
+
+class _ScriptedSDKHandler(BaseHTTPRequestHandler):
+    protocol_version='HTTP/1.1'
+    def log_message(self,*args):pass
+    def do_HEAD(self):
+        self.send_response(200);self.send_header('Content-Length','0');self.end_headers()
+    def _respond(self,step,block,stop_reason):
+        self.send_response(200);self.send_header('Content-Type','text/event-stream')
+        self.send_header('Cache-Control','no-cache');self.send_header('Connection','close');self.end_headers()
+        message={'id':f'msg_browser_fixture_{step}','type':'message','role':'assistant','model':'fixture-agent-model','content':[],'stop_reason':None,'stop_sequence':None,'usage':{'input_tokens':50,'output_tokens':1,'cache_creation_input_tokens':0,'cache_read_input_tokens':0}}
+        events=[('message_start',{'type':'message_start','message':message}),
+                ('content_block_start',{'type':'content_block_start','index':0,'content_block':block})]
+        if block['type']=='tool_use':
+            delta={'type':'input_json_delta','partial_json':json.dumps(block['input'],separators=(',',':'))}
+        else:
+            delta={'type':'text_delta','text':block['text']}
+        events.append(('content_block_delta',{'type':'content_block_delta','index':0,'delta':delta}))
+        events.append(('content_block_stop',{'type':'content_block_stop','index':0}))
+        events.append(('message_delta',{'type':'message_delta','delta':{'stop_reason':stop_reason,'stop_sequence':None},'usage':{'output_tokens':20}}))
+        events.append(('message_stop',{'type':'message_stop'}))
+        for event,data in events:
+            self.wfile.write(f'event: {event}\ndata: {json.dumps(data,separators=(",",":"))}\n\n'.encode());self.wfile.flush()
+        self.close_connection=True
+    def _tool(self,step,name,tool_input):
+        self._respond(step,{'type':'tool_use','id':f'toolu_browser_fixture_{step}','name':name,'input':tool_input},'tool_use')
+    def _text(self,step,text):
+        self._respond(step,{'type':'text','text':text},'end_turn')
+    def do_POST(self):
+        try:
+            if self.path not in {'/v1/messages','/v1/messages?beta=true'}:
+                self.send_response(404);self.send_header('Content-Length','0');self.end_headers();return
+            raw=self.rfile.read(int(self.headers.get('Content-Length','0')))
+            if len(raw)>2*1024*1024:raise AssertionError('fixture request too large')
+            body=json.loads(raw);self.server.requests.append(body);self.server.step+=1;step=self.server.step
+            if step==1:self._tool(step,'Skill',{'skill':'governed:data-query'})
+            elif step==2:self._tool(step,'mcp__governed__search_semantics',{'question':'total amount'})
+            elif step==3:self._tool(step,'mcp__governed__read_authorized_metadata',{'table':'t0'})
+            elif step==4:self._tool(step,'mcp__governed__propose_metric_query',{'route_receipt':_gateway_values(body,'route_receipt'),'metric_id':'amount_sum','dimensions':[],'time_range':{},'filters':[]})
+            elif step==5:self._tool(step,'mcp__governed__request_confirmation',{'plan_hash':_gateway_values(body,'plan_hash')})
+            elif step==6:self._tool(step,'mcp__governed__execute_approved_query',{'plan_hash':_gateway_values(body,'plan_hash'),'confirmation_id':_gateway_values(body,'confirmation_id'),'idempotency_key':'00000000-0000-4000-8000-000000000001'})
+            elif step==7:self._tool(step,'mcp__governed__publish_result',{'plan_hash':_gateway_values(body,'plan_hash'),'query_receipt_id':_gateway_values(body,'query_receipt_id'),'quality_receipt_id':_gateway_values(body,'quality_receipt_id'),'idempotency_key':'browser-e2e-publish-1'})
+            elif step==8:self._text(step,'查询已完成，请查看经质量核验的结果卡。')
+            else:raise AssertionError('browser fixture exceeded scripted finite loop')
+        except Exception as error:
+            self.server.errors.append(f'{type(error).__name__}: {error}')
+            self.send_response(500);self.send_header('Content-Length','0');self.end_headers()
 
 if __name__=='__main__':
     with tempfile.TemporaryDirectory(prefix='workspace-http-browser-') as temporary:
@@ -30,11 +107,13 @@ if __name__=='__main__':
                 await mcp(scope,receive,send)
         socks=[];servers=[];threads=[]
         try:
-            for i in range(3):
+            for i in range(4):
                 sock=socket.socket();sock.bind(('127.0.0.1',0));socks.append(sock)
             mcp_url=f'http://127.0.0.1:{socks[0].getsockname()[1]}/mcp'
             port=socks[1].getsockname()[1]
-            api=create_app(Settings(mode='development',dev_identity=True,port=port,owned_warehouse=True,sdk_web_agent=False))
+            gateway=_ScriptedSDKGateway()
+            gateway_thread=Thread(target=gateway.serve_forever,daemon=True);gateway_thread.start()
+            api=create_app(Settings(mode='development',dev_identity=True,port=port,owned_warehouse=True,sdk_web_agent=True,sdk_web_test_base_url=f'http://127.0.0.1:{gateway.server_address[1]}'))
             from data_workspace.semantic_store import SemanticStore
             api.state.semantics=SemanticStore(root/'semantics')
             @api.post('/fixture-only/inject-personal-chat-transport')
@@ -110,7 +189,14 @@ if __name__=='__main__':
                 schema=await read_schema(api.state.sources,auth,source_id,'t0')
                 published=api.state.semantics.publish(auth,PublishInput(draft_id=draft.draft_id,validation_id=str(uuid4()),request_id=str(uuid4()),approve_definition=True),draft,schema)
                 def handler(req):return httpx.Response(200,json={'type':'message','role':'assistant','model':'fixture-agent-model','stop_reason':'max_tokens' if mode=='incomplete' else 'end_turn','content':[{'type':'text','text':json.dumps({'metric_id':'amount_sum','dimensions':[],'time_range':None,'needs_clarification':'none'})}],'usage':{'input_tokens':30,'output_tokens':28}})
-                api.state.model_provider=MessagesProvider(ModelConfiguration('http://ada-cli-golang.ctripcorp.com/coding-plan/v1/messages','fixture-agent-model','anthropic_messages','bearer'),'fake-fixture-agent-key',EstimatedBudget(root/'agent-budget'),httpx.MockTransport(handler));api.state.model_provider._verified=True;api.state.model_enabled=True
+                # Default mode stays SDK-eligible so question-first tasks run the
+                # governed SDK engine against the scripted loopback gateway above;
+                # the incomplete diagnostic keeps a governed-private endpoint that
+                # differs from the approved SDK URL, routing to the legacy engine
+                # (which still requires preselection, injected at the API boundary).
+                endpoint=('http://ada-cli-golang.ctripcorp.com/coding-plan/v1/messages' if mode!='incomplete'
+                          else 'http://ada-cli-golang.ctripcorp.com/coding-plan/alt/v1/messages')
+                api.state.model_provider=MessagesProvider(ModelConfiguration(endpoint,'fixture-agent-model','anthropic_messages','bearer'),'fake-fixture-agent-key',EstimatedBudget(root/'agent-budget'),httpx.MockTransport(handler));api.state.model_provider._verified=True;api.state.model_enabled=True
                 return {'source_name':'Agent fixture source150rows-'+source_id[:6],'source_id':source_id,'semantic_version_id':published.id,'model_ref':api.state.model_tests.generation+':'+api.state.model_provider.configuration.version}
             @api.post('/fixture-only/semantic-restart')
             async def semantic_restart_fixture():
@@ -247,4 +333,5 @@ if __name__=='__main__':
             for server in servers:server.should_exit=True
             for thread in threads:thread.join(8)
             for sock in socks:sock.close()
+            gateway.shutdown();gateway.server_close();gateway_thread.join(8)
             if any(t.is_alive() for t in threads):raise RuntimeError('fixture did not stop')

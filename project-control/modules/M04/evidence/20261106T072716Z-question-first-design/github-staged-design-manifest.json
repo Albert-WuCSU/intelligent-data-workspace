@@ -1,0 +1,21 @@
+{
+  "scope": "D086 human-readable design only; remote machine ledger/runtime unchanged",
+  "paths": {
+    "CHANGELOG.md": "1db81460910a97fc9b3c2a52bc731756a8ffad597a1e0f3b453273777f3a551d",
+    "project-control/ARCHITECTURE_V2.md": "eed6b2f9b6614aac66704b7c4a861fec2fb9bdffea5271ff05fd30ade3657694",
+    "project-control/PRODUCT_UX_PRINCIPLES.md": "74612e9a4cf31504442da92b66ca1b709bcd952aad4a0bda969b4d83cee64e9c",
+    "project-control/ROADMAP.md": "3bd1c96b7a100ff7fa08d241e1e1d00beee3aa0fa0837c5aed9410a753b5a670",
+    "project-control/modules/M04/plan.md": "359da2f11822f1ac0f7c9dac47bafb8bf6de1e5d0640a76e4ac572854fecc486",
+    "project-control/prd/M01.md": "bd18595399f5c9119d5be1dc84549858a9e3317469e227b1d2e41b2c2042d094",
+    "project-control/prd/M02.md": "ad8a37d5003e7bcc235f514b6e093daace89abdea68c1bfaf18912f86f754860",
+    "project-control/prd/M03.md": "e917aea8e5f1cd442c369d51157a094e4c519d158512457981d1e8decf770209",
+    "project-control/prd/M04-B.md": "b5034b25c785d8fe84c1367521f9ff0f6736afd47242bc15c8a25938d104ea3b",
+    "project-control/prd/M05.md": "66574071dc71108a06582fa449ec3b8b7f2c010fb8012369f151723aa35cdf2f",
+    "project-control/prd/M09.md": "5e4b31690540ddd22708165a0d525060d8fc5ec62a91573906f85ad33ae149a0",
+    "project-control/prd/README.md": "33a323a34c1edce8afdeaff7aaf55a4d7932dda24f3648e288ac172c2d869394",
+    "project-control/prd/REQUIREMENTS.md": "be676333604a26d516d78b6c7fb0fce55e95923b64a43c6c778f6adb33a1d16c",
+    "project-control/prd/USER_REQUESTS.md": "ce8d4899561dde6480ec1b7e35d16e06c0d0813610865cb16c8ca919328313f1",
+    "project-control/modules/M04/QUESTION_FIRST_ATTACHMENTS_PLAN.md": "311f83360b46268ab3f00f7582c63a23b7918c5cf9fbb6d45ebcd22434c77661",
+    "project-control/NEW_WINDOW_PROMPT.md": "2e7155c3ccf7279f4b411040f6ec7a45fc08ce4225ae7d787102ba7922ab6fe6"
+  }
+}

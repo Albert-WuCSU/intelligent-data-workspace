@@ -1,0 +1,25 @@
+{
+  "second_full": "project-control/modules/M04/evidence/20261106T055952Z/results.json",
+  "exit_code": 1,
+  "backend_passed": 1021,
+  "backend_failed": 1,
+  "frontend_passed": 27,
+  "failure": "test_actual_sdk_model_selects_artifacts_parent_checks_and_publishes_confirm MERGE_TASK_EXPIRED during confirmation metadata recheck",
+  "root_cause": "not_confirmed; no authorization/cancel/expiry gate relaxed. Added bounded safe diagnostic assertion fields (parent/worker/merge state and original binding codes) to existing failing synthetic test.",
+  "affected_rerun": {
+    "command": [
+      "services/api/.venv/Scripts/python.exe",
+      "-m",
+      "pytest",
+      "services/api/tests/test_sdk_asset_bridge.py",
+      "-q",
+      "--tb=short"
+    ],
+    "exit_code": 0,
+    "tests": 8,
+    "duration_seconds": 35.94
+  },
+  "current_full": "running final unchanged product source with safe diagnostic test addition",
+  "real_model": "not_run",
+  "default_runtime": "not_run"
+}

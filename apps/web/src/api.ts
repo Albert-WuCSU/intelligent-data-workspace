@@ -77,3 +77,7 @@ export type AgentTask = components['schemas']['AgentTask'];
 export type AgentTasks = components['schemas']['AgentTasks'];
 export type AgentRequest = components['schemas']['AgentRequest'];
 export type AgentCapabilities = components['schemas']['AgentCapabilities'];
+
+export type MergeTask = components['schemas']['MergeTask'];
+
+export type BatchTask = components['schemas']['BatchTask'];

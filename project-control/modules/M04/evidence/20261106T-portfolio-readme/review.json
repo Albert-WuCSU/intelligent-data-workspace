@@ -1,0 +1,16 @@
+{
+  "status": "passed",
+  "kind": "self_review",
+  "scope": "README and authored offline portfolio only, not M04 module audit",
+  "reference": "https://github.com/tt-a1i/archify",
+  "reference_use": "README information hierarchy only; no images/code/brand claims reused",
+  "visual_review": [
+    "hero.png legible no clipping",
+    "architecture.png legible; target/planned boundary explicit",
+    "progress-dark.png acceptance fluorescence limited to four local modules; new QF pending"
+  ],
+  "ui_checks_ref": "project-control/modules/M04/evidence/20261106T-portfolio-readme/results.json",
+  "product_test_rerun": "not_run; no product source changes",
+  "hosting_commit_push": "not_run",
+  "demo_url": "not_available; README uses preview anchors and downloadable local HTML, no fabricated URL"
+}

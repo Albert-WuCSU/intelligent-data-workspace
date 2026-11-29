@@ -1,0 +1,44 @@
+{
+  "status": "passed",
+  "url": "https://albert-wucsu.github.io/intelligent-data-workspace/demo/",
+  "checks": [
+    {
+      "id": "public-no-login-entry",
+      "status": "passed"
+    },
+    {
+      "id": "public-confirmed-local-result",
+      "status": "passed"
+    },
+    {
+      "id": "public-full-attachment-demo",
+      "status": "passed"
+    },
+    {
+      "id": "public-theme",
+      "status": "passed"
+    },
+    {
+      "id": "public-mobile",
+      "status": "passed"
+    },
+    {
+      "id": "public-progress",
+      "status": "passed"
+    },
+    {
+      "id": "public-resources-only-no-api",
+      "status": "passed"
+    }
+  ],
+  "requests": [
+    "https://albert-wucsu.github.io/intelligent-data-workspace/demo/",
+    "https://albert-wucsu.github.io/intelligent-data-workspace/demo/demo.css",
+    "https://albert-wucsu.github.io/intelligent-data-workspace/demo/demo.js",
+    "https://albert-wucsu.github.io/intelligent-data-workspace/portfolio/progress.html"
+  ],
+  "bad": [],
+  "errors": [],
+  "authentication": "none; fresh browser context",
+  "scope": "public static synthetic demo and progress only, not real product deployment"
+}

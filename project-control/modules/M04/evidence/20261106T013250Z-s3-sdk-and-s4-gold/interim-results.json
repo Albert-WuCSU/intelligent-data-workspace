@@ -1,0 +1,42 @@
+{
+  "status": "full_running",
+  "code_fingerprint": "8522e36284f3657ef4d741480db1ead322b6f63d88360096fd44df1b12ccc2ef",
+  "intermediate_checks": [
+    {
+      "passed": 14,
+      "exit_code": 0,
+      "duration_seconds": 25.38,
+      "scope": "initial actual SDK capability/Skill gate"
+    },
+    {
+      "passed": 71,
+      "exit_code": 0,
+      "duration_seconds": 28.21,
+      "scope": "capability gate+55 contracts intermediate"
+    },
+    {
+      "passed": 28,
+      "exit_code": 0,
+      "scope": "initial offline merge"
+    },
+    {
+      "passed": 102,
+      "exit_code": 0,
+      "duration_seconds": 26.91,
+      "scope": "17 gate +55contracts+30merge before final last-tool boundary probe"
+    }
+  ],
+  "failure": {
+    "exit_code": 1,
+    "failed": 1,
+    "cause": "Fixture exact UTF8 Skill body assertion compared newline-normalized read_text to raw decoded approved bytes; changed fixture to compare exact bytes decoded, body integrity remains enforced."
+  },
+  "not_run": [
+    "real_models",
+    "default_latest_load",
+    "production",
+    "mvp",
+    "s4_task_assets_publication_integration"
+  ],
+  "no_external_service_or_dependency": true
+}

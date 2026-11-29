@@ -1,0 +1,40 @@
+{
+  "broad_sdk": {
+    "command": [
+      "services/api/.venv/Scripts/python.exe",
+      "-m",
+      "pytest",
+      "services/api/tests/test_sdk_asset_bridge.py",
+      "services/api/tests/test_sdk_capability_gate.py",
+      "services/api/tests/test_sdk_agent.py",
+      "-q",
+      "--tb=short"
+    ],
+    "exit_code": 0,
+    "passed": 40,
+    "duration_seconds": 81.26,
+    "source": "intermediate before final added guard probes; final full currently running"
+  },
+  "ui": {
+    "command": [
+      "services/api/.venv/Scripts/python.exe",
+      "project-control/modules/M04/evidence/20261106T025841Z-sdk-existing-assets/sdk-ui-probe.py"
+    ],
+    "exit_code": 0,
+    "checks": 7,
+    "scope": "actual React/SDKCLI/fakeMessages/temporaryAPI/real syntheticMCP model-chosen asset confirm QA publication; all servers owned and stopped"
+  },
+  "ui_failures": [
+    {
+      "exit_code": 1,
+      "cause": "Async UI fixture phase-only readiness observed before full merged result, changed explicit polling to require phase and authoritative result. Product proof/row assertions retained."
+    },
+    {
+      "exit_code": 1,
+      "cause": "Completed screenshot but shutdown had in-flight original App modelcatalog polling route.fetch disposed. Fixture awaits unrouteAll ignoreErrors before browser close; no productJS errors ignored."
+    }
+  ],
+  "real_models": "not_run",
+  "default_data_ledger": "not_read",
+  "production": "not_run"
+}

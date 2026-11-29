@@ -1,0 +1,26 @@
+import {useEffect,useState} from 'react';
+import {ApiError,request} from './api';
+import type {AgentTask,MergeTask} from './api';
+const operationLabels={sum_disjoint:'相邻期间相加',difference:'左项减右项',ratio:'左项除以右项',relative_change:'相对右项的变化比例'};
+const limitationLabels:Record<string,string>={descriptive_not_causal:'仅为描述性计算，不支持因果结论',zero_denominator:'部分分母为零，对应值为空',negative_denominator:'存在负分母，比例解释需谨慎',input_quality_warn:'输入结果有质量警告，请查看原查询',empty_result:'没有可合并的结果组'};
+
+export default function MergeTaskPanel({task}:{task:AgentTask}){
+ const [candidates,setCandidates]=useState<AgentTask[]>([]),[selected,setSelected]=useState(''),[operation,setOperation]=useState<'sum_disjoint'|'difference'|'ratio'|'relative_change'>('difference');
+ const [merge,setMerge]=useState<MergeTask|null>(null),[busy,setBusy]=useState(false),[error,setError]=useState(''),[approved,setApproved]=useState(false);
+ const [pending,setPending]=useState<{request_id:string;conversation_id:string;task_ids:string[];operation:string}|null>(null);
+ useEffect(()=>{if(task.merge_task_id){void request<MergeTask>(`/api/v1/agent/merges/${task.merge_task_id}`).then(setMerge).catch(failure);}},[task.merge_task_id,task.phase]);
+ if(!task.merge_task_id && (task.engine!=='claude_agent_sdk_skills_v1'||task.phase!=='SUCCEEDED'||!task.conversation_id||!task.plan?.time_filter))return null;
+ function failure(e:unknown){setError(e instanceof ApiError?`${e.code} · ${e.message}`:'未确认合并状态，请读取同一任务；不会重新取数。');}
+ async function load(){setBusy(true);setError('');try{const result=await request<{tasks:AgentTask[]}>('/api/v1/agent/tasks');setCandidates(result.tasks.filter(t=>t.id!==task.id&&t.phase==='SUCCEEDED'&&t.conversation_id===task.conversation_id&&t.semantic_version_id===task.semantic_version_id&&!!t.plan?.time_filter));}catch(e){failure(e);}finally{setBusy(false);}}
+ async function propose(){setBusy(true);setError('');const body=pending??{request_id:crypto.randomUUID(),conversation_id:task.conversation_id,task_ids:[task.id,selected],operation};setPending(body);try{setMerge(await request<MergeTask>('/api/v1/agent/merges',body));setPending(null);setApproved(false);}catch(e){failure(e);if(e instanceof ApiError&&e.code!=='CONNECTION_ERROR')setPending(null);}finally{setBusy(false);}}
+ async function act(kind:'confirm'|'cancel'|'read'){if(!merge)return;setBusy(true);setError('');try{setMerge(await request<MergeTask>(`/api/v1/agent/merges/${merge.id}${kind==='read'?'':`/${kind}`}`,kind==='confirm'?{plan_hash:merge.plan_hash,generation:merge.generation,confirm_merge:true}:kind==='cancel'?{}:undefined,30000));}catch(e){failure(e);}finally{setBusy(false);}}
+ return <section className="merge-task-panel" aria-label="已有结果比较与合并"><h3>比较已有结果</h3><p>{task.merge_task_id?'模型已选择本会话的已发布工件及合并方式，仍需你核对输入顺序并确认；计算阶段不新增SQL或模型调用。':'只复用本次会话已发布、有明确期间的结果；计算阶段不会调用模型或再次查询。当前结果为左项，另一结果为右项；单位、口径和覆盖仍由后端核验。'}</p>
+ {!merge&&<><button className="secondary" disabled={busy||!!pending} onClick={()=>void load()}>查看本会话可比较结果</button>{candidates.length>0?<div className="merge-controls"><label>另一结果<select aria-label="另一已发布结果" value={selected} disabled={busy||!!pending} onChange={e=>setSelected(e.target.value)}><option value="">请选择</option>{candidates.map(t=><option key={t.id} value={t.id}>{t.plan?.metric.name} · {t.plan?.time_filter?.start} 至 {t.plan?.time_filter?.end_exclusive}（不含）</option>)}</select></label><label>计算方式<select aria-label="结果计算方式" value={operation} disabled={busy||!!pending} onChange={e=>setOperation(e.target.value as typeof operation)}><option value="difference">左项 − 右项（等长不重叠期间）</option><option value="relative_change">（左项 − 右项）÷ 右项</option><option value="ratio">左项 ÷ 右项（相同期间）</option><option value="sum_disjoint">相邻期间相加（可加口径）</option></select></label><button className="secondary" disabled={busy||!selected} onClick={()=>void propose()}>核验合并口径</button></div>:<small>先点击查看；没有其他结果时，请另行完成明确期间的查询并确认执行。</small>}</>}
+ {error&&<p role="alert">{error}</p>}
+ {merge&&<><p>合并状态：{merge.phase==='SUCCEEDED'?'已核验并发布':merge.phase==='AWAITING_CONFIRMATION'?'等待你确认':merge.phase==='CANCELLED'?'已取消':'上下文已失效'}</p><p>本次方式：{operationLabels[merge.operation]} · 来自 {merge.task_ids.length} 个已发布查询任务</p>
+ {merge.phase==='AWAITING_CONFIRMATION'&&<><label><input aria-label="确认已有结果合并口径" type="checkbox" checked={approved} onChange={e=>setApproved(e.target.checked)}/>我已核对两项期间、口径与计算顺序，确认仅合并已有结果</label><button className="primary" disabled={busy||!approved} onClick={()=>void act('confirm')}>确认计算已有结果</button><button className="secondary" disabled={busy} onClick={()=>void act('cancel')}>取消合并</button></>}
+ <button className="secondary" disabled={busy} onClick={()=>void act('read')}>复核当前合并状态</button>
+ {merge.phase==='SUCCEEDED'&&<><p>质量：{merge.quality} · 单位：{merge.unit} · 仅描述性计算，不是因果结论</p><div className="preview-table-wrapper"><table aria-label="已有结果合并数据"><thead><tr>{merge.dimensions.map(d=><th key={d}>{d}</th>)}<th>合并值</th></tr></thead><tbody>{merge.rows.map(([key,value],i)=><tr key={i}>{key.map((k,j)=><td key={j}>{k}</td>)}<td>{value===null?'空值':value}</td></tr>)}</tbody></table></div>{merge.limitations.map(l=><small key={l}>{limitationLabels[l]??l} · </small>)}</>}
+ <details><summary>合并来源与核验回执</summary><p>任务：{merge.id} · 内存会话，重启失效</p><p>输入任务：{merge.task_ids.join('、')}</p><p>计划：{merge.plan_hash} · 回执：{String(merge.receipt?.id??'未发布')}</p></details></>}
+ </section>;
+}

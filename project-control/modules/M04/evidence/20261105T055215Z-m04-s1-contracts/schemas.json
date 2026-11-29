@@ -1,0 +1,810 @@
+{
+  "RequestIntent": {
+    "$defs": {
+      "IntentSlot": {
+        "additionalProperties": false,
+        "description": "References only; value/time/catalog resolution belongs to S2.",
+        "properties": {
+          "kind": {
+            "enum": [
+              "topic",
+              "metric",
+              "modifier",
+              "time",
+              "dimension",
+              "filter",
+              "sort",
+              "comparison"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "candidate_ref": {
+            "maxLength": 100,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_.:-]+$",
+            "title": "Candidate Ref",
+            "type": "string"
+          },
+          "evidence_ref": {
+            "maxLength": 100,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_.:-]+$",
+            "title": "Evidence Ref",
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "candidate_ref",
+          "evidence_ref"
+        ],
+        "title": "IntentSlot",
+        "type": "object"
+      }
+    },
+    "additionalProperties": false,
+    "properties": {
+      "schema_version": {
+        "const": "m04-s1.1",
+        "default": "m04-s1.1",
+        "title": "Schema Version",
+        "type": "string"
+      },
+      "task_id": {
+        "maxLength": 100,
+        "minLength": 1,
+        "pattern": "^[A-Za-z0-9_.:-]+$",
+        "title": "Task Id",
+        "type": "string"
+      },
+      "request_id": {
+        "maxLength": 100,
+        "minLength": 1,
+        "pattern": "^[A-Za-z0-9_.:-]+$",
+        "title": "Request Id",
+        "type": "string"
+      },
+      "request_hash": {
+        "pattern": "^[a-f0-9]{64}$",
+        "title": "Request Hash",
+        "type": "string"
+      },
+      "task_type": {
+        "enum": [
+          "query",
+          "explain",
+          "analyze"
+        ],
+        "title": "Task Type",
+        "type": "string"
+      },
+      "slots": {
+        "default": [],
+        "items": {
+          "$ref": "#/$defs/IntentSlot"
+        },
+        "maxItems": 24,
+        "title": "Slots",
+        "type": "array"
+      },
+      "unresolved_slots": {
+        "default": [],
+        "items": {
+          "enum": [
+            "semantic_resolution",
+            "topic",
+            "metric",
+            "modifier",
+            "time",
+            "dimension",
+            "filter",
+            "sort",
+            "comparison"
+          ],
+          "type": "string"
+        },
+        "maxItems": 12,
+        "title": "Unresolved Slots",
+        "type": "array"
+      },
+      "limit": {
+        "anyOf": [
+          {
+            "maximum": 100,
+            "minimum": 1,
+            "type": "integer"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Limit"
+      },
+      "provenance": {
+        "enum": [
+          "user_request",
+          "model_proposal"
+        ],
+        "title": "Provenance",
+        "type": "string"
+      }
+    },
+    "required": [
+      "task_id",
+      "request_id",
+      "request_hash",
+      "task_type",
+      "provenance"
+    ],
+    "title": "RequestIntent",
+    "type": "object"
+  },
+  "ContextEnvelope": {
+    "$defs": {
+      "Binding": {
+        "additionalProperties": false,
+        "properties": {
+          "owner": {
+            "maxLength": 100,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_.:-]+$",
+            "title": "Owner",
+            "type": "string"
+          },
+          "conversation_id": {
+            "maxLength": 100,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_.:-]+$",
+            "title": "Conversation Id",
+            "type": "string"
+          },
+          "task_id": {
+            "maxLength": 100,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_.:-]+$",
+            "title": "Task Id",
+            "type": "string"
+          },
+          "execution_generation": {
+            "maxLength": 100,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_.:-]+$",
+            "title": "Execution Generation",
+            "type": "string"
+          },
+          "model_ref": {
+            "maxLength": 100,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_.:-]+$",
+            "title": "Model Ref",
+            "type": "string"
+          },
+          "model_version": {
+            "maxLength": 100,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_.:-]+$",
+            "title": "Model Version",
+            "type": "string"
+          },
+          "semantic_version": {
+            "maxLength": 100,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_.:-]+$",
+            "title": "Semantic Version",
+            "type": "string"
+          },
+          "semantic_revision": {
+            "minimum": 0,
+            "title": "Semantic Revision",
+            "type": "integer"
+          },
+          "semantic_hash": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Semantic Hash",
+            "type": "string"
+          },
+          "authorization_version": {
+            "maxLength": 100,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_.:-]+$",
+            "title": "Authorization Version",
+            "type": "string"
+          },
+          "sources": {
+            "items": {
+              "$ref": "#/$defs/SourceBinding"
+            },
+            "maxItems": 8,
+            "minItems": 1,
+            "title": "Sources",
+            "type": "array"
+          }
+        },
+        "required": [
+          "owner",
+          "conversation_id",
+          "task_id",
+          "execution_generation",
+          "model_ref",
+          "model_version",
+          "semantic_version",
+          "semantic_revision",
+          "semantic_hash",
+          "authorization_version",
+          "sources"
+        ],
+        "title": "Binding",
+        "type": "object"
+      },
+      "ContextReference": {
+        "additionalProperties": false,
+        "description": "Opaque references, never inline summaries/history/rows/credentials.",
+        "properties": {
+          "kind": {
+            "enum": [
+              "confirmed_scope",
+              "clarification",
+              "semantic",
+              "artifact_contract"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "ref": {
+            "maxLength": 100,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_.:-]+$",
+            "title": "Ref",
+            "type": "string"
+          },
+          "version": {
+            "maxLength": 100,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_.:-]+$",
+            "title": "Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "ref",
+          "version"
+        ],
+        "title": "ContextReference",
+        "type": "object"
+      },
+      "FieldRef": {
+        "additionalProperties": false,
+        "properties": {
+          "source_ref": {
+            "maxLength": 100,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_.:-]+$",
+            "title": "Source Ref",
+            "type": "string"
+          },
+          "field_ref": {
+            "maxLength": 100,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_.:-]+$",
+            "title": "Field Ref",
+            "type": "string"
+          }
+        },
+        "required": [
+          "source_ref",
+          "field_ref"
+        ],
+        "title": "FieldRef",
+        "type": "object"
+      },
+      "SourceBinding": {
+        "additionalProperties": false,
+        "properties": {
+          "source_ref": {
+            "maxLength": 100,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_.:-]+$",
+            "title": "Source Ref",
+            "type": "string"
+          },
+          "source_version": {
+            "minimum": 1,
+            "title": "Source Version",
+            "type": "integer"
+          },
+          "schema_hash": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Schema Hash",
+            "type": "string"
+          }
+        },
+        "required": [
+          "source_ref",
+          "source_version",
+          "schema_hash"
+        ],
+        "title": "SourceBinding",
+        "type": "object"
+      }
+    },
+    "additionalProperties": false,
+    "properties": {
+      "schema_version": {
+        "const": "m04-s1.1",
+        "default": "m04-s1.1",
+        "title": "Schema Version",
+        "type": "string"
+      },
+      "binding": {
+        "$ref": "#/$defs/Binding"
+      },
+      "purpose": {
+        "enum": [
+          "query_planning",
+          "explanation",
+          "analysis_planning"
+        ],
+        "title": "Purpose",
+        "type": "string"
+      },
+      "accept_model_egress": {
+        "const": true,
+        "title": "Accept Model Egress",
+        "type": "boolean"
+      },
+      "consent_ref": {
+        "maxLength": 100,
+        "minLength": 1,
+        "pattern": "^[A-Za-z0-9_.:-]+$",
+        "title": "Consent Ref",
+        "type": "string"
+      },
+      "allowed_fields": {
+        "default": [],
+        "items": {
+          "$ref": "#/$defs/FieldRef"
+        },
+        "maxItems": 64,
+        "title": "Allowed Fields",
+        "type": "array"
+      },
+      "references": {
+        "default": [],
+        "items": {
+          "$ref": "#/$defs/ContextReference"
+        },
+        "maxItems": 16,
+        "title": "References",
+        "type": "array"
+      },
+      "token_budget": {
+        "maximum": 200000,
+        "minimum": 1,
+        "title": "Token Budget",
+        "type": "integer"
+      }
+    },
+    "required": [
+      "binding",
+      "purpose",
+      "accept_model_egress",
+      "consent_ref",
+      "token_budget"
+    ],
+    "title": "ContextEnvelope",
+    "type": "object"
+  },
+  "TaskPlan": {
+    "$defs": {
+      "Binding": {
+        "additionalProperties": false,
+        "properties": {
+          "owner": {
+            "maxLength": 100,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_.:-]+$",
+            "title": "Owner",
+            "type": "string"
+          },
+          "conversation_id": {
+            "maxLength": 100,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_.:-]+$",
+            "title": "Conversation Id",
+            "type": "string"
+          },
+          "task_id": {
+            "maxLength": 100,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_.:-]+$",
+            "title": "Task Id",
+            "type": "string"
+          },
+          "execution_generation": {
+            "maxLength": 100,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_.:-]+$",
+            "title": "Execution Generation",
+            "type": "string"
+          },
+          "model_ref": {
+            "maxLength": 100,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_.:-]+$",
+            "title": "Model Ref",
+            "type": "string"
+          },
+          "model_version": {
+            "maxLength": 100,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_.:-]+$",
+            "title": "Model Version",
+            "type": "string"
+          },
+          "semantic_version": {
+            "maxLength": 100,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_.:-]+$",
+            "title": "Semantic Version",
+            "type": "string"
+          },
+          "semantic_revision": {
+            "minimum": 0,
+            "title": "Semantic Revision",
+            "type": "integer"
+          },
+          "semantic_hash": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Semantic Hash",
+            "type": "string"
+          },
+          "authorization_version": {
+            "maxLength": 100,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_.:-]+$",
+            "title": "Authorization Version",
+            "type": "string"
+          },
+          "sources": {
+            "items": {
+              "$ref": "#/$defs/SourceBinding"
+            },
+            "maxItems": 8,
+            "minItems": 1,
+            "title": "Sources",
+            "type": "array"
+          }
+        },
+        "required": [
+          "owner",
+          "conversation_id",
+          "task_id",
+          "execution_generation",
+          "model_ref",
+          "model_version",
+          "semantic_version",
+          "semantic_revision",
+          "semantic_hash",
+          "authorization_version",
+          "sources"
+        ],
+        "title": "Binding",
+        "type": "object"
+      },
+      "FieldRef": {
+        "additionalProperties": false,
+        "properties": {
+          "source_ref": {
+            "maxLength": 100,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_.:-]+$",
+            "title": "Source Ref",
+            "type": "string"
+          },
+          "field_ref": {
+            "maxLength": 100,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_.:-]+$",
+            "title": "Field Ref",
+            "type": "string"
+          }
+        },
+        "required": [
+          "source_ref",
+          "field_ref"
+        ],
+        "title": "FieldRef",
+        "type": "object"
+      },
+      "OutputContract": {
+        "additionalProperties": false,
+        "properties": {
+          "artifact_ref": {
+            "maxLength": 100,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_.:-]+$",
+            "title": "Artifact Ref",
+            "type": "string"
+          },
+          "dimensions": {
+            "default": [],
+            "items": {
+              "maxLength": 100,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9_.:-]+$",
+              "type": "string"
+            },
+            "maxItems": 3,
+            "title": "Dimensions",
+            "type": "array"
+          },
+          "grain": {
+            "items": {
+              "maxLength": 100,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9_.:-]+$",
+              "type": "string"
+            },
+            "maxItems": 8,
+            "minItems": 1,
+            "title": "Grain",
+            "type": "array"
+          },
+          "unit_ref": {
+            "maxLength": 100,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_.:-]+$",
+            "title": "Unit Ref",
+            "type": "string"
+          },
+          "coverage_ref": {
+            "maxLength": 100,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_.:-]+$",
+            "title": "Coverage Ref",
+            "type": "string"
+          },
+          "schema_ref": {
+            "maxLength": 100,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_.:-]+$",
+            "title": "Schema Ref",
+            "type": "string"
+          }
+        },
+        "required": [
+          "artifact_ref",
+          "grain",
+          "unit_ref",
+          "coverage_ref",
+          "schema_ref"
+        ],
+        "title": "OutputContract",
+        "type": "object"
+      },
+      "PlanBudget": {
+        "additionalProperties": false,
+        "description": "Local schema ceilings, not approval/reservation of additional spend.",
+        "properties": {
+          "max_nodes": {
+            "maximum": 4,
+            "minimum": 1,
+            "title": "Max Nodes",
+            "type": "integer"
+          },
+          "model_tokens": {
+            "maximum": 200000,
+            "minimum": 1,
+            "title": "Model Tokens",
+            "type": "integer"
+          },
+          "tool_calls": {
+            "maximum": 20,
+            "minimum": 0,
+            "title": "Tool Calls",
+            "type": "integer"
+          },
+          "model_turns": {
+            "maximum": 16,
+            "minimum": 0,
+            "title": "Model Turns",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "max_nodes",
+          "model_tokens",
+          "tool_calls",
+          "model_turns"
+        ],
+        "title": "PlanBudget",
+        "type": "object"
+      },
+      "SourceBinding": {
+        "additionalProperties": false,
+        "properties": {
+          "source_ref": {
+            "maxLength": 100,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_.:-]+$",
+            "title": "Source Ref",
+            "type": "string"
+          },
+          "source_version": {
+            "minimum": 1,
+            "title": "Source Version",
+            "type": "integer"
+          },
+          "schema_hash": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Schema Hash",
+            "type": "string"
+          }
+        },
+        "required": [
+          "source_ref",
+          "source_version",
+          "schema_hash"
+        ],
+        "title": "SourceBinding",
+        "type": "object"
+      },
+      "TaskNode": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "maxLength": 100,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_.:-]+$",
+            "title": "Id",
+            "type": "string"
+          },
+          "operation": {
+            "enum": [
+              "query",
+              "explain",
+              "compare",
+              "ratio"
+            ],
+            "title": "Operation",
+            "type": "string"
+          },
+          "depends_on": {
+            "default": [],
+            "items": {
+              "maxLength": 100,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9_.:-]+$",
+              "type": "string"
+            },
+            "maxItems": 3,
+            "title": "Depends On",
+            "type": "array"
+          },
+          "input_refs": {
+            "default": [],
+            "items": {
+              "maxLength": 100,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9_.:-]+$",
+              "type": "string"
+            },
+            "maxItems": 4,
+            "title": "Input Refs",
+            "type": "array"
+          },
+          "output": {
+            "$ref": "#/$defs/OutputContract"
+          },
+          "source_refs": {
+            "default": [],
+            "items": {
+              "maxLength": 100,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9_.:-]+$",
+              "type": "string"
+            },
+            "maxItems": 8,
+            "title": "Source Refs",
+            "type": "array"
+          },
+          "required_fields": {
+            "default": [],
+            "items": {
+              "$ref": "#/$defs/FieldRef"
+            },
+            "maxItems": 64,
+            "title": "Required Fields",
+            "type": "array"
+          },
+          "model_tokens": {
+            "maximum": 200000,
+            "minimum": 0,
+            "title": "Model Tokens",
+            "type": "integer"
+          },
+          "tool_calls": {
+            "maximum": 20,
+            "minimum": 0,
+            "title": "Tool Calls",
+            "type": "integer"
+          },
+          "model_turns": {
+            "maximum": 16,
+            "minimum": 0,
+            "title": "Model Turns",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "operation",
+          "output",
+          "model_tokens",
+          "tool_calls",
+          "model_turns"
+        ],
+        "title": "TaskNode",
+        "type": "object"
+      }
+    },
+    "additionalProperties": false,
+    "properties": {
+      "schema_version": {
+        "const": "m04-s1.1",
+        "default": "m04-s1.1",
+        "title": "Schema Version",
+        "type": "string"
+      },
+      "binding": {
+        "$ref": "#/$defs/Binding"
+      },
+      "intent_hash": {
+        "pattern": "^[a-f0-9]{64}$",
+        "title": "Intent Hash",
+        "type": "string"
+      },
+      "context_hash": {
+        "pattern": "^[a-f0-9]{64}$",
+        "title": "Context Hash",
+        "type": "string"
+      },
+      "budget": {
+        "$ref": "#/$defs/PlanBudget"
+      },
+      "nodes": {
+        "items": {
+          "$ref": "#/$defs/TaskNode"
+        },
+        "maxItems": 4,
+        "minItems": 1,
+        "title": "Nodes",
+        "type": "array"
+      },
+      "scheduling": {
+        "const": "serial",
+        "default": "serial",
+        "title": "Scheduling",
+        "type": "string"
+      },
+      "execution_enabled": {
+        "const": false,
+        "default": false,
+        "title": "Execution Enabled",
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "binding",
+      "intent_hash",
+      "context_hash",
+      "budget",
+      "nodes"
+    ],
+    "title": "TaskPlan",
+    "type": "object"
+  }
+}

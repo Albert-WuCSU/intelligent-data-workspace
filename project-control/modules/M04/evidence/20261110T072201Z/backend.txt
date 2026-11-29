@@ -1,0 +1,74 @@
+........................................................................ [  6%]
+........................................................................ [ 13%]
+........................................................................ [ 20%]
+........................................................................ [ 27%]
+........................................................................ [ 34%]
+........................................................................ [ 41%]
+........................................................................ [ 48%]
+........................................................................ [ 55%]
+........................................................................ [ 62%]
+........................................................................ [ 69%]
+...............F........................................................ [ 76%]
+........................................................................ [ 83%]
+........................................................................ [ 90%]
+........................................................................ [ 97%]
+........................                                                 [100%]
+================================== FAILURES ===================================
+_ test_actual_sdk_budget_pause_and_two_new_queries_mcp_merge_receipt[confirm] _
+
+tmp_path = WindowsPath('D:/Users/luqianwu/AppData/Local/Temp/pytest-of-luqianwu/pytest-297/test_actual_sdk_budget_pause_a0')
+action = 'confirm'
+
+    @pytest.mark.parametrize('action',['confirm','cancel','revoke','missing_calendar'])
+    def test_actual_sdk_budget_pause_and_two_new_queries_mcp_merge_receipt(tmp_path,action):
+        server=SlotsGateway('batch');server.RequestHandlerClass=BatchHandler
+        thread=threading.Thread(target=server.serve_forever,daemon=True);thread.start()
+        try:
+            app,sdk,body=prepared(tmp_path,server.server_port,action!='missing_calendar')
+            with TestClient(app,base_url=BASE,client=('127.0.0.1',1)) as client:
+                response=client.post('/api/v1/agent/tasks',json=body.model_dump(mode='json'),headers=H)
+                assert response.status_code==200,response.text;id=response.json()['id']
+                if action=='missing_calendar':
+                    result=wait_task(client,id)
+                    assert result['phase']=='FAILED' and result['batch_result'] is None and not result['sql_executed']
+                    assert not sdk.query_batches.records
+                else:
+                    waiting=wait_task(client,id,'AWAITING_CONFIRMATION')
+                    assert waiting['batch_task_id'] and not waiting['sql_executed'] and server.step==2
+                    batch_id=waiting['batch_task_id'];batch=client.get('/api/v1/agent/batches/'+batch_id).json()
+                    core=sdk.query_batches.records[batch_id]
+                    assert core.initial_tools==2 and core.initial_metadata==0 # actual Skill+proposal handler count, not model-supplied
+                    assert len(core.plan.nodes)==3 and core.task.submitted_children==()
+                    assert batch['merge_order']==['q1','q2']
+                    assert len(batch['query_scopes'])==2 and batch['query_scopes'][0]['start']=='2026-10-01'
+                    old=client.post(f'/api/v1/agent/tasks/{id}/confirm',json={'plan_hash':batch['plan_hash'],'execution_generation':waiting['execution_generation'],'confirm_execute':True},headers=H)
+                    assert old.status_code==409
+                    if action=='cancel':
+                        client.post(f'/api/v1/agent/tasks/{id}/cancel',json={},headers=H)
+                        assert core.task.phase=='CANCELLED' and not core.submitted
+                    elif action=='revoke':
+                        sdk.records[id].s1_consent_active=False
+                        reply=client.post(f'/api/v1/agent/batches/{batch_id}/confirm',json={'plan_hash':batch['plan_hash'],'generation':batch['generation'],'confirm_queries':True},headers=H)
+                        assert reply.status_code==409 and not core.submitted
+                    else:
+                        false=client.post(f'/api/v1/agent/batches/{batch_id}/confirm',json={'plan_hash':batch['plan_hash'],'generation':batch['generation'],'confirm_queries':1},headers=H)
+                        assert false.status_code==422
+                        reply=client.post(f'/api/v1/agent/batches/{batch_id}/confirm',json={'plan_hash':batch['plan_hash'],'generation':batch['generation'],'confirm_queries':True},headers=H)
+                        assert reply.status_code==200,reply.text
+>                       assert reply.json()['rows']==[[[],'11325']]
+E                       AssertionError: assert [] == [[[], '11325']]
+E                         
+E                         Right contains one more item: [[], '11325']
+E                         Use -v to get more diff
+
+services\api\tests\test_sdk_batch_bridge.py:88: AssertionError
+============================== warnings summary ===============================
+tests/test_capability_routing.py::test_model_copy_does_not_bypass_strict_context_validation
+  D:\Users\luqianwu\Desktop\智能问数\services\api\.venv\Lib\site-packages\pydantic\main.py:587: UserWarning: Pydantic serializer warnings:
+    PydanticSerializationUnexpectedValue(Expected `bool` - serialized value may not be as expected [field_name='permission_active', input_value=1, input_type=int])
+    return self.__pydantic_serializer__.to_json(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED services\api\tests\test_sdk_batch_bridge.py::test_actual_sdk_budget_pause_and_two_new_queries_mcp_merge_receipt[confirm]
+1 failed, 1031 passed, 1 warning in 689.90s (0:11:29)

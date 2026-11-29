@@ -20,6 +20,8 @@ def sources():
         files.append(ROOT/name)
     files.append(ROOT/'services/api/requirements.langgraph.lock.txt')
     files.append(ROOT/'services/api/requirements.sdk.lock.txt')
+    for name in ('project-control/dashboard/template.html','project-control/dashboard/layout.json','view-project-progress.cmd'):
+        if (ROOT/name).is_file():files.append(ROOT/name)
     manifest={str(p.relative_to(ROOT)).replace('\\','/'):hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(set(files))}
     fingerprint=hashlib.sha256(json.dumps(manifest,sort_keys=True).encode()).hexdigest()
     return manifest,fingerprint

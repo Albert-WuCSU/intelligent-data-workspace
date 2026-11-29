@@ -1,0 +1,35 @@
+{
+  "status": "passed",
+  "command": [
+    "D:\\Users\\luqianwu\\Desktop\\\u667a\u80fd\u95ee\u6570\\services\\api\\.venv\\Scripts\\python.exe",
+    "-m",
+    "pytest",
+    "services/api/tests/test_capability_routing.py",
+    "-q",
+    "--tb=short"
+  ],
+  "exit_code": 0,
+  "tests": 55,
+  "code_fingerprint": "e62d7d310ee064e8dc8a21a1bac5c701df13330e36dee606b3041a81404e3eaf",
+  "source_stability": "passed",
+  "scope": "synthetic applicability/routes/failure contracts + actual SDK safe tool error wrapper; no new SDK capability-select tool",
+  "warning": "Pydantic serializer warning from deliberate model_copy invalid bool probe; strict reparse rejects it, test passed",
+  "intermediate_check": {
+    "command": [
+      "services/api/.venv/Scripts/python.exe",
+      "-m",
+      "pytest",
+      "services/api/tests/test_capability_routing.py",
+      "services/api/tests/test_sdk_agent.py",
+      "-q",
+      "--tb=short"
+    ],
+    "exit_code": 0,
+    "passed": 68,
+    "duration_seconds": 21.54,
+    "source": "intermediate before final55 additions"
+  },
+  "real_models": "not_run",
+  "default_runtime": "not_run",
+  "new_sdk_select_integration": "not_run"
+}
